@@ -22,6 +22,14 @@ Rule for this folder: Train facts and design decisions only, with no Test values
 
 **D1–D13 review complete (2026-11-13). All 13 agreed.**
 
+## Update the same evening: Zindi staff answer (thread 35998, 13 Nov)
+Applied to `docs/ARCHITECTURE_DECISIONS.md` (change log at the top):
+- **D2:** Mode S (hand-written settings card per pack) is the **default**; Mode E is only a fallback for fresh datasets.
+- **D11:** prompts and tools **may** be shaped by Test sources and questions. Still forbidden: hard-coded answers, Test-ID lookups, training or tuning on Test. Quarantine stays.
+- **Budget guard:** a call shared by several questions counts **in full for each** of them; log which calls each question used.
+- **D10:** no internet at review except package install, so **bundle the model weights and all files**. Zindi will send a **template repo**; don't freeze our folder layout until it arrives.
+- Answered: O1 (yes), O6 (time limit follows the token budget; no internet), O9 (shared calls count per question), O10 (cite the scope or definition note).
+
 ## Eval idea: ~500 practice questions grown from the 9 Train questions
 - Write variations on the three Train packs (bus, Helsinki energy, Liverpool trees) to cover question types and **edge cases**, using templates plus hand-written ones.
 - **Answers must be computed independently** of the code under test (a separate simple script or by hand). Otherwise the test just repeats the system's own mistakes.

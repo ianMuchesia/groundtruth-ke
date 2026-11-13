@@ -5,6 +5,10 @@
 - Author: Claude Fable 5.2, acting as architect
 - Status: proposed. Nothing here is implemented. No solution code exists yet.
 
+## Change log
+
+- **2026-11-13: update from Zindi staff answer (thread 35998, 13 Nov).** D2: Mode S confirmed allowed and is now the default. D11: the prompt rule was relaxed (reusable prompts/tools may be shaped by Test sources and questions; no hard-coded answers, no Test ID lookups, no training or tuning on Test material). Budget: shared calls are charged in full to every question that uses them. D10: no internet at review except package install; Zindi will send a template repo. Answered: O1, O6, O9, O10. The team's D1–D13 review is in `findings/day_2_findings.md`.
+
 How to read this document: every decision (D1 to D13) states what we will do, why, what was rejected, what would change the decision, and how we will test it. Opus is asked to attack each decision and report where it is wrong.
 
 ---
@@ -153,6 +157,8 @@ Settings can be filled in two ways, behind one interface:
 
 **Would change it.** If organisers confirm that fresh cases reuse exactly these packs and that source-specific tools are allowed (O1), Mode S becomes the default and Mode E a fallback. If they forbid source-specific design, Mode E is the only mode.
 
+**Update 2026-11-13 (Zindi staff, thread 35998).** O1 answered yes. **Mode S (a hand-written settings card per pack, from its guide) is the default.** Mode E (the model fills the card) is kept only as a fallback for fresh datasets that have no card.
+
 **Test.** For each Train pack, Mode E produces the same settings as a hand-written Mode S file.
 
 ### D3. Routing is hybrid
@@ -243,12 +249,14 @@ Settings can be filled in two ways, behind one interface:
 - One entry point: `make submission` (or one documented command).
 - An offline bundle of weights and wheels is prepared in case the review container has no internet (O6).
 
+**Update 2026-11-13 (Zindi staff, thread 35998).** The review run has **no internet except for package installation**. Model weights and all other files must therefore be bundled with the submission. Zindi will send a template repository, so **do not freeze the folder layout until it arrives**.
+
 ### D11. Compliance guardrails
 
 - The repository separates `train/` material from `test/` material.
 - No Test-derived artifact is committed. Indexes and OCR text are rebuilt at run time. This also avoids licence conflicts with share-alike sources.
 - The quarantine list (Opus Q8, items 1 to 12) is kept in `review/QUARANTINE.md`. Nothing on it may appear in code, settings or prompts as a ready answer.
-- No prompt or rule is written from Test question wording until O1 is answered.
+- ~~No prompt or rule is written from Test question wording until O1 is answered.~~ **Changed 2026-11-13 (Zindi staff, thread 35998):** reusable prompts and tools may be shaped by Test sources and questions. Still forbidden: hard-coded answers, lookups keyed on Test IDs, and any model training or tuning on Test material. The quarantine list stays in force.
 - Per-question logs record model calls and generated tokens.
 - Every dataset, model and tool used is declared with version and licence.
 
@@ -297,6 +305,8 @@ question + Context
 ```
 
 Budget per question in the normal path: settings (0 or 1 call), plan (1), repair (0 or 1), claim check (0 to 2), compose (1), retry (0 or 1). That is 2 to 7 calls. A hard cap in code stops at 12 calls and 9,000 generated tokens, below the official limits.
+
+**Update 2026-11-13 (Zindi staff, thread 35998; O9).** If one model call serves several questions (for example a shared call for a whole case), its **full** calls and tokens are charged to **each** question that uses it, and the log records which calls each question used.
 
 ---
 
@@ -358,16 +368,16 @@ Order is by score share times reuse.
 
 | ID | Question | Who can answer | Blocks |
 |---|---|---|---|
-| O1 | May tools and settings be designed per source family after inspecting Test sources and question wording? | Organisers (asked by another participant on 11 Nov, unanswered) | D2 mode, D11 |
+| O1 | May tools and settings be designed per source family after inspecting Test sources and question wording? | **Answered 13 Nov (thread 35998): yes.** Reusable prompts/tools may be shaped by Test sources and questions; no hard-coded answers, Test ID lookups, or training/tuning on Test | D2 mode, D11 |
 | O2 | How is a case that spans domains aggregated? | Organisers | Priorities only |
 | O3 | Does the review apply the notebook's 3.00B assertion or the 3B-class allowance? Does a vision encoder count? | Organisers | D9 |
 | O4 | May a question use pack files not in its own Source_IDs, including the three unlisted guides? | Organisers | D4 |
 | O5 | Does the permissive-licence rule cover tools we call (GEOS, Poppler)? May ODbL-derived indexes be committed? | Organisers | D13 |
-| O6 | Wall-clock limit and internet access in the review container? | Organisers (asked, unanswered) | D10 |
+| O6 | Wall-clock limit and internet access in the review container? | **Answered 13 Nov (thread 35998):** time limit is based on the token budget; no internet except package install | D10 |
 | O7 | Must development-only test data of the same format be proposed by 30 Nov? | Organisers | Section 7 |
 | O8 | Are dependent questions graded independently? Is there an intended order within a case? | Organisers | D5 |
-| O9 | Do offline model calls (for example OCR clean-up) count against the per-question budget? | Organisers (asked, unanswered) | D1 |
-| O10 | What evidence earns full credit for a "not supported" answer? | Organisers (asked, unanswered) | D4, D6 |
+| O9 | Do offline model calls (for example OCR clean-up) count against the per-question budget? | **Answered 13 Nov (thread 35998):** shared calls count in full for each question that uses them | D1 |
+| O10 | What evidence earns full credit for a "not supported" answer? | **Answered 13 Nov (thread 35998):** cite the scope or definition note that shows the claim is not supported | D4, D6 |
 | O11 | Is the 256 KiB size limit real? | First submission | D6 |
 | O12 | Are AI coding assistants allowed in development? | Organisers | Process |
 | O13 | Close time: 23:59 GMT or EST? | Organisers | Schedule |

@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 review/
 phase1_technical_investigation.md
+outputs/
