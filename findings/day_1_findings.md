@@ -40,6 +40,14 @@ Rule for this folder: **Train facts and design decisions only, with no Test valu
 7. **Caveats only when the source says them** (notes and guides). Unsupported extra claims can cost marks.
 8. **Evals before cleverness:** grow the practice set from Train files (allowed), never from Test.
 
+## Loophole raised (2026-11-13): a calculation we have no tool for
+If a question needs a calculation that no operation in our library covers, the LLM must be able to describe the **steps**.
+- **Idea:** the LLM writes a short **chain of primitive steps** (filter rows, pick a column, add, divide, round, rank…). Each step is from a fixed list, so code can check every step before running it, and Python does the maths.
+- This sits between "pick one ready-made tool" (D3) and "free-form code" (rejected in D1).
+- **Cost:** extra calls and tokens, so it must fit the budget guard.
+- **Eval:** keep a set of Train-pack questions whose operation is deliberately missing from the library, and measure how often the step chain is right.
+- **Status:** to decide when we design the operation library (S1/S3).
+
 ## Open questions / to decide later
 - How to find a city's block in the Helsinki sheet without being told the row (look for the city name above the block?).
 - How to read **shown** values from `.ods` (XML `text:p`) and `.xlsx` (number format) in one reader.
