@@ -1,0 +1,10 @@
+[project]
+name = "gtke"
+version = "0.0.1"
+description = "Evidence-grounded municipal question answering (Zindi GenAI for Good: Cities Edition)"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
