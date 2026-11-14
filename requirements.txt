@@ -1,0 +1,9 @@
+# Libraries the solution needs at run time.
+# Exact versions are pinned in requirements-lock.txt.
+lxml          # read ODS spreadsheets (stored + displayed values)
+numpy
+openpyxl      # read XLSX spreadsheets
+pyproj        # coordinate systems (e.g. lon/lat -> British National Grid)
+shapely       # geometry: areas, distances, overlaps
+laspy[lazrs]  # LiDAR point clouds (.laz) - used from stage S8
+rasterio      # raster maps (.tif) - used from stage S8

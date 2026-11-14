@@ -1,0 +1,6 @@
+# Extra tools for development only (not needed at review).
+-r requirements.txt
+pytest        # run the tests
+pandas        # exploring data in explore/
+odfpy         # lets pandas open .ods files
+ipykernel     # run the explore/ notebooks
