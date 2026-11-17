@@ -48,6 +48,8 @@ Last updated: 2026-11-13
 | For a "not supported" answer, cite the scope or definition note that shows it | Zindi staff answer, thread 35998 | 2026-11-13 |
 | A blank answer scores 0; an invalid file is rejected | Zindi Data page | 2026-11-10 |
 | Size limit 256 KiB: **reported by a participant, not confirmed**. We enforce 250,000 bytes | Participant report | 2026-11-11 |
+| Format **confirmed by Zindi**: probe submission `6G3dKwrn` (88,813 bytes, all fallback answers) was accepted and scored 0. Size limit still untested | Our probe upload | 2026-11-17 |
+
 
 ## Scoring
 | Rule | Source | Date |
