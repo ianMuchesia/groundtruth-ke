@@ -194,10 +194,15 @@ def lookup(sheet, row, col, block=None, unit=None, has_row=None, tables=None):
                 hits.append(Found(sheet.cells.get((r, c)), t, r, c, t.rows[r], t.columns[c], how))
 
     if not hits:
+        # Suggest labels only for the side that failed, so the message stays clean for the LLM.
         all_rows = sorted({lab for t in tables for lab in t.rows.values()})
         all_cols = sorted({lab for t in tables for lab in t.columns.values()})
-        raise NotFound(f"no cell for row {row!r} x column {col!r} in sheet {sheet.name}."
-                       + _suggest(row, all_rows) + _suggest(col, all_cols))
+        row_ok = any(match_label(row, t.rows)[1] for t in tables)
+        col_ok = any(match_label(col, t.columns)[1] for t in tables)
+        hint = ("" if row_ok else f" Row {row!r} not found." + _suggest(row, all_rows)) + \
+               ("" if col_ok else f" Column {col!r} not found." + _suggest(col, all_cols))
+        raise NotFound(f"no cell for row {row!r} x column {col!r} in sheet {sheet.name}.{hint}")
+
     exact = [h for h in hits if h.how == "exact"]
     if exact:
         hits = exact

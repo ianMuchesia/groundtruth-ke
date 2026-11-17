@@ -76,8 +76,10 @@ def test_metropolitan_is_ambiguous():
 @needs_data
 def test_typo_is_not_found_with_suggestion():
     sheet = read_workbook(BUS01, only_sheet="BUS01a")["BUS01a"]
-    with pytest.raises(NotFound, match="london"):
+    with pytest.raises(NotFound, match="london") as err:
         lookup(sheet, row="2019", col="Londn")
+    assert "Row '2019' not found" not in str(err.value)     # only the failing side gets hints
+
 
 
 @needs_data
