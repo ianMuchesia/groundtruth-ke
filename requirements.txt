@@ -7,3 +7,5 @@ pyproj        # coordinate systems (e.g. lon/lat -> British National Grid)
 shapely       # geometry: areas, distances, overlaps
 laspy[lazrs]  # LiDAR point clouds (.laz) - used from stage S8
 rasterio      # raster maps (.tif) - used from stage S8
+duckdb        # SQL on CSV files: counts, filters, groups (records reader)
+pandas        # hands GeoJSON / GeoPackage rows to DuckDB
