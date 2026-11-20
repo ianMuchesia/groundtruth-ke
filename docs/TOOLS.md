@@ -22,6 +22,19 @@ from) and quality checks.
 | Ollama | Runs the one small generative model locally (qwen3.5:2b on trial) | experiments only so far | 17 Nov |
 | uv | Fast installs; reuses its download cache | setup | 18 Nov |
 
+**The lock file (`requirements-lock.txt`) is built from a CLEAN environment, never with
+`pip freeze` inside `.venv`.** `.venv` also sees the shared torch (via `_shared_torch.pth`) and
+parked experiment packages, so a plain `pip freeze` put torch + 15 NVIDIA packages (~3 GB) in the
+lock on 18 Nov, and the README tells reviewers to install the lock. Recipe:
+
+```bash
+uv venv -q -p 3.11 /tmp/lockenv
+VIRTUAL_ENV=/tmp/lockenv uv pip install -q -r requirements.txt
+VIRTUAL_ENV=/tmp/lockenv uv pip freeze > requirements-lock.txt
+```
+
+Check: no `torch`, `nvidia` or `sentence` lines; the tests pass in that clean env (they did: 130/130).
+
 ## Planned (decided, not built yet)
 
 | Tool | What for | When |
