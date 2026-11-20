@@ -3,21 +3,20 @@
 Policy: we post a question only when it is about to block our work, one at a time,
 in our own plain words. Never a batch of questions at once.
 
-Last updated: 2026-11-17
+Last updated: 2026-11-20
 
 ## Still open, ordered by when they block us
 
 | ID | Question | Blocks | Action and timing | Status |
 |---|---|---|---|---|
 | O7 | Outside data for development testing only (e.g. one public GTFS feed from a city that is not in Test) | Testing the timetable reader | **Email a dataset proposal**, not a forum question: zindi@zindi.world, subject "GenAI for Good Challenge: Dataset proposal", with link, version, licence and intended use. Deadline 30 Nov; **send by ~25 Nov** | To do |
-| O3 | Does the review apply the notebook's strict 3.00B check, or the "3B class" (~3.2B) allowance? Does a vision encoder count? | **Model bake-off (week 3)**: SmolLM3 is ~3.08B | Ask **before the bake-off** (webinar 19 Nov is a chance) | To ask |
+| O3 | Does the review apply the notebook's strict 3.00B check, or the "3B class" (~3.2B) allowance? Does a vision encoder count? | **Model bake-off (week 3)**: SmolLM3 is ~3.08B | Ask **before the bake-off**. **Not answered at the 19 Nov webinar** | To ask |
+| O15 | Are non-generative helper models allowed next to our one generative model (e.g. a classifier that only outputs a label, like NLI)? | S3/S4 design (only if we want such a helper) | Asked in thread 36229. **Not answered at the 19 Nov webinar** | Waiting |
 | O11 | Size limit (a participant reported 256 KiB) | How long answers and evidence may be | Format confirmed by probe; size still untested. Test with a padded file on a separate day, or with a real submission later | Partly answered |
-| O5 | Release licence: GEOS (LGPL, inside shapely) and ODbL data (Helsinki graph, SNCF) | Final code release | Ask in late November / early December | Partly answered (Tesseract, Poppler OK) |
 | O13 | Closing time: 23:59 GMT or EST? | Final days | Ask in early December | To ask |
 | O14 | Code-review window: 24 or 48 hours? | After the close | Ask in early December | To ask |
 | O2 / U13 | How is a case with questions from several domains scored? | Priorities only (our code has a switch) | Low value; maybe never | Not asking |
 | O8 | Are linked questions graded independently? | Nothing in our design | Low value; maybe never | Not asking |
-| O12 | Are AI coding assistants allowed in development? | — | **Do not ask.** Staff's list of checks (hard-coded answers, Test-ID lookups, training/tuning on Test) does not include it. State it honestly in the README at code review: "code written with AI assistance and reviewed by the team" | Decided: not asking |
 
 ## Answered
 
@@ -32,6 +31,9 @@ Last updated: 2026-11-17
 | O10 | For a "not supported" answer, cite the scope or definition note | Thread 35998, 13 Nov |
 | O3 (part) | "3B class" up to about 3.2B allowed (strict 3.00B check still unclear, see above) | Thread 35849, 10 Nov |
 | O5 (part) | Tesseract and Poppler allowed to use | OCR thread 35911, 10 Nov |
+| O12 | **Closed.** AI coding assistants are allowed, if we verify the output (Roman, ITU). README still says honestly: "code written with AI assistance and reviewed by the team" | Webinar, 19 Nov |
+| O5 | **Closed for the Zindi task.** IEEE: the open-source licence rule applies to the proposal, not to Zindi. We still follow Zindi's own rules page (open-source tools only, no paid services), so GEOS (LGPL) and Poppler are not a concern | Webinar, 19 Nov |
+| GENIE.AI | Not required for the Zindi task; only for the proposal | Webinar, 19 Nov |
 
 ## Draft wordings (use only when it is time)
 

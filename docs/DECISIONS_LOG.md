@@ -72,3 +72,29 @@ rejected alternatives, time limit, and what would change it.
 ### Housekeeping
 - Correct the "S1 complete" wording in the next findings file.
 - Working tree: incomplete planner files are removed from src/ and tests/ until S3 (parked, not deleted).
+
+---
+
+## DL-002 (20 Nov 2026): Webinar of 19 Nov: O12 and O5 closed (facts only, no plan change)
+
+### Source
+IEEE / ITU webinar, 19 Nov 2026 (we did not attend; facts passed on by Fable, 20 Nov).
+
+### What changed
+- **O12 closed.** AI coding assistants are allowed, if we verify the output (Roman, ITU).
+  We keep the README line: "code written with AI assistance and reviewed by the team".
+- **O5 closed for the Zindi task.** IEEE says the open-source licence rule applies to the
+  proposal, not to Zindi. Zindi's own rules page still says open-source tools only and no paid
+  services, so **we keep following Zindi's rules**. GEOS (LGPL, inside shapely) and Poppler
+  are no longer a concern for the exam.
+- GENIE.AI is not required for the Zindi task, only for the proposal.
+
+### Still open (not answered at the webinar)
+- **O3** model size: strict 3.00B or the "3B class" (~3.2B)?
+- **O15** non-generative helper models (label-only classifiers), thread 36229.
+
+### Context at the time
+- Leaderboard: rank 100 needs 0.081 (it was 0 on 17 Nov). We are 127th (probe only, score 0).
+
+### Effect on the plan
+None. Build order and S3 work continue as before.
