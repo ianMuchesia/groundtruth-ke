@@ -23,6 +23,9 @@ Two kinds of reading step:
   - record steps: count, count_where, count_by_group, duplicates, set_difference,
     value, earliest, latest, date_difference on CSV / GeoJSON / GeoPackage rows.
     A count can feed the sums, e.g. share(count_where, count) = percent of records.
+  - map steps (S2): area, count_inside, count_within, distance. Each must name the
+    measuring grid ("grid": "EPSG:27700"); a CSV with WKT must also name its own grid.
+
 """
 
 import os
@@ -31,7 +34,7 @@ from pathlib import Path
 
 from decimal import Decimal
 
-from gtke import ops, record_ops
+from gtke import geo, ops, record_ops
 from gtke.layout import find_tables, parse_legend
 from gtke.lookup import lookup
 from gtke.records import read_records
@@ -65,7 +68,16 @@ RECORD_OPS = {
     "latest": ("source", "column"),
     "date_difference": ("source", "key_column", "key", "from_column", "to_column"),
 }
-ALL_OPS = ["lookup", *RECORD_OPS, *OPERATIONS, *PICKS]
+# Map steps (S2): name -> required fields. Optional: layer / zone_layer / target_layer / other_layer,
+# wkt_column + source_crs for a CSV with a WKT column, unit ("m2" or "ha") for area.
+GEO_OPS = {
+    "area": ("source", "key_field", "key", "grid"),
+    "count_inside": ("source", "zone_source", "key_field", "key", "grid"),
+    "count_within": ("source", "target_source", "key_field", "key", "metres", "grid"),
+    "distance": ("source", "key_field", "key", "other_source", "other_key_field", "other_key", "grid"),
+}
+ALL_OPS = ["lookup", *RECORD_OPS, *GEO_OPS, *OPERATIONS, *PICKS]
+
 
 
 class PlanError(Exception):
@@ -112,16 +124,18 @@ def check_plan(plan, sources=SOURCES):
                     raise PlanError(f"{where}: lookup {key!r} must be text, e.g. \"2019\" or \"London\"")
             if not list(Path(sources).glob(f"{step['source']}__*")):
                 raise PlanError(f"{where}: no source file with id {step['source']!r}")
-        elif op in RECORD_OPS:
-            for key in RECORD_OPS[op]:
+        elif op in RECORD_OPS or op in GEO_OPS:
+            for key in (RECORD_OPS.get(op) or GEO_OPS[op]):
                 if key not in step:
-                    raise PlanError(f"{where}: {op} needs {key!r} (it needs: {', '.join(RECORD_OPS[op])})")
+                    raise PlanError(f"{where}: {op} needs {key!r} "
+                                    f"(it needs: {', '.join(RECORD_OPS.get(op) or GEO_OPS[op])})")
+
                 if not isinstance(step[key], (str, int)) or isinstance(step[key], bool):
                     raise PlanError(f"{where}: {op} {key!r} must be text")
             if op == "count_where" and step["operator"] not in record_ops.OPERATORS:
                 raise PlanError(f"{where}: unknown operator {step['operator']!r}. "
                                 f"Allowed: {', '.join(record_ops.OPERATORS)}")
-            for key in ("source", "other_source"):
+            for key in ("source", "other_source", "zone_source", "target_source"):
                 if key in step and not list(Path(sources).glob(f"{step[key]}__*")):
                     raise PlanError(f"{where}: no source file with id {step[key]!r}")
         elif op in OPERATIONS or op in PICKS:
@@ -170,6 +184,27 @@ class _Books:
                 raise PlanError(f"{path.name.split('__', 1)[1]} has no sheet {sheet_name!r}")
             self.sheets[key], self.tables[key] = sheet, find_tables(sheet)
         return self.sheets[key], self.tables[key]
+    
+    
+    def geo(self, source, layer="", wkt_column="", source_crs=""):
+        """A map layer, read once per run. A CSV needs its WKT column and its grid."""
+        key = ("geo", source, wkt_column, source_crs)
+        if key not in self.sheets:
+            path = next(self.sources.glob(f"{source}__*"))
+            if path.suffix.lower() == ".csv":
+                if not wkt_column:
+                    raise PlanError(f"{source} is a CSV: say which column holds the shapes (wkt_column)")
+                self.sheets[key] = {"": geo.read_wkt_csv(self.records(source), wkt_column, source_crs)}
+            else:
+                self.sheets[key] = geo.read_geo(path)
+        layers = self.sheets[key]
+        if layer not in layers:
+            if layer == "" and len(layers) == 1:
+                return next(iter(layers.values()))
+            raise PlanError(f"{source}: choose a layer: {', '.join(l for l in layers if l)}")
+        return layers[layer]
+
+
 
     def records(self, source, layer=""):
         """CSV / GeoJSON / GeoPackage rows, read once per run."""
@@ -243,6 +278,31 @@ def _run_record_step(step, books):
         if "has no column" in str(e) or "unknown operator" in str(e):
             raise PlanError(f"step {step['id']!r}: {e}")        # the plan is wrong: send back for repair
         raise
+    
+    
+def _run_geo_step(step, books):
+    """One map step -> (Fact, Quantity for the sums, claim text)."""
+    op, grid = step["op"], step["grid"]
+    main = books.geo(step["source"], step.get("layer", ""), step.get("wkt_column", ""), step.get("source_crs", ""))
+    if op == "area":
+        f = geo.area(main, step["key_field"], step["key"], grid)
+        unit = step.get("unit", "m2")
+        v = f.value["ha"] if unit == "ha" else f.value["m2"]
+        return f, ops.Quantity(Decimal(repr(v)), unit), f"area {v:,.4f} {unit} on {grid}, as published"
+    if op == "count_inside":
+        zones = books.geo(step["zone_source"], step.get("zone_layer", ""))
+        f = geo.count_inside(main, zones, step["key_field"], step["key"], grid)
+        return f, ops.Quantity(Decimal(f.value), "records"), f"{f.value:,} features {f.where}"
+    if op == "count_within":
+        target = books.geo(step["target_source"], step.get("target_layer", ""))
+        f = geo.count_within(main, target, step["key_field"], step["key"], step["metres"], grid)
+        return f, ops.Quantity(Decimal(f.value), "records"), f"{f.value:,} features {f.where}"
+    other = books.geo(step["other_source"], step.get("other_layer", ""))
+    f = geo.distance(main, step["key_field"], step["key"], other, step["other_key_field"], step["other_key"], grid)
+    return f, ops.Quantity(Decimal(repr(f.value)), "m"), f"distance {f.value:,.2f} m on {grid}"
+
+
+
 
 
 def run_plan(plan, sources=SOURCES):
@@ -290,6 +350,21 @@ def run_plan(plan, sources=SOURCES):
             else:
                 result.values[sid] = main
             continue
+        
+        
+        if op in GEO_OPS:
+            try:
+                fact, quantity, claim = _run_geo_step(step, books)
+            except geo.GeoError as e:                         # cannot be answered honestly: say why
+                blocked.add(sid)
+                result.reasons.append(f"{sid}: {e}")
+                continue
+            result.facts[sid], result.values[sid] = fact, quantity
+            lines.append((fact, claim))
+            result.reasons += fact.notes
+            continue
+
+
 
         args = step["args"]
         names = list(args.values()) if isinstance(args, dict) else args
