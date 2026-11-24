@@ -3,7 +3,7 @@
 Every rule we must follow, with its source and the date we learned it.
 If a rule changes, update the row and note the date. Do not delete old rules: strike them through.
 
-Last updated: 2026-11-13
+Last updated: 2026-11-24
 
 ## Model and budget
 | Rule | Source | Date |
@@ -16,6 +16,7 @@ Last updated: 2026-11-13
 | Time limit at review follows the token budget | Zindi staff answer, thread 35998 | 2026-11-13 |
 | Decoder-based embedders and rerankers allowed if they only output vectors or scores (not text) | Zindi staff reply | 2026-11-10 |
 | Retrieval, OCR, embeddings, reranking, GIS and calculations allowed, as long as they are not another generative model | Zindi Info page | 2026-11-10 |
+| Non-generative classifiers that output labels or scores allowed alongside the one generative model. Not trained or adapted on Test questions, Test sources or their derivatives. Document the model, its purpose and any training data in the repo | Zindi staff reply (daniil_zindi), thread 36229 | 2026-11-24 |
 
 ## Data use
 | Rule | Source | Date |

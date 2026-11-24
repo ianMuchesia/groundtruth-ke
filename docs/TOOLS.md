@@ -50,7 +50,7 @@ Check: no `torch`, `nvidia` or `sentence` lines; the tests pass in that clean en
 | Tool | What for | Note |
 |---|---|---|
 | EmbeddingGemma 2 via sentence-transformers | Similarity: name the calculation, pick similar examples, find passages | Rules allow embedders (vectors only). On the laptop: shared torch from `~/.venvs/torch` through `.venv/.../_shared_torch.pth`; install sentence-transformers with `--no-deps` (otherwise uv downloads ~3 GB of GPU packages) |
-| NLI classifier | "supports / contradicts / neutral" for judgement questions | Ask staff first: label-only classifiers allowed? |
+| NLI classifier | "supports / contradicts / neutral" for judgement questions | Allowed by staff, 24 Nov (O15, thread 36229). Not tested, not installed |
 
 ## Maybe
 

@@ -98,3 +98,26 @@ IEEE / ITU webinar, 19 Nov 2026 (we did not attend; facts passed on by Fable, 20
 
 ### Effect on the plan
 None. Build order and S3 work continue as before.
+
+---
+
+## DL-003 (24 Nov 2026): Label-only classifiers are allowed, O15 closed (facts only, no plan change)
+
+### Source
+Zindi staff (daniil_zindi), forum thread 36229, read on 24 Nov.
+
+### What changed
+- **O15 closed.** A non-generative classifier that outputs labels or scores is allowed next to our one
+  generative model.
+- Conditions: it does not generate text; it is not trained or adapted on Test questions, Test sources or
+  their derivatives; the repo documents the model, its purpose and any training data.
+
+### Not said in the reply
+- Whether a classifier call counts towards the 15-call budget.
+
+### Effect on the plan
+None. S3 continues as written in D3. Using a classifier (to name the calculation in S3, or to check
+claims in S4) stays in IDEAS.md until it is tested and agreed.
+
+### Still open
+- **O3** model size: strict 3.00B or the "3B class" (~3.2B)?

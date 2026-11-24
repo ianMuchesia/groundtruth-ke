@@ -3,7 +3,7 @@
 Policy: we post a question only when it is about to block our work, one at a time,
 in our own plain words. Never a batch of questions at once.
 
-Last updated: 2026-11-20
+Last updated: 2026-11-24
 
 ## Still open, ordered by when they block us
 
@@ -11,7 +11,6 @@ Last updated: 2026-11-20
 |---|---|---|---|---|
 | O7 | Outside data for development testing only (e.g. one public GTFS feed from a city that is not in Test) | Testing the timetable reader | **Email a dataset proposal**, not a forum question: zindi@zindi.world, subject "GenAI for Good Challenge: Dataset proposal", with link, version, licence and intended use. Deadline 30 Nov; **send by ~25 Nov** | To do |
 | O3 | Does the review apply the notebook's strict 3.00B check, or the "3B class" (~3.2B) allowance? Does a vision encoder count? | **Model bake-off (week 3)**: SmolLM3 is ~3.08B | Ask **before the bake-off**. **Not answered at the 19 Nov webinar** | To ask |
-| O15 | Are non-generative helper models allowed next to our one generative model (e.g. a classifier that only outputs a label, like NLI)? | S3/S4 design (only if we want such a helper) | Asked in thread 36229. **Not answered at the 19 Nov webinar** | Waiting |
 | O11 | Size limit (a participant reported 256 KiB) | How long answers and evidence may be | Format confirmed by probe; size still untested. Test with a padded file on a separate day, or with a real submission later | Partly answered |
 | O13 | Closing time: 23:59 GMT or EST? | Final days | Ask in early December | To ask |
 | O14 | Code-review window: 24 or 48 hours? | After the close | Ask in early December | To ask |
@@ -33,6 +32,7 @@ Last updated: 2026-11-20
 | O5 (part) | Tesseract and Poppler allowed to use | OCR thread 35911, 10 Nov |
 | O12 | **Closed.** AI coding assistants are allowed, if we verify the output (Roman, ITU). README still says honestly: "code written with AI assistance and reviewed by the team" | Webinar, 19 Nov |
 | O5 | **Closed for the Zindi task.** IEEE: the open-source licence rule applies to the proposal, not to Zindi. We still follow Zindi's own rules page (open-source tools only, no paid services), so GEOS (LGPL) and Poppler are not a concern | Webinar, 19 Nov |
+| O15 | **Closed: allowed.** A non-generative classifier that outputs labels or scores may sit next to our one generative model. It must not generate text, and must not be trained or adapted on Test questions, Test sources or their derivatives. The repo must document the model, its purpose and any training data | Staff (daniil_zindi), thread 36229, read 24 Nov |
 | GENIE.AI | Not required for the Zindi task; only for the proposal | Webinar, 19 Nov |
 
 ## Draft wordings (use only when it is time)
