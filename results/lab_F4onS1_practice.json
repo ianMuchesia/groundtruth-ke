@@ -1,0 +1,368 @@
+[
+ {
+  "name": "P1",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count the rows in the file that have no confirmed date."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P2",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count rows where the year column is 2013"
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P3",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "found"
+   ]
+  ],
+  "claim": true,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P4",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "found"
+   ]
+  ],
+  "claim": true,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P5",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Compare the energy figures for Helsinki in 2024 and 2023 to find the difference."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Find the gap between two numbers as a percent."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P7",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "divide"
+  ],
+  "parts": [
+   [
+    "divide",
+    "Calculate the total number of protected trees and divide by the total number of orders."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P8",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the order number in the file."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P9",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    "Work out how big a place is."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P10",
+  "must": [
+   "add"
+  ],
+  "got": [
+   "add"
+  ],
+  "parts": [
+   [
+    "add",
+    "Add up numbers that are already written in the file."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P11",
+  "must": [
+   "count",
+   "repeats"
+  ],
+  "got": [
+   "count",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "count",
+    "count the rows in the register file"
+   ],
+   [
+    "repeats",
+    "look_up each reference and check if it exists more than once"
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P12",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the date associated with order TPO415 in the file."
+   ],
+   [
+    "days",
+    "Calculate the difference between the confirmation date and the order date."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "P13",
+  "must": [
+   "count",
+   "true_or_false"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count rows in a file that match a specific year."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": false,
+  "has_all": false,
+  "first_ok": true
+ },
+ {
+  "name": "P14",
+  "must": [
+   "area",
+   "compare"
+  ],
+  "got": [
+   "area",
+   "divide"
+  ],
+  "parts": [
+   [
+    "area",
+    "Work out how big a place is."
+   ],
+   [
+    "area",
+    "Work out how big a place is."
+   ],
+   [
+    "divide",
+    "Work out how much there is for each one."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": false,
+  "has_all": false,
+  "first_ok": true
+ },
+ {
+  "name": "P15",
+  "must": [
+   "missing",
+   "count"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "Find items in GeoPackage that are not present in CSV."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": false,
+  "has_all": false,
+  "first_ok": true
+ },
+ {
+  "name": "P16",
+  "must": [
+   "look_up",
+   "compare"
+  ],
+  "got": [
+   "area",
+   "compare"
+  ],
+  "parts": [
+   [
+    "area",
+    "Work out how big a place is."
+   ],
+   [
+    "compare",
+    "Find the gap between two numbers, as an amount or a percent."
+   ]
+  ],
+  "claim": false,
+  "calls": 1,
+  "tokens": 0,
+  "ok": false,
+  "has_all": false,
+  "first_ok": false
+ }
+]

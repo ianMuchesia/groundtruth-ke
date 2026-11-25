@@ -1,0 +1,213 @@
+[
+ {
+  "name": "T1",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    ""
+   ]
+  ],
+  "claim": false,
+  "calls": 3,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "T2",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    ""
+   ]
+  ],
+  "claim": true,
+  "calls": 3,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "T3",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "distance",
+   "divide"
+  ],
+  "parts": [
+   [
+    "divide",
+    ""
+   ],
+   [
+    "compare",
+    ""
+   ],
+   [
+    "distance",
+    ""
+   ]
+  ],
+  "claim": false,
+  "calls": 3,
+  "tokens": 0,
+  "ok": false,
+  "has_all": true,
+  "first_ok": false
+ },
+ {
+  "name": "T4",
+  "must": [
+   "missing",
+   "repeats"
+  ],
+  "got": [
+   "missing",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "repeats",
+    ""
+   ],
+   [
+    "missing",
+    ""
+   ]
+  ],
+  "claim": false,
+  "calls": 3,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "T5",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "days",
+    ""
+   ]
+  ],
+  "claim": false,
+  "calls": 3,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "T6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "claim": false,
+  "calls": 3,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "T7",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "claim": false,
+  "calls": 3,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "T8",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "divide"
+  ],
+  "parts": [
+   [
+    "divide",
+    ""
+   ]
+  ],
+  "claim": false,
+  "calls": 3,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ },
+ {
+  "name": "T9",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "claim": false,
+  "calls": 3,
+  "tokens": 0,
+  "ok": true,
+  "has_all": true,
+  "first_ok": true
+ }
+]
