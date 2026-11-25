@@ -1,6 +1,9 @@
 # Evals: where we are, and how to continue from another laptop
 
-Written 25 Nov 2026, morning. For Ian, Phestus, or a new Claude session on another machine.
+Written 25 Nov 2026. For Ian, Phestus, or a new Claude session on another machine.
+
+**The queue is done. The full results are in [REPORT_25_NOV.md](REPORT_25_NOV.md). Read that first.** The short version:
+W3 plus a small trained sorter (SetFit) for claims gets 8/9, 13/16 and 32/40. The main job is right in 38 of 40.
 
 ## The one thing we are testing
 
@@ -11,14 +14,15 @@ distance, add, compare, divide, true_or_false. It does not answer anything. Code
 
 | What | Where |
 |---|---|
-| Scores as they come in from the home laptop | branch `home-progress`, file `PROGRESS.md` (updated every hour) |
+| Scores as they come in from the home laptop | branch `home-progress`, file `PROGRESS.md` (final, 25 Nov) |
+| Every result, question by question (Train: marks only) | branch `home-progress`, folder `results/` |
 | All the ways of asking | `evals/lab.py` |
 | The same ways with another model | `evals/lab_smol.py` |
 | Score table, and which jobs get mixed up | `evals/confusion.py` |
 | Decision this belongs to | `docs/DECISIONS_LOG.md`, DL-004 |
 | What each test means | comments in `evals/lab.py` |
 
-## Scores so far (qwen3.5:2b on the home laptop, no thinking)
+## Scores on the morning of 25 Nov (qwen3.5:2b on the home laptop, no thinking). For all of them see the report
 
 A question is right only if every job is right and none is extra.
 
@@ -43,12 +47,6 @@ How to read it:
 - **Biggest hole: claims** ("can I say that...?"). W3 misses 5 of 10. Counting is nearly solved: it misses 1 of 13.
 - The shop examples (XV) miss only 2 of 10 claims, but get other things wrong, so the total is the same.
   Ian does not want examples in prompts. They were measured so that we know, not approved.
-
-## Still running at home, one at a time
-
-Train with its Context, letters, tool calling, SetFit, thinking, then the sorter, then SmolLM3-3B.
-If the laptop was shut down, run `bash evals/night2.sh`. Saved replies are reused.
-A full report comes when the queue is done.
 
 ## Continue on a GPU (Colab)
 
@@ -77,7 +75,7 @@ subprocess.Popen(["ollama", "serve"], stdout=subprocess.DEVNULL, stderr=subproce
 %cd /content/groundtruth-ke
 !mkdir -p outputs && python evals/lab.py A4 S1 S2 S3 W3 practice blind
 !python evals/lab_smol.py smolA4 smolS1 smolS2 smolS3 smolW3 practice blind
-!python evals/lab.py T1 practice blind          # thinking: too slow on the laptop, fine here
+!python evals/lab.py T2 practice blind          # thinking with 5,000 tokens. T1 (1,500) is too short to finish
 !python evals/confusion.py all
 !python evals/confusion.py W3 blind
 ```
@@ -92,6 +90,19 @@ from google.colab import drive; drive.mount('/content/drive')
 - Colab cannot push (read-only token, on purpose). Push from the work laptop: clone, `git switch evals`,
   change, commit, `git push`. The home laptop pushes only to `home-progress`, so the two never collide.
 - Another model: `LAB_MODEL=name LAB_TAG=mine python evals/lab_smol.py mineA4 practice blind`.
+
+## Look at the home results on the work laptop
+
+```bash
+git clone https://github.com/ianMuchesia/groundtruth-ke.git && cd groundtruth-ke
+git switch evals
+git fetch && git restore --source=origin/home-progress -- results/ && mkdir -p outputs && cp results/*.json outputs/ && rm -r results
+python3 evals/confusion.py all            # every score
+python3 evals/confusion.py W3 blind       # which jobs W3 mixes up
+```
+
+On the same machine, running a way again overwrites the copied result with yours. Give your own runs a `LAB_TAG`
+if you want to keep both, for example `LAB_MODEL=qwen3.5:2b LAB_TAG=gpu python3 evals/lab_smol.py gpuW3 practice blind`.
 
 ## The architecture plan
 
@@ -131,19 +142,19 @@ Budget: 15 calls and 12,000 tokens allowed for each question. We stop at 12 and 
 
 **Proposals, not decided** (Ian decides, then it goes in DECISIONS_LOG):
 - Reading the question: W3 (three calls) or S1/A4 (one call), whichever the locked 20 supports.
-- Claims: wait for the sorter and SetFit results before choosing.
+- Claims: SetFit on the question finds 9 of 9 plain claims. Not decided: whose training examples (see the report).
 - Do not polish job choosing for long. Each later stage is worth more than 2 questions in 40,
   and no question is answered end to end yet.
 
 ## What to try next, in this order
 
-1. **Thinking on a GPU** (T1). Never properly tested, and the one thing the laptop cannot do.
-2. **SmolLM3 against qwen on the same GPU**: A4, S1 to S3, W3.
-   O3 is still open: SmolLM3 is 3.08B, and the strict limit would be 3.00B. Ask Zindi before relying on it.
-3. **Claims.** Compare sorter, SetFit and the model on the same claims (results come from the home queue).
-4. **Let the files decide.** When two jobs are possible, check which one the files can actually answer.
-5. **New fresh questions** (30 to 40, written by someone who has not seen the prompts). Pick one way on them,
-   then open the locked 20 once.
+1. **Thinking on a GPU** (T2). The laptop test ran out of room, so we know nothing yet.
+2. **Write about 100 training examples ourselves** for the sorter, claims first. Nothing from Train or Test.
+3. **30 to 40 new fresh questions**, written by a person who has not seen the prompts.
+4. **Choose one way, then open the locked 20 once.**
+5. **Let the files decide.** When two jobs are possible, check which one the files can actually answer.
+
+Done, not worth repeating: SmolLM3 (17/40 against qwen's 29/40 with W3), tool calling, letters, asking claims first.
 
 ## Rules
 
