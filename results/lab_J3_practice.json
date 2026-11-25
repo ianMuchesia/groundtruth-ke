@@ -1,0 +1,343 @@
+[
+ {
+  "name": "P1",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 168
+ },
+ {
+  "name": "P2",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 185
+ },
+ {
+  "name": "P3",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 4,
+  "tokens": 165
+ },
+ {
+  "name": "P4",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 4,
+  "tokens": 175
+ },
+ {
+  "name": "P5",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 212
+ },
+ {
+  "name": "P6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 166
+ },
+ {
+  "name": "P7",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 185
+ },
+ {
+  "name": "P8",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 177
+ },
+ {
+  "name": "P9",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 159
+ },
+ {
+  "name": "P10",
+  "must": [
+   "add"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 165
+ },
+ {
+  "name": "P11",
+  "must": [
+   "count",
+   "repeats"
+  ],
+  "got": [
+   "count",
+   "repeats",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said both"
+   ],
+   [
+    "count",
+    "count the rows in the register file"
+   ],
+   [
+    "repeats",
+    "look up each reference to see if it appears more than once"
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 290
+ },
+ {
+  "name": "P12",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 327
+ },
+ {
+  "name": "P13",
+  "must": [
+   "count",
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 4,
+  "tokens": 376
+ },
+ {
+  "name": "P14",
+  "must": [
+   "area",
+   "compare"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 289
+ },
+ {
+  "name": "P15",
+  "must": [
+   "missing",
+   "count"
+  ],
+  "got": [
+   "missing",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said both"
+   ],
+   [
+    "missing",
+    "Use the missing job to find items present in the GeoPackage file but absent in the CSV file."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 189
+ },
+ {
+  "name": "P16",
+  "must": [
+   "look_up",
+   "compare"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 4,
+  "tokens": 355
+ }
+]

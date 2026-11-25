@@ -1,11 +1,10 @@
 # Progress of the home laptop
 
-Written 25 Nov 2026, 08:13. Updated every hour while the queue is running.
+Written 25 Nov 2026, 08:14. Updated every hour while the queue is running.
 
 **Last things started**
 
 ```
-[06:29] J1 J2 J3 J4
 [06:29] J1 J2 J3 J4 blind
 [06:29] S1 S2 S3 S4 S5 W3 W5 W5b Y7
 [06:29] S1 S2 S3 S4 S5 W3 W5 W5b Y7 V2 V3 blind
@@ -13,6 +12,7 @@ Written 25 Nov 2026, 08:13. Updated every hour while the queue is running.
 [06:29] X1 X5 X7 XV
 [06:45] H1 H2 H3 HV
 [07:01] G1 GV X5 XV H1 HV blind
+[08:14] A5 A7 V1 W5 train_note
 ```
 
 **All scores so far** (all jobs exactly right; main job right in brackets)
@@ -28,6 +28,7 @@ A7        1        8/9 ( 9)        12/16 (15)        27/40 (31)                 
 S2        1        7/9 ( 7)        12/16 (13)        27/40 (34)                   -
 V1        3        8/9 ( 8)        14/16 (15)        27/40 (32)                   -
 A5        1        7/9 ( 7)        13/16 (14)        26/40 (31)                   -
+HV        3        8/9 ( 9)        10/16 (12)        26/40 (30)                   -
 S5        1        6/9 ( 7)        13/16 (14)        26/40 (33)                   -
 W5        5        8/9 ( 8)        12/16 (14)        26/40 (31)                   -
 X5        1        9/9 ( 9)        13/16 (15)        26/40 (32)                   -
@@ -56,7 +57,6 @@ G2        1        2/9 ( 4)        10/16 (12)                   -               
 G3        1        2/9 ( 3)         7/16 ( 9)                   -                 -
 H2        1        3/9 ( 8)        10/16 (12)                   -                 -
 H3        1        7/9 ( 7)        11/16 (12)                   -                 -
-HV        3        8/9 ( 9)        10/16 (12)                   -                 -
 X1        1        6/9 ( 7)        13/16 (14)                   -                 -
 X7        1        8/9 ( 9)        13/16 (15)                   -                 -
 ```

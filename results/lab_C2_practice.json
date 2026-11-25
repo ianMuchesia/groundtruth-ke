@@ -1,0 +1,400 @@
+[
+ {
+  "name": "P1",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value('Liverpool tree orders', 'no confirmed date')"
+   ],
+   [
+    "count",
+    "count_rows(['Liverpool tree orders'], 'no confirmed date')"
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 44
+ },
+ {
+  "name": "P2",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value(what='orders', where='year=2013')"
+   ],
+   [
+    "count",
+    "count_rows([what], condition='year=2013')"
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 50
+ },
+ {
+  "name": "P3",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value(tree_file)"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 21
+ },
+ {
+  "name": "P4",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value('TPO401', 'register')"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 28
+ },
+ {
+  "name": "P5",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "add"
+  ],
+  "parts": [
+   [
+    "add",
+    "sum([energy_services('Helsinki', '2023')])"
+   ],
+   [
+    "add",
+    "sum([energy_services('Helsinki', '2024')])"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 51
+ },
+ {
+  "name": "P6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value(2025_bus_journeys)"
+   ],
+   [
+    "look_up",
+    "find_value(2019_bus_journeys)"
+   ],
+   [
+    "compare",
+    "percent(2019_bus_journeys, 2025_bus_journeys)"
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 67
+ },
+ {
+  "name": "P7",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "divide"
+  ],
+  "parts": [
+   [
+    "divide",
+    "average_per(protected_trees_total, number_of_orders)"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 27
+ },
+ {
+  "name": "P8",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    "area_of(TPO415)"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 24
+ },
+ {
+  "name": "P9",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    "area_of(zone 1603/G1)"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 27
+ },
+ {
+  "name": "P10",
+  "must": [
+   "add"
+  ],
+  "got": [
+   "add",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value('energy used for transport', 'Helsinki'), 'find_value('energy used for transport', 'Espoo'), 'find_value('energy used for transport', 'Vantaa')"
+   ],
+   [
+    "add",
+    "sum([result1, result2, result3])"
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 71
+ },
+ {
+  "name": "P11",
+  "must": [
+   "count",
+   "repeats"
+  ],
+  "got": [
+   "count",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "count",
+    "count_rows([\"orders\", \"reference\"], \"order_id\")"
+   ],
+   [
+    "repeats",
+    "find_duplicates([\"orders\", \"reference\"])"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 44
+ },
+ {
+  "name": "P12",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value('TPO415', 'order_history.txt')"
+   ],
+   [
+    "days",
+    "days_between(find_value('TPO415', 'order_history.txt'), 'today')"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 53
+ },
+ {
+  "name": "P13",
+  "must": [
+   "count",
+   "true_or_false"
+  ],
+  "got": [
+   "count",
+   "look_up",
+   "missing"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value('orders', '2011')"
+   ],
+   [
+    "count",
+    "count_rows(['orders'], lambda x: x.year == 2011)"
+   ],
+   [
+    "missing",
+    "only_in(['new orders'], ['all new orders in England'])"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 65
+ },
+ {
+  "name": "P14",
+  "must": [
+   "area",
+   "compare"
+  ],
+  "got": [
+   "area",
+   "compare"
+  ],
+  "parts": [
+   [
+    "area",
+    "area_of('zones 1907/A1')"
+   ],
+   [
+    "area",
+    "area_of('zones 1935/A1')"
+   ],
+   [
+    "compare",
+    "difference(area_of('zones 1907/A1'), area_of('zones 1935/A1'))"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 74
+ },
+ {
+  "name": "P15",
+  "must": [
+   "missing",
+   "count"
+  ],
+  "got": [
+   "count",
+   "unknown"
+  ],
+  "parts": [
+   [
+    "unknown",
+    "read_file"
+   ],
+   [
+    "count",
+    "count_rows"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 25
+ },
+ {
+  "name": "P16",
+  "must": [
+   "look_up",
+   "compare"
+  ],
+  "got": [
+   "add",
+   "area",
+   "days"
+  ],
+  "parts": [
+   [
+    "area",
+    "area_of(Vantaa)"
+   ],
+   [
+    "days",
+    "days_between(2024-01-01, 2023-01-01)"
+   ],
+   [
+    "add",
+    "sum([Vantaa's energy use in 2023, Vantaa's energy use in 2024])"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 83
+ }
+]

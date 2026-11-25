@@ -1,0 +1,379 @@
+[
+ {
+  "name": "P1",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "days"
+  ],
+  "parts": [
+   [
+    "days",
+    "[1] Use the 'days' job to calculate the difference between today and the last confirmed date."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 2,
+  "tokens": 0
+ },
+ {
+  "name": "P2",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "[number] Use the count command to tally the rows matching the year 2013."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 2,
+  "tokens": 0
+ },
+ {
+  "name": "P3",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "[we do not have a complete list of all trees or we are unsure about the health status of each one] We cannot determine if every tree is healthy because we do not have a complete list of all trees or the health status for each individual tree."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 2,
+  "tokens": 0
+ },
+ {
+  "name": "P4",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "[Order TPO401 has no end date in the register. Does that mean it can never be cancelled?] Look up the order in the register to check its end date."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 2,
+  "tokens": 0
+ },
+ {
+  "name": "P5",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "days"
+  ],
+  "parts": [
+   [
+    "days",
+    "[2024] Use the 'days' job to calculate the difference between the two years."
+   ],
+   [
+    "days",
+    "[2023] Use the 'days' job to calculate the difference between two dates."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 0
+ },
+ {
+  "name": "P6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "[Bus journeys in the North East were lower in 2025 than in 2019. What percentage drop is that?] Compare the values for 2025 and 2019 to find the difference."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 2,
+  "tokens": 0
+ },
+ {
+  "name": "P7",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "[number] Count the rows in the file that match Liverpool."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 2,
+  "tokens": 0
+ },
+ {
+  "name": "P8",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "area",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "[TPO415] Search for the string 'TPO415' in the file."
+   ],
+   [
+    "area",
+    "[place name] Use the 'area' job to calculate the size of the location defined by order TPO415."
+   ],
+   [
+    "area",
+    "[specific location or feature] Use the 'area' job to calculate the size of the protected zone."
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 4,
+  "tokens": 0
+ },
+ {
+  "name": "P9",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    "[How many square metres does zone 1603/G1 cover?] Use the area function to calculate the size of zone 1603/G1."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 2,
+  "tokens": 0
+ },
+ {
+  "name": "P10",
+  "must": [
+   "add"
+  ],
+  "got": [
+   "distance",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "distance",
+    "[Helsinki] Use the 'area' job to calculate the distance between Helsinki and Espoo, then add that result to the distance between Helsinki and Vantaa."
+   ],
+   [
+    "look_up",
+    "[Espoo] Find something that is already written in the file."
+   ],
+   [
+    "distance",
+    "[Vantaa] Use the 'area' job to calculate the total distance traveled by vehicles in each city and sum them up."
+   ],
+   [
+    "look_up",
+    "[2024] Find something that is already written in the file."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 5,
+  "tokens": 0
+ },
+ {
+  "name": "P11",
+  "must": [
+   "count",
+   "repeats"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "[1] count the number of orders in the register"
+   ],
+   [
+    "count",
+    "[2] count the number of orders in the register"
+   ],
+   [
+    "count",
+    "[3] count the number of orders in the register"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 4,
+  "tokens": 0
+ },
+ {
+  "name": "P12",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "days"
+  ],
+  "parts": [
+   [
+    "days",
+    "[date] Use the 'days' job to calculate the difference between the order date and the confirmation date."
+   ],
+   [
+    "days",
+    "[yes/no] Use 'days' to calculate the time difference between the order date and the confirmation date."
+   ],
+   [
+    "days",
+    "[days] Use the 'days' function to calculate the difference between two dates."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 4,
+  "tokens": 0
+ },
+ {
+  "name": "P13",
+  "must": [
+   "count",
+   "true_or_false"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "[How many orders were made in 2011? Can we say that was all the new orders in England?] Use the 'count' job to tally the number of orders for each year and then sum them up for 2011."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 2,
+  "tokens": 0
+ },
+ {
+  "name": "P14",
+  "must": [
+   "area",
+   "compare"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    "[What are the areas of zones 1907/A1 and 1935/A1, and how much bigger is the larger one?] Work out how big a place is."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 2,
+  "tokens": 0
+ },
+ {
+  "name": "P15",
+  "must": [
+   "missing",
+   "count"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "[GeoPackage] Use the 'missing' job to identify records present in the GeoPackage file but absent from the CSV file."
+   ],
+   [
+    "missing",
+    "[1000] Use the 'missing' job to identify records present in the GeoPackage but absent in the CSV."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 0
+ },
+ {
+  "name": "P16",
+  "must": [
+   "look_up",
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "[Vantaa's total energy use in 2024] Look up the specific data entry for Vantaa's energy use in 2024."
+   ],
+   [
+    "compare",
+    "[how much higher or lower] Calculate the difference between two numbers"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 0
+ }
+]
