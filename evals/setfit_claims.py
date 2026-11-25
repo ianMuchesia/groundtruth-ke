@@ -2,28 +2,38 @@
 F3: claim -> added to the other jobs; no claim -> claim taken out.   F4: claim -> only the claim; else qwen as it was.
 F6: claim -> only the claim, unless qwen already listed it (then qwen stays). Thought of AFTER seeing M4 break B28.
 
-Run:  outputs/setfit_env/bin/python evals/setfit_claims.py
+Laptop:  HF_HUB_OFFLINE=1 outputs/setfit_env/bin/python evals/setfit_claims.py
+Colab:   BASE=google/embeddinggemma-2 SEED=0 python evals/setfit_claims.py
 """
 import json
 import os
 
-os.environ["HF_HUB_OFFLINE"] = "1"
+import torch
 from datasets import Dataset
 from setfit import SetFitModel, Trainer, TrainingArguments
 
 import lab
 
+BASE, SEED = os.environ.get("BASE", "sentence-transformers/all-MiniLM-L6-v2"), int(os.environ.get("SEED", 0))
+PRE = "task: classification | query: " if "gemma" in BASE else ""
+TAG = "" if "MiniLM" in BASE and SEED == 0 else f"{BASE.split('/')[-1][:5]}s{SEED}"
+SETS = [x for x in ("train", "practice", "blind") if x != "train" or (lab.ROOT / "data" / "Train.csv").exists()]
 ex = json.loads((lab.ROOT / "evals" / "setfit_examples.json").read_text())
-model = SetFitModel.from_pretrained("sentence-transformers/all-MiniLM-L6-v2", device="cpu")
-Trainer(model=model, train_dataset=Dataset.from_dict({"text": [e["question"] for e in ex], "label": [e["job"] for e in ex]}),
-        args=TrainingArguments(batch_size=16, num_epochs=1, num_iterations=10, seed=0, report_to="none",
+model = SetFitModel.from_pretrained(BASE, device="cuda" if torch.cuda.is_available() else "cpu")
+model.model_body.float()
+print("base:", BASE, "  on:", model.model_body.device, "  seed", SEED, flush=True)
+Trainer(model=model, train_dataset=Dataset.from_dict({"text": [PRE + e["question"] for e in ex], "label": [e["job"] for e in ex]}),
+        args=TrainingArguments(batch_size=int(os.environ.get("BATCH", 16)), num_epochs=1, num_iterations=10, seed=SEED, report_to="none",
                                output_dir=str(lab.ROOT / "outputs" / "setfit_out"), save_strategy="no")).train()
 said = {}
-for which in ("train", "practice", "blind"):
+for which in SETS:
     qs = lab.questions(which)
-    said[which] = dict(zip([q[0] for q in qs], [str(x) for x in model.predict([q[1] for q in qs])]))
-(lab.ROOT / "outputs" / "setfit_said.json").write_text(json.dumps(said, indent=1))
+    said[which] = dict(zip([q[0] for q in qs], [str(x) for x in model.predict([PRE + q[1] for q in qs])]))
+(lab.ROOT / "outputs" / f"setfit_said{TAG}.json").write_text(json.dumps(said, indent=1))
 
+for which in SETS:
+    qs = lab.questions(which)
+    print(f"the label alone, {which}: main job right {sum(said[which][q[0]] in q[2] for q in qs)}/{len(qs)}")
 for base in ("W3", "S1"):
     for rule in ("F3", "F4", "F6"):
         for which in said:
@@ -44,4 +54,4 @@ for base in ("W3", "S1"):
             f = [r["claim"] for r in rows if "true_or_false" not in r["must"]]
             print(f"=== {rule}on{base} {which}: exact {sum(r['ok'] for r in rows)}/{len(rows)}   claims found {sum(c)}/{len(c)}"
                   f"   false alarms {sum(f)}/{len(f)}", flush=True)
-            (lab.ROOT / "outputs" / f"lab_{rule}on{base}_{which}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
+            (lab.ROOT / "outputs" / f"lab_{rule}on{base}{TAG}_{which}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
