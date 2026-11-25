@@ -1,18 +1,18 @@
 # Progress of the home laptop
 
-Written 25 Nov 2026, 11:15. Updated every hour while the queue is running.
+Written 25 Nov 2026, 12:15. Updated every hour while the queue is running.
 
 **Last things started**
 
 ```
-[09:59] all done
-[09:59] sorter
-[10:04] smol one menu at a time
-[10:04] smolA4
 [10:23] smolA5
 [10:42] smolA7
 [11:01] smolV1
 [11:01] smolS1
+[11:20] smolS2
+[11:39] smolS3
+[11:57] smolW3
+[11:57] smolX5
 ```
 
 **All scores so far** (all jobs exactly right; main job right in brackets)
@@ -43,12 +43,16 @@ S3        1        7/9 ( 8)        14/16 (15)        23/40 (30)                 
 S4        1        8/9 ( 8)        11/16 (13)        23/40 (28)                   -
 V2        2        6/9 ( 7)        11/16 (14)        23/40 (31)                   -
 GV        3        3/9 ( 4)         8/16 (11)        22/40 (30)                   -
+smolS3     1        3/9 ( 3)         7/16 ( 9)        22/40 (32)                   -
 J2        3        4/9 ( 4)         6/16 ( 7)        20/40 (27)                   -
 J4        5        5/9 ( 5)         6/16 ( 7)        20/40 (25)                   -
 Z5        3        6/9 ( 7)         7/16 ( 9)        19/40 (27)                   -
 smolA5     1        3/9 ( 4)         8/16 (13)        18/40 (29)                   -
+smolS1     1        6/9 ( 6)        11/16 (13)        17/40 (24)                   -
+smolW3     3        7/9 ( 7)        11/16 (12)        17/40 (26)                   -
 G1        1        1/9 ( 3)         8/16 ( 9)        16/40 (21)                   -
 smolA7     1        3/9 ( 4)         9/16 (11)        16/40 (24)                   -
+smolS2     1        5/9 ( 5)         7/16 ( 9)        16/40 (24)                   -
 smolV1     3        4/9 ( 5)        10/16 (11)        16/40 (27)                   -
 smolA4     1        3/9 ( 4)         8/16 ( 9)        15/40 (26)                   -
 J1        2        2/9 ( 2)         2/16 ( 3)        13/40 (17)                   -
@@ -76,7 +80,7 @@ L6        1        4/9 ( 6)         7/16 (12)                   -               
 T1        1        0/9 ( 0)         3/16 ( 3)                   -                 -
 X1        1        6/9 ( 7)        13/16 (14)                   -                 -
 X7        1        8/9 ( 9)        13/16 (15)                   -                 -
-smolS1     1        6/9 ( 6)        11/16 (13)                   -                 -
+smolX5     1        4/9 ( 5)        15/16 (15)                   -                 -
 ```
 
 **Sorter**

@@ -1,0 +1,238 @@
+[
+ {
+  "name": "T1",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 67
+ },
+ {
+  "name": "T2",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "look_up",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    ""
+   ],
+   [
+    "look_up",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 95
+ },
+ {
+  "name": "T3",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "look_up",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 215
+ },
+ {
+  "name": "T4",
+  "must": [
+   "missing",
+   "repeats"
+  ],
+  "got": [
+   "missing",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "missing",
+    ""
+   ],
+   [
+    "repeats",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 79
+ },
+ {
+  "name": "T5",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "days",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 129
+ },
+ {
+  "name": "T6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    ""
+   ],
+   [
+    "compare",
+    ""
+   ],
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 190
+ },
+ {
+  "name": "T7",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 135
+ },
+ {
+  "name": "T8",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "add",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "add",
+    ""
+   ],
+   [
+    "look_up",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 116
+ },
+ {
+  "name": "T9",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "add",
+   "compare"
+  ],
+  "parts": [
+   [
+    "add",
+    ""
+   ],
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 114
+ }
+]

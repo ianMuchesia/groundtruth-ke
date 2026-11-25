@@ -1,0 +1,970 @@
+[
+ {
+  "name": "B1",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "Use the missing job to find the number of patches that are woodland by comparing the woodland zones map with the zones map used for the Allerton Manor golf course."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 71
+ },
+ {
+  "name": "B2",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "use the missing job to find the species that is in the tree points GeoJSON but not in the other data"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 68
+ },
+ {
+  "name": "B3",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Check the DfT website for updates."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 56
+ },
+ {
+  "name": "B4",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "add",
+   "compare",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "Check the percentage of bus trips in London compared to the total in England"
+   ],
+   [
+    "compare",
+    "Calculate the proportion of bus trips in London to the total in England"
+   ],
+   [
+    "add",
+    "Sum up all bus trips in England"
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 139
+ },
+ {
+  "name": "B5",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "add",
+   "compare",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "compare",
+    "calculate the percentage change using the formula ((new value - old value) / old value) * 100"
+   ],
+   [
+    "add",
+    "read the data from the file for the years ending March 2010 and March 2025"
+   ],
+   [
+    "repeats",
+    "subtract the number of bus journeys in 2010 from the number in 2025"
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 187
+ },
+ {
+  "name": "B6",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "group the orders by decade and count the number of orders in each decade"
+   ],
+   [
+    "true_or_false",
+    "find the decade with the highest count of orders"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 92
+ },
+ {
+  "name": "B7",
+  "must": [
+   "distance"
+  ],
+  "got": [
+   "distance"
+  ],
+  "parts": [
+   [
+    "distance",
+    "Use the distance job to calculate the distance between the two trees."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 67
+ },
+ {
+  "name": "B8",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "add",
+   "missing",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "Check if the total activity is the same in both workbooks."
+   ],
+   [
+    "add",
+    "Add the activity from both workbooks."
+   ],
+   [
+    "missing",
+    "Stack the workbooks and read the total activity."
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 129
+ },
+ {
+  "name": "B9",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "add",
+   "divide"
+  ],
+  "parts": [
+   [
+    "add",
+    "Sum the vehicle kilometres for all buses in England as of March 2025."
+   ],
+   [
+    "divide",
+    "Divide the total vehicle kilometres by the number of buses in England."
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 126
+ },
+ {
+  "name": "B10",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "use the missing job to find the trees in one list and compare with the other list"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 60
+ },
+ {
+  "name": "B11",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "Count the rows where the uprn box is empty."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 58
+ },
+ {
+  "name": "B12",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the information in the file"
+   ],
+   [
+    "look_up",
+    "Look up the information in the file"
+   ],
+   [
+    "days",
+    "Calculate the difference between the two dates"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 134
+ },
+ {
+  "name": "B13",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "Check if the tree is in trees.gpkg"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 50
+ },
+ {
+  "name": "B14",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "subtract the electric heating value from the oil heating value"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 56
+ },
+ {
+  "name": "B15",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "Use the missing job to find the authorities with more journeys in 2025 than in 2010, then count them."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 78
+ },
+ {
+  "name": "B16",
+  "must": [
+   "add"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the data from the file for district heating in Helsinki in 2024."
+   ],
+   [
+    "look_up",
+    "Look up the data from the file for oil heating in Helsinki in 2024."
+   ],
+   [
+    "look_up",
+    "Look up the data from the file for electric heating in Helsinki in 2024."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 169
+ },
+ {
+  "name": "B17",
+  "must": [
+   "count",
+   "compare"
+  ],
+  "got": [
+   "count",
+   "divide"
+  ],
+  "parts": [
+   [
+    "count",
+    "count the number of zones"
+   ],
+   [
+    "divide",
+    "divide the tally by 727"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 80
+ },
+ {
+  "name": "B18",
+  "must": [
+   "true_or_false",
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "Judge if the statement is true."
+   ],
+   [
+    "compare",
+    "Compare the energy usage in 1990 and 2024."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 91
+ },
+ {
+  "name": "B19",
+  "must": [
+   "repeats"
+  ],
+  "got": [
+   "repeats"
+  ],
+  "parts": [
+   [
+    "repeats",
+    "Use the 'repeats' job to find property numbers that appear more than once in the file."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 64
+ },
+ {
+  "name": "B20",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "Use the judge job to compare the mileage costs and determine which councils meet the 40% threshold."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 75
+ },
+ {
+  "name": "B21",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the species of T3 in the file"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 52
+ },
+ {
+  "name": "B22",
+  "must": [
+   "look_up",
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the data in the file"
+   ],
+   [
+    "compare",
+    "Compare the figures for Espoo and Vantaa"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 98
+ },
+ {
+  "name": "B23",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "Check if energy usage is a reliable indicator of frugality."
+   ],
+   [
+    "true_or_false",
+    "Consider if other factors could influence energy usage."
+   ],
+   [
+    "true_or_false",
+    "Evaluate if energy usage directly correlates with frugality."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 142
+ },
+ {
+  "name": "B24",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "compare",
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "days",
+    "subtract 2005 from 2025"
+   ],
+   [
+    "look_up",
+    "look up the occupancy sheet in bus03"
+   ],
+   [
+    "compare",
+    "compare the average number of people per bus to 20 and count the years"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 151
+ },
+ {
+  "name": "B25",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the percentage of England's total estimated net support in the year ending March 2025 that was allocated to the fare cap."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 83
+ },
+ {
+  "name": "B26",
+  "must": [
+   "area",
+   "compare"
+  ],
+  "got": [
+   "area",
+   "compare"
+  ],
+  "parts": [
+   [
+    "area",
+    "Use the area job to calculate the area of each woodland in square metres."
+   ],
+   [
+    "compare",
+    "Compare the areas of the two woodlands using the compare job."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 126
+ },
+ {
+  "name": "B27",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "add",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "Check if the increase of 2,000% is realistic and supported by data."
+   ],
+   [
+    "add",
+    "Use the headline 'Helsinki's factory boom surpasses expectations with over 2,000% increase in 'Teollisuus ja työkoneet' between 2023 and 2024.'"
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 133
+ },
+ {
+  "name": "B28",
+  "must": [
+   "count",
+   "true_or_false"
+  ],
+  "got": [
+   "missing",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "missing",
+    "use the missing job to find the number of trees in tpo-trees.csv that are not in the confirmed dates list"
+   ],
+   [
+    "true_or_false",
+    "use the judge job to evaluate the truthfulness of the statement that the trees were never protected"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 120
+ },
+ {
+  "name": "B29",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "look_up the data from the relevant source for 2025"
+   ],
+   [
+    "compare",
+    "compare the number of bus journeys per resident for each local authority"
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 111
+ },
+ {
+  "name": "B30",
+  "must": [
+   "look_up",
+   "divide"
+  ],
+  "got": [
+   "add",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the bus journeys for those years in the file."
+   ],
+   [
+    "add",
+    "Add the bus journeys for the two years, divide by 2."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 108
+ },
+ {
+  "name": "B31",
+  "must": [
+   "missing"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "Use the 'missing' job to find orders in the register CSV that are not present in either GeoJSON map."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 65
+ },
+ {
+  "name": "B32",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "Check if the inflation rate between 2005 and 2025 is accounted for in the given figures."
+   ],
+   [
+    "true_or_false",
+    "Assess the overall trend and significance of the fare income increase."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 106
+ },
+ {
+  "name": "B33",
+  "must": [
+   "count",
+   "look_up"
+  ],
+  "got": [
+   "look_up",
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "Use the 'missing' job to find the difference between the total number of trees and the number of trees in each zone."
+   ],
+   [
+    "missing",
+    "Use the 'missing' job to find the difference between the total number of trees and the number of single trees."
+   ],
+   [
+    "look_up",
+    "Use the 'look_up' job to find the date in the order register."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 160
+ },
+ {
+  "name": "B34",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Compare the two values on BUS06e"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 53
+ },
+ {
+  "name": "B35",
+  "must": [
+   "look_up",
+   "compare",
+   "true_or_false"
+  ],
+  "got": [
+   "compare",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the data in the file for March 2019."
+   ],
+   [
+    "look_up",
+    "Look up the data in the file for March 2025."
+   ],
+   [
+    "compare",
+    "Compare the bus fleets for March 2019 and March 2025."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 151
+ },
+ {
+  "name": "B36",
+  "must": [
+   "count",
+   "divide"
+  ],
+  "got": [
+   "divide",
+   "missing",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "missing",
+    "Use the 'missing' job to find the total number of protected tree points in the GeoJSON."
+   ],
+   [
+    "repeats",
+    "Use the 'repeats' job to find the number of unique orders."
+   ],
+   [
+    "divide",
+    "Use the 'divide' job to calculate the average number of protected tree points per order."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 162
+ },
+ {
+  "name": "B37",
+  "must": [
+   "add",
+   "compare"
+  ],
+  "got": [
+   "add",
+   "compare"
+  ],
+  "parts": [
+   [
+    "add",
+    "Use the add job to sum up the bus journeys for each year."
+   ],
+   [
+    "add",
+    "Use the add job to sum up the bus journeys for each year."
+   ],
+   [
+    "compare",
+    "Use the compare job to find the difference between the two totals."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 176
+ },
+ {
+  "name": "B38",
+  "must": [
+   "true_or_false",
+   "look_up"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the end date in the file for TPO005."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 61
+ },
+ {
+  "name": "B39",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "read the Helsinki region workbook"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 52
+ },
+ {
+  "name": "B40",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "Use the missing job to find the number of Sycamore trees in the TPO for Sudley House."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 77
+ }
+]
