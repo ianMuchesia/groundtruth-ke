@@ -1,0 +1,206 @@
+[
+ {
+  "name": "T1",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 59
+ },
+ {
+  "name": "T2",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 58
+ },
+ {
+  "name": "T3",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "divide"
+  ],
+  "parts": [
+   [
+    "divide",
+    ""
+   ],
+   [
+    "divide",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 138
+ },
+ {
+  "name": "T4",
+  "must": [
+   "missing",
+   "repeats"
+  ],
+  "got": [
+   "missing",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "repeats",
+    ""
+   ],
+   [
+    "missing",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 120
+ },
+ {
+  "name": "T5",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "days",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 93
+ },
+ {
+  "name": "T6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    ""
+   ],
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 142
+ },
+ {
+  "name": "T7",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 59
+ },
+ {
+  "name": "T8",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "divide"
+  ],
+  "parts": [
+   [
+    "divide",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 58
+ },
+ {
+  "name": "T9",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    ""
+   ],
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 128
+ }
+]

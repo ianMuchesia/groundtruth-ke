@@ -1,0 +1,343 @@
+[
+ {
+  "name": "P1",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 5,
+  "tokens": 168
+ },
+ {
+  "name": "P2",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count rows where the year column equals 2013"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 5,
+  "tokens": 185
+ },
+ {
+  "name": "P3",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 5,
+  "tokens": 165
+ },
+ {
+  "name": "P4",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 5,
+  "tokens": 175
+ },
+ {
+  "name": "P5",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Compare the energy usage figures for Helsinki in 2024 and 2023."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 5,
+  "tokens": 212
+ },
+ {
+  "name": "P6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 5,
+  "tokens": 166
+ },
+ {
+  "name": "P7",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 5,
+  "tokens": 185
+ },
+ {
+  "name": "P8",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 5,
+  "tokens": 177
+ },
+ {
+  "name": "P9",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 5,
+  "tokens": 159
+ },
+ {
+  "name": "P10",
+  "must": [
+   "add"
+  ],
+  "got": [
+   "add"
+  ],
+  "parts": [
+   [
+    "add",
+    "Add up numbers that are already written in the file."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 5,
+  "tokens": 165
+ },
+ {
+  "name": "P11",
+  "must": [
+   "count",
+   "repeats"
+  ],
+  "got": [
+   "count",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "count",
+    "count the rows in the register file"
+   ],
+   [
+    "repeats",
+    "look up each reference to see if it appears more than once"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 5,
+  "tokens": 290
+ },
+ {
+  "name": "P12",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 5,
+  "tokens": 327
+ },
+ {
+  "name": "P13",
+  "must": [
+   "count",
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 5,
+  "tokens": 376
+ },
+ {
+  "name": "P14",
+  "must": [
+   "area",
+   "compare"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said judge"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 5,
+  "tokens": 289
+ },
+ {
+  "name": "P15",
+  "must": [
+   "missing",
+   "count"
+  ],
+  "got": [
+   "missing",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "the claim question said both"
+   ],
+   [
+    "missing",
+    "Use the missing job to find items present in the GeoPackage file but absent in the CSV file."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 5,
+  "tokens": 189
+ },
+ {
+  "name": "P16",
+  "must": [
+   "look_up",
+   "compare"
+  ],
+  "got": [
+   "add",
+   "compare"
+  ],
+  "parts": [
+   [
+    "add",
+    "Find the value for 2024 and sum it with the value for 2023 to get the total."
+   ],
+   [
+    "compare",
+    "Subtract the 2023 value from the 2024 value to find the difference."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 5,
+  "tokens": 355
+ }
+]
