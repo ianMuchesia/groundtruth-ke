@@ -12,6 +12,7 @@ distance, add, compare, divide, true_or_false. It does not answer anything. Code
 | What | Where |
 |---|---|
 | Scores as they come in from the home laptop | branch `home-progress`, file `PROGRESS.md` (updated every hour) |
+| Every result, question by question (Train: marks only) | branch `home-progress`, folder `results/` |
 | All the ways of asking | `evals/lab.py` |
 | The same ways with another model | `evals/lab_smol.py` |
 | Score table, and which jobs get mixed up | `evals/confusion.py` |
@@ -92,6 +93,19 @@ from google.colab import drive; drive.mount('/content/drive')
 - Colab cannot push (read-only token, on purpose). Push from the work laptop: clone, `git switch evals`,
   change, commit, `git push`. The home laptop pushes only to `home-progress`, so the two never collide.
 - Another model: `LAB_MODEL=name LAB_TAG=mine python evals/lab_smol.py mineA4 practice blind`.
+
+## Look at the home results on the work laptop
+
+```bash
+git clone https://github.com/ianMuchesia/groundtruth-ke.git && cd groundtruth-ke
+git switch evals
+git fetch && git restore --source=origin/home-progress -- results/ && mkdir -p outputs && cp results/*.json outputs/ && rm -r results
+python3 evals/confusion.py all            # every score
+python3 evals/confusion.py W3 blind       # which jobs W3 mixes up
+```
+
+On the same machine, running a way again overwrites the copied result with yours. Give your own runs a `LAB_TAG`
+if you want to keep both, for example `LAB_MODEL=qwen3.5:2b LAB_TAG=gpu python3 evals/lab_smol.py gpuW3 practice blind`.
 
 ## The architecture plan
 
