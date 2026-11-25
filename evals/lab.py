@@ -166,12 +166,18 @@ def B2(q):
     return [(best[0], " ".join(f"{j}:{s[j]:.1f}" for j in best[:3]))], 1, 1
 
 
-def T1(q):
+def thinking(room):
     """Let it think first."""
-    r = ask(parts_prompt(how=False).replace("{q}", q), obj(answers=listing(obj(they_want=TEXT, job=JOB))),
-            think=True, num=1500)
-    a = as_json(r).get("answers", [])
-    return [(p["job"], p["they_want"]) for p in a], 1, r.get("eval_count", 0)
+    def run(q):
+        r = ask(parts_prompt(how=False).replace("{q}", q), obj(answers=listing(obj(they_want=TEXT, job=JOB))),
+                think=True, num=room)
+        a = as_json(r).get("answers", [])
+        return [(p["job"], p["they_want"]) for p in a], 1, r.get("eval_count", 0)
+    return run
+
+
+T1 = thinking(1500)                                # too little room: 22 of 25 never got to answer
+T2 = thinking(5000)                                # for a GPU
 
 
 # ---------------------------------------------------------------- second batch (after Opus's advice, 24 Nov)
