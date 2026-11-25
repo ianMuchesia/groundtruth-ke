@@ -1,0 +1,875 @@
+[
+ {
+  "name": "B1",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count the rows on the zones map that represent woodland."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 166
+ },
+ {
+  "name": "B2",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "Identify and count the occurrences of each tree species within the provided GeoJSON file."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 186
+ },
+ {
+  "name": "B3",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "days"
+  ],
+  "parts": [
+   [
+    "days",
+    "Find out when the next update is scheduled."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 181
+ },
+ {
+  "name": "B4",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Find the total number of bus trips and find London's share, then compare their gap as a percent."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 250
+ },
+ {
+  "name": "B5",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "compare two numbers to find the gap as a percent."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 162
+ },
+ {
+  "name": "B6",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "Group orders by their decade and count each group."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 163
+ },
+ {
+  "name": "B7",
+  "must": [
+   "distance"
+  ],
+  "got": [
+   "distance"
+  ],
+  "parts": [
+   [
+    "distance",
+    "Work out how far apart two places are."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 162
+ },
+ {
+  "name": "B8",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "By comparing the two lists and finding any missing items."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 168
+ },
+ {
+  "name": "B9",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "divide"
+  ],
+  "parts": [
+   [
+    "divide",
+    "Calculate total vehicle km for all buses, then divide by the number of buses to find an average."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 202
+ },
+ {
+  "name": "B10",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count the rows that fit on the map"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 166
+ },
+ {
+  "name": "B11",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "count how many rows have empty uprn values"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 174
+ },
+ {
+  "name": "B12",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find the date written in the file"
+   ],
+   [
+    "days",
+    "Find the confirmation date mentioned in the text."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 404
+ },
+ {
+  "name": "B13",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Check if 'tree' is listed in trees.gpkg."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 211
+ },
+ {
+  "name": "B14",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "compare two numbers to find the difference between them."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 163
+ },
+ {
+  "name": "B15",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "Filter for English local authorities excluding regional rows and England line, then count the number of records where 2025 bus journeys exceed those in 2010."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 232
+ },
+ {
+  "name": "B16",
+  "must": [
+   "add"
+  ],
+  "got": [
+   "add"
+  ],
+  "parts": [
+   [
+    "add",
+    "Add up the values for District heating, oil and electric heating to find the total."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 186
+ },
+ {
+  "name": "B17",
+  "must": [
+   "count",
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "count"
+  ],
+  "parts": [
+   [
+    "compare",
+    "divide the zone count by 727 and multiply by 100"
+   ],
+   [
+    "count",
+    "count the total area values and divide by the grand total."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 257
+ },
+ {
+  "name": "B18",
+  "must": [
+   "true_or_false",
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "Judge if the statement about energy usage is true or false."
+   ],
+   [
+    "compare",
+    "Compare the value in 2024 to the value in 1990."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 295
+ },
+ {
+  "name": "B19",
+  "must": [
+   "repeats"
+  ],
+  "got": [
+   "repeats"
+  ],
+  "parts": [
+   [
+    "repeats",
+    "find anything that appears more than once in the UPRN column"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 186
+ },
+ {
+  "name": "B20",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "Find the count of rows where the authority pays for more than 40% of the bus mileage."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 181
+ },
+ {
+  "name": "B21",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count the rows that fit in the file using the TPO244 data."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 193
+ },
+ {
+  "name": "B22",
+  "must": [
+   "look_up",
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Find the data for Espoo and Vantaa in the file."
+   ],
+   [
+    "compare",
+    "Use the 'add' job to sum the values for Espoo and Vantaa, then compare them to find the gap."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 288
+ },
+ {
+  "name": "B23",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "The fact that Kauniainen used less energy than other municipalities does not prove its residents are the most frugal because it could be due to fewer people, smaller population density, or different habits."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 255
+ },
+ {
+  "name": "B24",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "Use 'count' on the occupancy sheet filtered by year and passenger count."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 194
+ },
+ {
+  "name": "B25",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Calculate the gap between two numbers as a percentage."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 173
+ },
+ {
+  "name": "B26",
+  "must": [
+   "area",
+   "compare"
+  ],
+  "got": [
+   "area",
+   "compare"
+  ],
+  "parts": [
+   [
+    "area",
+    "Use the 'area' job with the TPO495 location details."
+   ],
+   [
+    "compare",
+    "Subtract the first area from the second area."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 356
+ },
+ {
+  "name": "B27",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Use the compare job to find if the increase of more than 2,000% is safe."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 177
+ },
+ {
+  "name": "B28",
+  "must": [
+   "count",
+   "true_or_false"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count rows with no confirmed date"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 308
+ },
+ {
+  "name": "B29",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "Identify the specific entity being asked about in the text."
+   ],
+   [
+    "compare",
+    "Compare the rankings of different authorities to find the highest one."
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 220
+ },
+ {
+  "name": "B30",
+  "must": [
+   "look_up",
+   "divide"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "list Cornwall's bus journeys for the specified years"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 312
+ },
+ {
+  "name": "B31",
+  "must": [
+   "missing"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Identify orders that have no corresponding tree points or zones in the GeoJSON data"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 258
+ },
+ {
+  "name": "B32",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "calculate the difference between nominal and inflation-adjusted values"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 3,
+  "tokens": 162
+ },
+ {
+  "name": "B33",
+  "must": [
+   "count",
+   "look_up"
+  ],
+  "got": [
+   "count",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the entry from the register with the confirmation date."
+   ],
+   [
+    "count",
+    "Count rows that meet a specific zone criteria in the file."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 388
+ },
+ {
+  "name": "B34",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Calculate the difference between two values as a percent."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 163
+ },
+ {
+  "name": "B35",
+  "must": [
+   "look_up",
+   "compare",
+   "true_or_false"
+  ],
+  "got": [
+   "compare",
+   "look_up",
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Subtract the March 2019 count from the March 2025 count, then divide by the original total to find the gap as a percent."
+   ],
+   [
+    "true_or_false",
+    "Judge based on available evidence and logical reasoning if causation is established."
+   ],
+   [
+    "look_up",
+    "Look up the specific rows of data from the file containing these dates and locations."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 507
+ },
+ {
+  "name": "B36",
+  "must": [
+   "count",
+   "divide"
+  ],
+  "got": [
+   "count",
+   "divide",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "count",
+    "Count the total number of protected tree points in the GeoJSON file."
+   ],
+   [
+    "repeats",
+    "Find the unique orders grouped together to count how many distinct order types exist."
+   ],
+   [
+    "divide",
+    "Calculate the average number of protected tree points per order by dividing the total count by the number of different orders found."
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 453
+ },
+ {
+  "name": "B37",
+  "must": [
+   "add",
+   "compare"
+  ],
+  "got": [
+   "add",
+   "compare"
+  ],
+  "parts": [
+   [
+    "add",
+    "Add up numbers that are already written in the file."
+   ],
+   [
+    "compare",
+    "Find the gap between two totals"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 363
+ },
+ {
+  "name": "B38",
+  "must": [
+   "true_or_false",
+   "look_up"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up the specific entry in the file to find its record."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 218
+ },
+ {
+  "name": "B39",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "look_up"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 194
+ },
+ {
+  "name": "B40",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "Count the rows that match Sycamore."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 3,
+  "tokens": 167
+ }
+]

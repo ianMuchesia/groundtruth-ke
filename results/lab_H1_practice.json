@@ -1,0 +1,338 @@
+[
+ {
+  "name": "P1",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "Find the total number of tree orders in the file and subtract those with confirmed dates."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 58
+ },
+ {
+  "name": "P2",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count the rows in the file where the year is 2013"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 60
+ },
+ {
+  "name": "P3",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "true_or_false"
+  ],
+  "parts": [
+   [
+    "true_or_false",
+    "compare"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 45
+ },
+ {
+  "name": "P4",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "Look up TPO401 in the register to see if it has an end date."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 63
+ },
+ {
+  "name": "P5",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Calculate the difference in energy usage between Helsinki in 2024 and 2023."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 64
+ },
+ {
+  "name": "P6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "compare two numbers to find the gap between them as a percent."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 57
+ },
+ {
+  "name": "P7",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "Count the rows that fit the criteria."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 54
+ },
+ {
+  "name": "P8",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "repeats"
+  ],
+  "parts": [
+   [
+    "repeats",
+    "Use the 'repeats' job to find TPO415 and check its context."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 63
+ },
+ {
+  "name": "P9",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    "Work out how big a place is."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 52
+ },
+ {
+  "name": "P10",
+  "must": [
+   "add"
+  ],
+  "got": [
+   "add"
+  ],
+  "parts": [
+   [
+    "add",
+    "Add up all the energy figures for transport in Helsinki, Espoo and Vantaa."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 62
+ },
+ {
+  "name": "P11",
+  "must": [
+   "count",
+   "repeats"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count the number of orders in the register and check if any reference appears twice."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 59
+ },
+ {
+  "name": "P12",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "check the file for the creation timestamp of TPO415"
+   ],
+   [
+    "days",
+    "subtract the two dates found in the file"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 107
+ },
+ {
+  "name": "P13",
+  "must": [
+   "count",
+   "true_or_false"
+  ],
+  "got": [
+   "missing"
+  ],
+  "parts": [
+   [
+    "missing",
+    "Compare the orders made in 2011 with the new orders in England"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 67
+ },
+ {
+  "name": "P14",
+  "must": [
+   "area",
+   "compare"
+  ],
+  "got": [
+   "area",
+   "compare"
+  ],
+  "parts": [
+   [
+    "area",
+    "Use the 'area' job on each zone code individually."
+   ],
+   [
+    "compare",
+    "Subtract one area measurement from the other."
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 101
+ },
+ {
+  "name": "P15",
+  "must": [
+   "missing",
+   "count"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Compare the number of references in the GeoPackage with those in the CSV."
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 57
+ },
+ {
+  "name": "P16",
+  "must": [
+   "look_up",
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "Calculate total energy for both years and find the difference"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 56
+ }
+]

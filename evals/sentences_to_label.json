@@ -1,0 +1,154 @@
+[
+[
+1,
+"Group orders by decade and count them."
+],
+[
+2,
+"Add up numbers that are already written in the file."
+],
+[
+3,
+"count the rows where the 'date' column is empty or null"
+],
+[
+4,
+"Calculate total vehicle kilometres for all buses and divide by the number of buses."
+],
+[
+5,
+"compare two numbers to find the difference as a percent"
+],
+[
+6,
+"Find duplicates in the UPRN column of the tree data file."
+],
+[
+7,
+"Use the 'days' job to calculate the duration between 2005 and 2025, then divide by 365.25 to get the average annual occupancy."
+],
+[
+8,
+"Check if the tree's name exists in the file."
+],
+[
+9,
+"count the rows where the species is Sycamore"
+],
+[
+10,
+"judge"
+],
+[
+11,
+"compare the total electric heating and oil heating values"
+],
+[
+12,
+"count the rows that fit the criteria"
+],
+[
+13,
+"Use the area function on zone 1603/G1."
+],
+[
+14,
+"sum the values for each heating type and add them together."
+],
+[
+15,
+"count the rows where the uprn box is blank or missing data"
+],
+[
+16,
+"Use the judge job to evaluate if a 2000% increase is safe."
+],
+[
+17,
+"divide the total number of trees by the total number of orders"
+],
+[
+18,
+"check the Helsinki region workbook for a description of how heating numbers are evened out."
+],
+[
+19,
+"Check if TPO401 has an end date in the register."
+],
+[
+20,
+"Find something that is already written in the file."
+],
+[
+21,
+"Work out how far apart two places are."
+],
+[
+22,
+"She is OK doing that because she can use the 'area' job to calculate the total distance."
+],
+[
+23,
+"Find the line containing TPO415 in the file."
+],
+[
+24,
+"Calculate the difference between nominal and inflation-adjusted figures."
+],
+[
+25,
+"Filter rows for 2025 and 2010, then count how many have more journeys in 2025."
+],
+[
+26,
+"Find the gap between two dates in the file."
+],
+[
+27,
+"count rows where the date is in 2013"
+],
+[
+28,
+"Use the 'days' job to find the date gap between 2023 and 2024, then use the 'add' job to calculate the total energy used in both years."
+],
+[
+29,
+"count the rows where authority pays > 40% of bus mileage"
+],
+[
+30,
+"Count the occurrences of each species within the provided GeoJSON data"
+],
+[
+31,
+"Check if the statement is true or safe to say based on the evidence."
+],
+[
+32,
+"Find what is in one list but not in the other."
+],
+[
+33,
+"Use the distance job to measure the separation between tree T1 and tree T8."
+],
+[
+34,
+"compare the number of journeys in 2010 with the number in 2025 and calculate the difference as a percent."
+],
+[
+35,
+"Use the 'area' job to calculate London's share, then use 'compare' to find the percentage difference from the total."
+],
+[
+36,
+"Use compare to find the difference between two numbers as a percent."
+],
+[
+37,
+"count the rows that fit on the map"
+],
+[
+38,
+"divide the fare cap amount by the total estimated net support and multiply by 100"
+]
+]

@@ -1,0 +1,373 @@
+[
+ {
+  "name": "P1",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "count",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value(tree_orders)"
+   ],
+   [
+    "count",
+    "count_rows([lambda: find_value(tree_orders) == 'no confirmed date'])"
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 72
+ },
+ {
+  "name": "P2",
+  "must": [
+   "count"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value(2013)"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 39
+ },
+ {
+  "name": "P3",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value(tree)"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 36
+ },
+ {
+  "name": "P4",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value(TPO401)"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 40
+ },
+ {
+  "name": "P5",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    "area_of(Helsinki)"
+   ],
+   [
+    "area",
+    "area_of(2024)"
+   ],
+   [
+    "area",
+    "area_of(2023)"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 89
+ },
+ {
+  "name": "P6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    "percent(100, 2025)"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 43
+ },
+ {
+  "name": "P7",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "divide"
+  ],
+  "parts": [
+   [
+    "divide",
+    "average_per(total_trees, Liverpool_orders)"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 40
+ },
+ {
+  "name": "P8",
+  "must": [
+   "look_up"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    "area_of(TPO415)"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 40
+ },
+ {
+  "name": "P9",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    "area_of(zone 1603/G1)"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 43
+ },
+ {
+  "name": "P10",
+  "must": [
+   "add"
+  ],
+  "got": [
+   "add"
+  ],
+  "parts": [
+   [
+    "add",
+    "sum([energy_transport_helsinki, energy_transport_espo, energy_transport_vantaa])"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 49
+ },
+ {
+  "name": "P11",
+  "must": [
+   "count",
+   "repeats"
+  ],
+  "got": [
+   "count",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "count",
+    "count_rows([order, order])"
+   ],
+   [
+    "repeats",
+    "find_duplicates([reference, reference])"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 63
+ },
+ {
+  "name": "P12",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value(TPO415)"
+   ],
+   [
+    "days",
+    "days_between(order TPO415 made, order TPO415 confirmed)"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 77
+ },
+ {
+  "name": "P13",
+  "must": [
+   "count",
+   "true_or_false"
+  ],
+  "got": [
+   "count"
+  ],
+  "parts": [
+   [
+    "count",
+    "count_rows(2011, true)"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 41
+ },
+ {
+  "name": "P14",
+  "must": [
+   "area",
+   "compare"
+  ],
+  "got": [
+   "area",
+   "compare"
+  ],
+  "parts": [
+   [
+    "area",
+    "area_of(1907/A1)"
+   ],
+   [
+    "area",
+    "area_of(1935/A1)"
+   ],
+   [
+    "compare",
+    "difference(1935/A1, 1907/A1)"
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 104
+ },
+ {
+  "name": "P15",
+  "must": [
+   "missing",
+   "count"
+  ],
+  "got": [
+   "count",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    "find_value(csv)"
+   ],
+   [
+    "count",
+    "count_rows(geo_package, csv)"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 62
+ },
+ {
+  "name": "P16",
+  "must": [
+   "look_up",
+   "compare"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    "area_of(Vantaa)"
+   ],
+   [
+    "area",
+    "area_of(2024)"
+   ],
+   [
+    "area",
+    "area_of(2023)"
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 90
+ }
+]

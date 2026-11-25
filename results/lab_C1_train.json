@@ -1,0 +1,235 @@
+[
+ {
+  "name": "T1",
+  "must": [
+   "area"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 44
+ },
+ {
+  "name": "T2",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [
+   "count",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "count",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 61
+ },
+ {
+  "name": "T3",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 106
+ },
+ {
+  "name": "T4",
+  "must": [
+   "missing",
+   "repeats"
+  ],
+  "got": [
+   "count",
+   "look_up",
+   "repeats"
+  ],
+  "parts": [
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "count",
+    ""
+   ],
+   [
+    "repeats",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 90
+ },
+ {
+  "name": "T5",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [
+   "count",
+   "days",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "count",
+    ""
+   ],
+   [
+    "days",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 110
+ },
+ {
+  "name": "T6",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare",
+   "look_up"
+  ],
+  "parts": [
+   [
+    "look_up",
+    ""
+   ],
+   [
+    "compare",
+    ""
+   ],
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": true,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 124
+ },
+ {
+  "name": "T7",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "compare"
+  ],
+  "parts": [
+   [
+    "compare",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 60
+ },
+ {
+  "name": "T8",
+  "must": [
+   "divide"
+  ],
+  "got": [
+   "divide"
+  ],
+  "parts": [
+   [
+    "divide",
+    ""
+   ]
+  ],
+  "ok": true,
+  "has_all": true,
+  "first_ok": true,
+  "calls": 1,
+  "tokens": 43
+ },
+ {
+  "name": "T9",
+  "must": [
+   "compare"
+  ],
+  "got": [
+   "area"
+  ],
+  "parts": [
+   [
+    "area",
+    ""
+   ],
+   [
+    "area",
+    ""
+   ],
+   [
+    "area",
+    ""
+   ]
+  ],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 86
+ }
+]

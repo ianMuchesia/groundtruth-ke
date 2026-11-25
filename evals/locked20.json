@@ -1,0 +1,169 @@
+[
+ [
+  "L1",
+  "I look after the grounds at St Margaret's C of E School in L17 (TPO461). What number of sycamores have their own dot on the tree map?",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "L2",
+  "Draft slide says: \"By 2025 bus passengers were back above their 2019 level in every part of England.\" I've got BUS01e but no time to go through it. Does the slide hold up?",
+  [
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "L3",
+  "Setting the golf club's TPO429A aside, which order has the most entries in tpo-groups.csv?",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "L4",
+  "Net government support per passenger journey, year ending March 2025: how many pence lie between London and England outside London?",
+  [
+   "compare"
+  ],
+  []
+ ],
+ [
+  "L5",
+  "Wales looks grim. Looking down its column in BUS02b_km, in how many years did it dip under 100 million vehicle kilometres?",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "L6",
+  "Parkview Road, TPO495. I'd like the made date, the confirmed date, the number of days in between, and whether I'd be right to tell residents it was all done within six months.",
+  [
+   "look_up",
+   "days",
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "L7",
+  "Two things from BUS01a: the number of English regions, out of nine, with fewer trips in 2025 than in 2005, and the percentage change over that stretch for the North East.",
+  [
+   "count",
+   "compare"
+  ],
+  []
+ ],
+ [
+  "L8",
+  "Who am I meant to email about the bus fleet statistics? It should be somewhere in bus06.ods.",
+  [
+   "look_up"
+  ],
+  []
+ ],
+ [
+  "L9",
+  "If Scotland's 334 million trips in the year to March 2025 were shared evenly between its buses, what would each bus carry? Nearest thousand will do.",
+  [
+   "divide"
+  ],
+  []
+ ],
+ [
+  "L10",
+  "As the crow flies, what is it from the sycamore at 72 Devonshire Road (TPO521 T1) to the elm at 14 Oakfield (TPO054 T1)? Kilometres, two decimals.",
+  [
+   "distance"
+  ],
+  []
+ ],
+ [
+  "L11",
+  "For a piece on the North I want year-ending-March-2025 journeys for the North East, North West, and Yorkshire and the Humber, each shown, with a grand total underneath.",
+  [
+   "look_up",
+   "add"
+  ],
+  []
+ ],
+ [
+  "L12",
+  "The GeoPackage and tpo-trees.csv both stop at 1,571 trees while the June GeoJSON has 1,643. A junior analyst treats all three as the same list at the same date. Would you accept that?",
+  [
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "L13",
+  "Could you tell me what the School Lane woodland in L25, W1 of TPO532, covers in hectares?",
+  [
+   "area"
+  ],
+  []
+ ],
+ [
+  "L14",
+  "Looking at the golf course order in the groups file (type group only): which notes are worded identically for more than one group, and how many groups carry the note \"9 Birch\"?",
+  [
+   "repeats",
+   "count"
+  ],
+  []
+ ],
+ [
+  "L15",
+  "Name the orders that have individual trees in the June 2026 GeoJSON but none whatsoever in tpo-trees.csv.",
+  [
+   "missing"
+  ],
+  []
+ ],
+ [
+  "L16",
+  "I was planning to take the 2024 kWh-per-resident totals of Helsinki, Espoo, Vantaa and Kauniainen and sum them to get the region's use per resident. Any objection?",
+  [
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "L17",
+  "A Scottish MSP claims that Scotland lost a larger proportion of its bus vehicle kilometres than Wales did from 2005 to 2025. True? Show me the percentage fall for each as well.",
+  [
+   "true_or_false",
+   "compare"
+  ],
+  []
+ ],
+ [
+  "L18",
+  "How many entries in the order register carry an end date?",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "L19",
+  "\"There are around 90 oaks under protection in Liverpool,\" says a blog. How many points in the GeoJSON mention oak in their notes, and can the blogger use that as the city's full oak tally?",
+  [
+   "count",
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "L20",
+  "In Vantaa in 2024, was it transport or consumer electricity (kulutussähkö) that ate up more, and what percent of the city's total energy was the larger of those two?",
+  [
+   "compare"
+  ],
+  []
+ ]
+]

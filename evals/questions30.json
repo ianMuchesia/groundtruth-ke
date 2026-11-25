@@ -1,0 +1,50 @@
+{
+ "practice": [
+  ["P1", "How many Liverpool tree orders have no confirmed date?", "count"],
+  ["P2", "In trees-dataset-2026-06-23.csv, how many orders were made in 2013?", "count"],
+  ["P3", "Can we tell residents that every tree in this file is healthy?", "true_or_false"],
+  ["P4", "Order TPO401 has no end date in the register. Does that mean it can never be cancelled?", "true_or_false"],
+  ["P5", "How much more energy did services in Helsinki use in 2024 than in 2023?", "compare"],
+  ["P6", "Bus journeys in the North East were lower in 2025 than in 2019. What percentage drop is that?", "compare"],
+  ["P7", "On average, how many protected trees does each Liverpool order have?", "divide"],
+  ["P8", "What place does order TPO415 protect?", "look_up"],
+  ["P9", "How many square metres does zone 1603/G1 cover?", "area"],
+   ["P10", "What was the energy used for transport in Helsinki, Espoo and Vantaa put together in 2024?", "add"],
+  ["P11", "How many orders are in the register, and does any reference appear twice?", "count, repeats"],
+  ["P12", "When was order TPO415 made, and how many days later was it confirmed?", "look_up, days"],
+  ["P13", "How many orders were made in 2011? Can we say that was all the new orders in England?", "count, true_or_false"],
+  ["P14", "What are the areas of zones 1907/A1 and 1935/A1, and how much bigger is the larger one?", "area, compare"],
+  ["P15", "Which references are in the GeoPackage but not in the CSV, and how many are there?", "missing, count"],
+  ["P16", "What was Vantaa's total energy use in 2024, and how much higher or lower was it than in 2023?", "look_up, compare"]
+
+ ],
+ "exam": [
+  ["E1", "How many trees are listed in tpo-trees.csv?", "count"],
+  ["E2", "How many of the tree records have nothing written in the notes?", "count"],
+  ["E3", "Give me the number of orders confirmed after 2015.", "count"],
+  ["E4", "How many protected trees are inside zone 1907/A1?", "count"],
+  ["E5", "Which order has the most trees, and how many does it have?", "count"],
+  ["E6", "How much did energy use in Vantaa homes go down between 2010 and 2020?", "compare"],
+  ["E7", "By what percent did Espoo's electricity use change from 2015 to 2024?", "compare"],
+  ["E8", "Compare oil heating in Helsinki in 2000 and 2024. Give the change in GWh and as a percentage.", "compare"],
+  ["E9", "If Espoo's home energy use in 2024 was spread evenly over 52 weeks, how much would that be per week?", "divide"],
+  ["E10", "When was order TPO401 confirmed?", "look_up"],
+  ["E11", "How big is zone 1935/A1, in hectares?", "area"],
+  ["E12", "How far apart are trees TPO527.T3 and TPO527.T4, in metres?", "distance"],
+  ["E13", "After order TPO401 was made, how long did it take to be confirmed, in days?", "days"],
+  ["E14", "Which tree references are in trees-2026-06-23.geojson but not in tpo-trees.csv?", "missing"],
+  ["E15", "Does any order reference show up twice in the register?", "repeats"],
+  ["E16", "How much energy did homes in Helsinki, Espoo and Vantaa use altogether in 2022?", "add"],
+  ["E17", "Can we say that an order without a confirmed date is not protecting any trees?", "true_or_false"],
+  ["E18", "Our draft says these files show how many trees Liverpool has in total. Is that correct?", "true_or_false"],
+  ["E19", "Is it fair to call these energy figures a measure of pollution?", "true_or_false"],
+    ["E20", "The notes are empty for this tree. Can we report that there is nothing wrong with it?", "true_or_false"],
+  ["E21", "How many trees are in trees.gpkg, and do any of them share the same reference?", "count, repeats"],
+  ["E22", "How many days did it take to confirm TPO401? Can we say that every order takes that long?", "days, true_or_false"],
+  ["E23", "How big is zone 1712/G11, and how many protected trees stand inside it?", "area, count"],
+  ["E24", "What did Helsinki use for transport in 2022, and what did the three cities use all together?", "look_up, add"],
+  ["E25", "Which tree references are in the CSV but not in the GeoJSON? Are we safe to say those trees were cut down?", "missing, true_or_false"],
+  ["E26", "By how much did energy used by services in Vantaa change from 2020 to 2024? What is that per year, on average?", "compare, divide"]
+
+ ]
+}
