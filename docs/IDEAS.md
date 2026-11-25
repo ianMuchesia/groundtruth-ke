@@ -4,7 +4,7 @@ Ideas go here first. They move into the architecture only through an entry in DE
 
 | Idea | Evidence so far | Needed before approval |
 |---|---|---|
-| Staged planner: extract details -> code matches labels -> multiple choice only when unsure -> fixed recipe per calculation | One-call planner: valid form, wrong meaning; extraction reads facts well | Experiment DL-001 result; S3 design review |
+| Staged planner: extract details -> code matches labels -> multiple choice only when unsure -> fixed recipe per calculation | One-call planner: valid form, wrong meaning; extraction reads facts well | See DL-004 (24 Nov): three steps agreed in principle, details and test to review |
 | Name the calculation by EmbeddingGemma similarity to a labelled example bank | 10/16 phrases vs 7/16 for qwen3.5:2b; 5 s on CPU; matches topic over operation | Larger phrase set; combine with strong words |
 | Strong-word rules ("share", "percentage points", "per", "which") before embeddings | Would fix about 4 of 6 embedding misses (not run) | Measure on original questions, not Train only |
 | Label-only classifier (NLI) for claim checks (S4) | Reviewer suggestion. **Allowed by staff, 24 Nov (O15). Not tested** | Pick a ready-made model with an open licence; measure on claims we write ourselves; S4 design review |

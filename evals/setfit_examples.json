@@ -1,0 +1,1322 @@
+[
+ {
+  "job": "look_up",
+  "question": "What time does the Lindqvist Street library close on Saturdays?",
+  "want": "Saturday closing time of the library",
+  "how": "Find the Lindqvist Street row in the opening hours sheet and read the Saturday closing time."
+ },
+ {
+  "job": "look_up",
+  "question": "I have to ring whoever runs the Tamarind Market stall allocation. Whose name is down as contact?",
+  "want": "contact person for the market stalls",
+  "how": "Find the Tamarind Market entry in the contacts list and read the contact name."
+ },
+ {
+  "job": "look_up",
+  "question": "Is there any note next to the boiler inspection for Holm Primary, and what does it say?",
+  "want": "note on the boiler inspection",
+  "how": "Find the Holm Primary boiler row in the inspection log and read the notes column."
+ },
+ {
+  "job": "look_up",
+  "question": "Reading on meter 40871 at the end of March please",
+  "want": "March reading for one meter",
+  "how": "Find meter 40871 in the readings table and read the value for March."
+ },
+ {
+  "job": "look_up",
+  "question": "Did anybody sign off the pothole repair on Quarry Lane? I need to know who.",
+  "want": "who signed off the repair",
+  "how": "Find the Quarry Lane repair in the job sheet and read the signed-off-by field."
+ },
+ {
+  "job": "look_up",
+  "question": "My grandmother is booked at the Esker clinic and lost her letter, so which room should she go to?",
+  "want": "room for the clinic appointment",
+  "how": "Find her appointment in the clinic bookings and read the room."
+ },
+ {
+  "job": "look_up",
+  "question": "How much rain is listed for 14 June at the Port Alba station?",
+  "want": "rainfall recorded on one day",
+  "how": "Find the Port Alba row for 14 June and read the rainfall value."
+ },
+ {
+  "job": "look_up",
+  "question": "Which day is the brown bin emptied on Faraday Crescent?",
+  "want": "collection day for brown bins",
+  "how": "Look up Faraday Crescent in the waste calendar and read the brown bin day."
+ },
+ {
+  "job": "look_up",
+  "question": "what's the licence number of the food truck called Salt & Cedar",
+  "want": "licence number of a food truck",
+  "how": "Find Salt & Cedar in the licence register and read its licence number."
+ },
+ {
+  "job": "look_up",
+  "question": "Somebody told me the swimming club changed its head coach. According to the club file, who is it now?",
+  "want": "current head coach",
+  "how": "Open the club file and read the head coach field."
+ },
+ {
+  "job": "look_up",
+  "question": "Has Mr Okafor in room 212 already been given a checkout date? If so, when?",
+  "want": "checkout date of a guest",
+  "how": "Find room 212 under Okafor in the hotel bookings and read the checkout date."
+ },
+ {
+  "job": "look_up",
+  "question": "How many seats does the bylaws document say the youth council has?",
+  "want": "number of seats stated in the bylaws",
+  "how": "Search the bylaws for the youth council section and read the seat number written there."
+ },
+ {
+  "job": "look_up",
+  "question": "Read me the reason given for closing the Millpond playground.",
+  "want": "stated reason for the closure",
+  "how": "Find the Millpond playground entry in the closures list and read the reason."
+ },
+ {
+  "job": "look_up",
+  "question": "Average waiting time at the Northgate desk is printed in the annual report, what figure do they give?",
+  "want": "average waiting time printed in the report",
+  "how": "Find the Northgate section in the annual report and read the stated average waiting time."
+ },
+ {
+  "job": "look_up",
+  "question": "I'm filling out an insurance form and need the year the Beacon Hall roof was replaced.",
+  "want": "year of roof replacement",
+  "how": "Find Beacon Hall in the building records and read the roof replacement year."
+ },
+ {
+  "job": "look_up",
+  "question": "The contractor says the road works permit ran out. What expiry date is on it?",
+  "want": "expiry date of the permit",
+  "how": "Find the permit in the road works file and read the expiry date."
+ },
+ {
+  "job": "look_up",
+  "question": "Under which job title is Ingrid Vale listed on the staff sheet?",
+  "want": "job title of one employee",
+  "how": "Find Ingrid Vale in the staff list and read the job title."
+ },
+ {
+  "job": "look_up",
+  "question": "Give me the total that appears at the bottom of the Harvest Fair invoice, just as it's printed.",
+  "want": "total printed on the invoice",
+  "how": "Open the invoice and read the total line at the bottom."
+ },
+ {
+  "job": "look_up",
+  "question": "Does the museum's price list mention a fee for school groups, and how much is it?",
+  "want": "school group fee",
+  "how": "Find the school group line in the price list and read the fee."
+ },
+ {
+  "job": "look_up",
+  "question": "Size of the Juniper allotment as recorded in the land register?",
+  "want": "recorded size of an allotment",
+  "how": "Find the Juniper allotment in the land register and read the size column."
+ },
+ {
+  "job": "count",
+  "question": "How many stalls at the Friday market sell fish?",
+  "want": "number of fish stalls",
+  "how": "Filter the stall list for fish and count the rows."
+ },
+ {
+  "job": "count",
+  "question": "Our head wants to know how many pupils are signed up for the late bus.",
+  "want": "pupils registered for the late bus",
+  "how": "Filter the pupil list where late bus is yes and count them."
+ },
+ {
+  "job": "count",
+  "question": "Which ward sent in the most pothole reports last winter?",
+  "want": "ward with the most reports",
+  "how": "Filter the reports to last winter, group by ward, count each group and take the biggest."
+ },
+ {
+  "job": "count",
+  "question": "number of clinics open past 8 in the evening",
+  "want": "clinics open after 8 pm",
+  "how": "Filter the clinics by closing time later than 20:00 and count the rows."
+ },
+ {
+  "job": "count",
+  "question": "Can you break the library loans down by genre so I see how many went out in each?",
+  "want": "loans per genre",
+  "how": "Group the loans by genre and count the rows in each group."
+ },
+ {
+  "job": "count",
+  "question": "We're ordering name badges for part-timers only. What quantity do I ask for?",
+  "want": "number of part-time staff",
+  "how": "Filter the staff list for part-time contracts and count the rows."
+ },
+ {
+  "job": "count",
+  "question": "On how many days in October did it rain more than 10 mm in Selwick?",
+  "want": "days with heavy rain",
+  "how": "Filter October rows with rainfall above 10 and count them."
+ },
+ {
+  "job": "count",
+  "question": "Tell me the sport that has the greatest number of clubs registered.",
+  "want": "sport with the most clubs",
+  "how": "Group the clubs by sport, count each, and pick the largest group."
+ },
+ {
+  "job": "count",
+  "question": "Are there any meters that gave an error code in May, and if so how many?",
+  "want": "meters with an error in May",
+  "how": "Filter the May readings where the error code is filled and count them."
+ },
+ {
+  "job": "count",
+  "question": "I run the front desk and am curious how many of our hotel guests came from abroad this spring",
+  "want": "number of foreign guests in spring",
+  "how": "Filter stays in spring where the country is not the home country and count the rows."
+ },
+ {
+  "job": "count",
+  "question": "How many park benches are still tagged as broken?",
+  "want": "broken benches",
+  "how": "Filter the bench inventory for status broken and count the rows."
+ },
+ {
+  "job": "count",
+  "question": "What sort of complaint do we hear about most often at the waste hotline?",
+  "want": "most frequent complaint type",
+  "how": "Group the calls by complaint type, count them and take the type with the highest count."
+ },
+ {
+  "job": "count",
+  "question": "How many shops have nothing filled in under licence number?",
+  "want": "number of shops with no licence",
+  "how": "Filter the list for shops with an empty licence field and count them."
+ },
+ {
+  "job": "count",
+  "question": "My team cleans trucks on every depot, so for each depot give me how many trucks it has.",
+  "want": "trucks per depot",
+  "how": "Group the trucks by depot and count the rows in each."
+ },
+ {
+  "job": "count",
+  "question": "How many road works are going on at the same time on 3 September?",
+  "want": "road works active on a date",
+  "how": "Filter the works that start on or before 3 September and end on or after it, then count them."
+ },
+ {
+  "job": "count",
+  "question": "Of the kids at the summer camp, how many are under seven?",
+  "want": "campers younger than seven",
+  "how": "Filter the camp list for age below 7 and count the rows."
+ },
+ {
+  "job": "count",
+  "question": "The volunteers' lunch is on me, so how many of them ticked vegetarian?",
+  "want": "vegetarian volunteers",
+  "how": "Filter the volunteers for vegetarian and count them."
+ },
+ {
+  "job": "count",
+  "question": "How many different languages are spoken by the interpreters on our list?",
+  "want": "number of distinct languages",
+  "how": "Take the distinct values in the language column and count them."
+ },
+ {
+  "job": "count",
+  "question": "Give me a tally of bike thefts reported near the Orchard tram stop in 2023",
+  "want": "bike thefts at one stop in 2023",
+  "how": "Filter the thefts by the Orchard stop and year 2023 and count the rows."
+ },
+ {
+  "job": "count",
+  "question": "Which nurse has been put down for the largest number of night shifts?",
+  "want": "nurse with the most night shifts",
+  "how": "Filter the roster to night shifts, group by nurse, count and take the top one."
+ },
+ {
+  "job": "repeats",
+  "question": "Is anyone on the swim school list twice?",
+  "want": "people listed more than once",
+  "how": "Group the list by name and birth date and keep the groups with more than one row."
+ },
+ {
+  "job": "repeats",
+  "question": "I think we paid the same gravel invoice two times, could you check?",
+  "want": "invoices paid twice",
+  "how": "Look for invoice numbers that appear more than once in the payments table."
+ },
+ {
+  "job": "repeats",
+  "question": "Find meter numbers that show up more than once in the Ash Street building.",
+  "want": "duplicate meter numbers",
+  "how": "Group the Ash Street meters by number and list those appearing more than once."
+ },
+ {
+  "job": "repeats",
+  "question": "Two teachers may have been booked into the same room at the same hour. Has that happened?",
+  "want": "double booked rooms",
+  "how": "Group bookings by room and hour and keep the ones with two or more rows."
+ },
+ {
+  "job": "repeats",
+  "question": "Duplicate library card numbers, do we have any?",
+  "want": "duplicate card numbers",
+  "how": "Count each card number and list the ones that occur more than once."
+ },
+ {
+  "job": "repeats",
+  "question": "Before I send the newsletter out, which email addresses would get it more than once?",
+  "want": "email addresses listed more than once",
+  "how": "Lowercase the emails, group them and list those appearing more than once."
+ },
+ {
+  "job": "repeats",
+  "question": "The parks crew logged a lot of trees in a hurry. Check whether some tree was entered again under the same tag.",
+  "want": "trees entered twice",
+  "how": "Find tree tags that occur on more than one row."
+ },
+ {
+  "job": "repeats",
+  "question": "Did the Pellgate hotel charge any guest for the same night more than one time?",
+  "want": "same night charged twice",
+  "how": "Group the charges by guest and night and return groups with more than one charge."
+ },
+ {
+  "job": "repeats",
+  "question": "Clean up my stallholder sheet: show me all the copies.",
+  "want": "duplicate rows in the stallholder sheet",
+  "how": "Find rows that are identical to another row in the sheet and list them."
+ },
+ {
+  "job": "repeats",
+  "question": "How many clinic patients were registered a second time by mistake?",
+  "want": "patients registered twice",
+  "how": "Group patients by ID and find the IDs that appear more than once."
+ },
+ {
+  "job": "repeats",
+  "question": "Which pothole tickets describe the very same hole?",
+  "want": "tickets about the same pothole",
+  "how": "Group the tickets by street and house number and list the groups with more than one ticket."
+ },
+ {
+  "job": "repeats",
+  "question": "Are all player shirt numbers in the Kestrels squad different from each other?",
+  "want": "shirt numbers used twice",
+  "how": "Check the shirt number column for values that appear more than once."
+ },
+ {
+  "job": "repeats",
+  "question": "I suspect somebody pasted the July rain readings in again. See any days that appear twice?",
+  "want": "days entered twice in July",
+  "how": "Group the July readings by date and list dates with more than one row."
+ },
+ {
+  "job": "repeats",
+  "question": "same licence plate on two parking permits, list those please",
+  "want": "plates on more than one permit",
+  "how": "Group the permits by plate and keep plates with two or more permits."
+ },
+ {
+  "job": "repeats",
+  "question": "Nobody should hold two allotments under one address. Who does?",
+  "want": "addresses with more than one allotment",
+  "how": "Group the allotments by address and list those that appear more than once."
+ },
+ {
+  "job": "repeats",
+  "question": "Payroll looks odd, so find employees whose bank account is also used by another employee.",
+  "want": "shared bank account numbers",
+  "how": "Group the staff by bank account and list accounts that occur on several rows."
+ },
+ {
+  "job": "repeats",
+  "question": "Was any bin route entered on the schedule more often than once for the same day?",
+  "want": "routes listed twice on one day",
+  "how": "Group the schedule by route and day and return combinations with more than one row."
+ },
+ {
+  "job": "repeats",
+  "question": "Have I got the book Winter Harbour catalogued under two different shelf marks?",
+  "want": "repeated catalogue entry for one book",
+  "how": "Search the catalogue for that title and see if it appears on more than one row."
+ },
+ {
+  "job": "repeats",
+  "question": "Pick out any children whose name got written into the morning group list again further down.",
+  "want": "children repeated in the morning group",
+  "how": "Group the morning list by child name and keep names with a count above one."
+ },
+ {
+  "job": "repeats",
+  "question": "The raffle only allows one ticket per phone number, so point out the numbers that break that rule.",
+  "want": "phone numbers with more than one ticket",
+  "how": "Group the tickets by phone number and list numbers that occur more than once."
+ },
+ {
+  "job": "missing",
+  "question": "Which schools on the district list didn't send in a fire drill form?",
+  "want": "schools without a fire drill form",
+  "how": "Compare the district school list with the forms received and keep schools that have no form."
+ },
+ {
+  "job": "missing",
+  "question": "I've got the staff list and the training attendance sheet. Who never turned up?",
+  "want": "staff not on the attendance sheet",
+  "how": "Take staff names that do not appear in the attendance sheet."
+ },
+ {
+  "job": "missing",
+  "question": "Meters that were read in April but not in May",
+  "want": "meters absent in May",
+  "how": "Take the April meter numbers and remove those found in May."
+ },
+ {
+  "job": "missing",
+  "question": "Every stall should have paid its deposit by now. Tell me the stalls that aren't in the payment file.",
+  "want": "stalls with no payment",
+  "how": "Match the stalls to the payment file and list the ones without a match."
+ },
+ {
+  "job": "missing",
+  "question": "Are there streets in the city register that the bin lorry timetable leaves out?",
+  "want": "streets left out of the timetable",
+  "how": "Compare the street register with the timetable and list streets not in the timetable."
+ },
+ {
+  "job": "missing",
+  "question": "Is everybody from the waiting list now in the appointment book, or did some get forgotten?",
+  "want": "waiting list people with no appointment",
+  "how": "Check each waiting list name against the appointment book and list those not found."
+ },
+ {
+  "job": "missing",
+  "question": "Which of last year's clubs haven't renewed?",
+  "want": "clubs not on this year's list",
+  "how": "Compare last year's clubs with this year's and keep those that are only in last year's."
+ },
+ {
+  "job": "missing",
+  "question": "The parks map shows playgrounds, and the inspection file should cover all of them. Which ones did the inspectors skip?",
+  "want": "playgrounds without inspection",
+  "how": "Take the playground names from the map and remove those in the inspection file."
+ },
+ {
+  "job": "missing",
+  "question": "How many borrowed books have no return entry?",
+  "want": "borrowed books not in the returns",
+  "how": "Find loan IDs that are not in the returns table and count them."
+ },
+ {
+  "job": "missing",
+  "question": "See if the rain gauge file has gaps, meaning dates from the calendar that it doesn't contain.",
+  "want": "calendar dates not in the gauge file",
+  "how": "List all calendar dates and remove those found in the gauge file."
+ },
+ {
+  "job": "missing",
+  "question": "We ordered supplies for the Marlow clinic. Compare the order against the delivery note and tell me what hasn't come.",
+  "want": "ordered items not delivered",
+  "how": "Match order items to the delivery note and list the items with no match."
+ },
+ {
+  "job": "missing",
+  "question": "What guests booked at the Seaview but never show up in the check-in log?",
+  "want": "booked guests with no check-in",
+  "how": "Take the booking names and remove those in the check-in log."
+ },
+ {
+  "job": "missing",
+  "question": "new hires with no locker?",
+  "want": "new hires not in the locker list",
+  "how": "Compare the new hires with the locker list and keep those that have no entry."
+ },
+ {
+  "job": "missing",
+  "question": "The road works team has permits for a number of sites. On which active sites is there none?",
+  "want": "sites without a permit",
+  "how": "Join the active sites with the permits and list sites with no permit."
+ },
+ {
+  "job": "missing",
+  "question": "One parent swears her son's name got dropped when the class lists were copied over. Who is in the old list and gone from the new?",
+  "want": "names dropped from the new class list",
+  "how": "Compare the old and new class lists and return names that are only in the old one."
+ },
+ {
+  "job": "missing",
+  "question": "Which products on the canteen menu don't have an entry in the allergen table?",
+  "want": "menu items with no allergen entry",
+  "how": "Match menu items with the allergen table and list those not found."
+ },
+ {
+  "job": "missing",
+  "question": "Name the bus stops the shelter cleaners have on their sheet that don't exist in the official stop file.",
+  "want": "stops not in the official file",
+  "how": "Take the cleaners' stop codes and remove those in the official file."
+ },
+ {
+  "job": "missing",
+  "question": "Did all twelve referees hand in a match report for round five? Give me the names of whoever didn't.",
+  "want": "referees with no report",
+  "how": "Compare the referee list with the round five reports and list the names without a report."
+ },
+ {
+  "job": "missing",
+  "question": "I have two contact lists for the choir, A and B. Who's on B only?",
+  "want": "people only on list B",
+  "how": "Take the names in B that do not occur in A."
+ },
+ {
+  "job": "missing",
+  "question": "What vehicles does the insurer not know about, going by our fleet sheet and their policy schedule?",
+  "want": "fleet vehicles not on the policy",
+  "how": "Compare fleet plates with the policy schedule and list those not on the policy."
+ },
+ {
+  "job": "days",
+  "question": "How long did the resurfacing of Bramble Road take, in days?",
+  "want": "days the resurfacing took",
+  "how": "Read the start and end dates and subtract them to get the days."
+ },
+ {
+  "job": "days",
+  "question": "Number of days between the complaint coming in and the streetlight on Dock Street being fixed",
+  "want": "days from complaint to repair",
+  "how": "Read the complaint date and the repair date and subtract."
+ },
+ {
+  "job": "days",
+  "question": "Mrs Arden checked in on the 3rd of May and left on the 19th. How many nights was that?",
+  "want": "nights between check-in and checkout",
+  "how": "Subtract the check-in date from the checkout date."
+ },
+ {
+  "job": "days",
+  "question": "My electricity bill covers some odd period. How many days lie between the first and the second reading?",
+  "want": "days between two meter readings",
+  "how": "Read the two reading dates and subtract the earlier one from the later one."
+ },
+ {
+  "job": "days",
+  "question": "How many days late was the library copy of Salt Roads brought back?",
+  "want": "days overdue",
+  "how": "Subtract the due date from the return date."
+ },
+ {
+  "job": "days",
+  "question": "From the referral until the first clinic visit, how long did Jonas have to wait?",
+  "want": "wait from referral to visit in days",
+  "how": "Read the referral date and the visit date and compute the days between them."
+ },
+ {
+  "job": "days",
+  "question": "How much time passed between the last frost and the first frost this year, counted in days?",
+  "want": "days from last to first frost",
+  "how": "Find the two frost dates in the weather file and subtract them."
+ },
+ {
+  "job": "days",
+  "question": "Count the days from the opening of the Christmas market to its closing.",
+  "want": "length of the market in days",
+  "how": "Read the opening and closing date and take the difference in days."
+ },
+ {
+  "job": "days",
+  "question": "I was hired in March and got my contract only later, so how long was I working without one?",
+  "want": "days from hiring to contract",
+  "how": "Find the hire date and contract date in the staff file and subtract them."
+ },
+ {
+  "job": "days",
+  "question": "Days left between the permit's issue date and its expiry?",
+  "want": "permit length in days",
+  "how": "Read the issue date and expiry date and take the difference."
+ },
+ {
+  "job": "days",
+  "question": "The ice rink was shut for a while after the leak. For how many days?",
+  "want": "days the rink was closed",
+  "how": "Read the closing date and reopening date and subtract."
+ },
+ {
+  "job": "days",
+  "question": "What's the gap between the two most recent playground inspections at Finch Green?",
+  "want": "days between two inspections",
+  "how": "Find the last two inspection dates for Finch Green and subtract them."
+ },
+ {
+  "job": "days",
+  "question": "how many days did the council need to answer my letter of 8 January",
+  "want": "days from letter to answer",
+  "how": "Find the answer date and subtract 8 January from it."
+ },
+ {
+  "job": "days",
+  "question": "Was the hydrant tested before the 90 days were up? I mean, how many days went by since the previous test?",
+  "want": "days between hydrant tests",
+  "how": "Read the two test dates and calculate the days between them."
+ },
+ {
+  "job": "days",
+  "question": "Between the goalkeeper's injury and his first match back there was a long break. Work out its length.",
+  "want": "days between injury and return",
+  "how": "Take the injury date and the first match date and subtract."
+ },
+ {
+  "job": "days",
+  "question": "School enrolment closed on 30 April and the Duarte form arrived earlier. By how many days?",
+  "want": "days form arrived before the deadline",
+  "how": "Find the arrival date of the form and subtract it from 30 April."
+ },
+ {
+  "job": "days",
+  "question": "How old, in days, was the milk sample when the lab finally looked at it?",
+  "want": "days from sampling to testing",
+  "how": "Subtract the sampling date from the lab test date."
+ },
+ {
+  "job": "days",
+  "question": "Planning approved the kiosk in autumn and building started the next year. How many days apart are these?",
+  "want": "days between approval and building start",
+  "how": "Read the approval date and the building start date and subtract one from the other."
+ },
+ {
+  "job": "days",
+  "question": "Is it true the skip stood on our street for ages? Tell me the number of days from drop-off to pick-up.",
+  "want": "days the skip stood there",
+  "how": "Find the drop-off and pick-up dates and take the difference."
+ },
+ {
+  "job": "days",
+  "question": "How far apart are the spring fair and the autumn fair on the calendar, in days?",
+  "want": "days between the two fairs",
+  "how": "Read both fair dates and compute the number of days between them."
+ },
+ {
+  "job": "area",
+  "question": "How many square metres does the Willowbank playground cover?",
+  "want": "area of the playground in square metres",
+  "how": "Load the playground outline from the map and compute its area in square metres."
+ },
+ {
+  "job": "area",
+  "question": "How big is Cooper's Meadow on the parks map?",
+  "want": "size of the meadow",
+  "how": "Find the Cooper's Meadow polygon and calculate its area."
+ },
+ {
+  "job": "area",
+  "question": "Hectares of the flood zone along the Tarrow river?",
+  "want": "flood zone size in hectares",
+  "how": "Take the flood zone polygon and compute its area in hectares."
+ },
+ {
+  "job": "area",
+  "question": "We're re-turfing the football pitch, so work out from the plan outline how much turf it needs in square metres.",
+  "want": "area of the pitch",
+  "how": "Calculate the area of the pitch polygon in square metres."
+ },
+ {
+  "job": "area",
+  "question": "Which of the market squares takes up the most ground on the map?",
+  "want": "largest market square by area",
+  "how": "Compute the area of each square polygon and pick the largest."
+ },
+ {
+  "job": "area",
+  "question": "How much land does the recycling yard on Forge Way occupy?",
+  "want": "land taken by the recycling yard",
+  "how": "Get the yard polygon from the map and compute its area."
+ },
+ {
+  "job": "area",
+  "question": "Find the surface of the duck pond from the drawing in the map file",
+  "want": "surface area of the pond",
+  "how": "Load the pond polygon and calculate its area."
+ },
+ {
+  "job": "area",
+  "question": "A resident wants to know the size of the closed-off section around the burst main.",
+  "want": "size of the closed section",
+  "how": "Take the closure polygon and measure its area."
+ },
+ {
+  "job": "area",
+  "question": "How many square kilometres is the Hollins school catchment?",
+  "want": "catchment area in square kilometres",
+  "how": "Project the catchment polygon to metres, compute its area and convert to square kilometres."
+ },
+ {
+  "job": "area",
+  "question": "The gardener charges by the square metre. What's the extent of the rose garden?",
+  "want": "square metres of the rose garden",
+  "how": "Calculate the area of the rose garden polygon."
+ },
+ {
+  "job": "area",
+  "question": "Is the new dog park mapped at anything like two hectares? Just tell me how large it is.",
+  "want": "dog park size in hectares",
+  "how": "Compute the area of the dog park polygon and convert it to hectares."
+ },
+ {
+  "job": "area",
+  "question": "What space does the clinic's car park take up according to its boundary?",
+  "want": "area of the car park",
+  "how": "Load the car park boundary and calculate the area inside it."
+ },
+ {
+  "job": "area",
+  "question": "size of plot 17 at the Sunnyside allotments, measured off the map",
+  "want": "area of plot 17",
+  "how": "Find the plot 17 polygon and compute its area."
+ },
+ {
+  "job": "area",
+  "question": "When you put all the meadow pieces in the Harrow map layer together, how much ground is that?",
+  "want": "total ground of the meadow polygons",
+  "how": "Compute the area of every meadow polygon and sum them."
+ },
+ {
+  "job": "area",
+  "question": "How wide an area does the snow clearing district 4 spread over?",
+  "want": "area of district 4",
+  "how": "Take the district 4 polygon and calculate its area in square kilometres."
+ },
+ {
+  "job": "area",
+  "question": "Event safety asked how many square metres of the fairground lie within the fence line.",
+  "want": "area inside the fence",
+  "how": "Use the fence polygon and compute its area in square metres."
+ },
+ {
+  "job": "area",
+  "question": "I'd like the footprint of the old town library building from the buildings layer.",
+  "want": "building footprint area",
+  "how": "Find the library in the buildings layer and calculate the polygon area."
+ },
+ {
+  "job": "area",
+  "question": "How much of Pinder Park is covered by the lake, in square metres?",
+  "want": "lake area inside the park",
+  "how": "Intersect the lake polygon with the park polygon and compute the area of the overlap."
+ },
+ {
+  "job": "area",
+  "question": "We are painting the basketball court at Lowfield. The shape is drawn in the file, so what's its surface?",
+  "want": "surface of the court",
+  "how": "Compute the area of the basketball court polygon."
+ },
+ {
+  "job": "area",
+  "question": "How many acres does the cemetery have going by its outline?",
+  "want": "cemetery size in acres",
+  "how": "Calculate the area of the cemetery polygon and convert it to acres."
+ },
+ {
+  "job": "distance",
+  "question": "How far is the Elm Road clinic from the nearest bus stop?",
+  "want": "distance from clinic to nearest stop",
+  "how": "Compute the distance from the clinic point to every bus stop and take the smallest."
+ },
+ {
+  "job": "distance",
+  "question": "metres between the fire station and Dunmore school",
+  "want": "distance between station and school",
+  "how": "Take the two points, project to metres and measure the distance."
+ },
+ {
+  "job": "distance",
+  "question": "My knees are bad. How many metres would it be in a straight line from the car park to the market entrance?",
+  "want": "straight line distance to the entrance",
+  "how": "Find the car park and market entrance points and measure the distance between them."
+ },
+ {
+  "job": "distance",
+  "question": "Which library is closest to the swimming pool?",
+  "want": "nearest library to the pool",
+  "how": "Measure the distance from the pool to each library and choose the smallest."
+ },
+ {
+  "job": "distance",
+  "question": "How long is the gap between the two playgrounds in Verity Park on the map?",
+  "want": "distance between the playgrounds",
+  "how": "Take both playground locations and calculate the distance between them."
+ },
+ {
+  "job": "distance",
+  "question": "Is the new kiosk less than 200 m from the school gate? Tell me how many metres it is.",
+  "want": "metres from kiosk to school gate",
+  "how": "Compute the distance between the kiosk point and the school gate point."
+ },
+ {
+  "job": "distance",
+  "question": "What is the distance from the recycling point on Nettle Street to the glass bank on Hay Street?",
+  "want": "distance between two recycling points",
+  "how": "Find both points in the map layer and measure the distance."
+ },
+ {
+  "job": "distance",
+  "question": "Between the rain gauge at Coldwell and the one at Thorpe there's how many kilometres?",
+  "want": "kilometres between two rain gauges",
+  "how": "Take the coordinates of both gauges and compute the distance in kilometres."
+ },
+ {
+  "job": "distance",
+  "question": "The water pipe has to reach from the main valve to the tennis club. What length is that as the crow flies?",
+  "want": "straight line from valve to club",
+  "how": "Measure the straight distance between the valve point and the tennis club point."
+ },
+ {
+  "job": "distance",
+  "question": "how near is the hotel Aurora to the tram line",
+  "want": "distance from hotel to tram line",
+  "how": "Compute the shortest distance from the hotel point to the tram line."
+ },
+ {
+  "job": "distance",
+  "question": "Find which two charging stations lie furthest from each other and by how much.",
+  "want": "largest distance between charging stations",
+  "how": "Compute the distance for every pair of stations and take the largest."
+ },
+ {
+  "job": "distance",
+  "question": "The bin lorry drives out from the depot to Oldfield every morning. How many kilometres apart are the two, straight across?",
+  "want": "distance from depot to Oldfield",
+  "how": "Measure the distance from the depot point to the Oldfield point."
+ },
+ {
+  "job": "distance",
+  "question": "A pupil lives at 8 Larch Close. How far away is her school?",
+  "want": "distance from home to school",
+  "how": "Find the home address point and the school point and measure the distance."
+ },
+ {
+  "job": "distance",
+  "question": "How close does the planned road run to the old oak?",
+  "want": "shortest distance from road to tree",
+  "how": "Calculate the minimum distance between the road line and the tree point."
+ },
+ {
+  "job": "distance",
+  "question": "Kilometres from the town hall to the ferry terminal?",
+  "want": "distance from town hall to ferry",
+  "how": "Get both coordinates and compute the distance in kilometres."
+ },
+ {
+  "job": "distance",
+  "question": "I'm laying extension cable between stall 5 and the power box. From the market plan, how many metres do I need?",
+  "want": "metres from stall 5 to power box",
+  "how": "Take both points on the market plan and measure the distance."
+ },
+ {
+  "job": "distance",
+  "question": "If an ambulance left the Kirk Street depot, how far off would the sports hall be?",
+  "want": "distance from depot to sports hall",
+  "how": "Measure the distance between the depot point and the sports hall point."
+ },
+ {
+  "job": "distance",
+  "question": "What's the space in metres between the edge of the pond and the picnic tables?",
+  "want": "distance from pond edge to tables",
+  "how": "Compute the shortest distance between the pond polygon and the picnic table points."
+ },
+ {
+  "job": "distance",
+  "question": "Tell me the defibrillator nearest to the bowling green and how many steps, well, metres, away it is.",
+  "want": "nearest defibrillator and its distance",
+  "how": "Compute the distances from the bowling green to all defibrillators and take the smallest."
+ },
+ {
+  "job": "distance",
+  "question": "The pharmacy moved. How far did it move, going by the old and the new map location?",
+  "want": "distance between old and new pharmacy",
+  "how": "Find both pharmacy points and measure the distance between them."
+ },
+ {
+  "job": "add",
+  "question": "What did all the market stalls pay in rent together in August?",
+  "want": "total rent for August",
+  "how": "Filter the rent payments for August and sum the amounts."
+ },
+ {
+  "job": "add",
+  "question": "Total rainfall over the first week of April at Kelmere",
+  "want": "rain total for one week",
+  "how": "Filter Kelmere readings from 1 to 7 April and sum the millimetres."
+ },
+ {
+  "job": "add",
+  "question": "The football club bought nets, balls and bibs. What did it all come to?",
+  "want": "total cost of the purchases",
+  "how": "Take the cost of the nets, balls and bibs and add them."
+ },
+ {
+  "job": "add",
+  "question": "How many pupils are there if you put the five primary school figures together?",
+  "want": "pupils in all five schools",
+  "how": "Read the pupil number of each of the five schools and sum them."
+ },
+ {
+  "job": "add",
+  "question": "Sum up the kilowatt hours on the three meters in our block.",
+  "want": "combined kilowatt hours",
+  "how": "Take the three meter values and add them up."
+ },
+ {
+  "job": "add",
+  "question": "I need one figure for the tonnes of glass, paper and plastic collected in Brookside.",
+  "want": "combined tonnes of three materials",
+  "how": "Read the tonnes for glass, paper and plastic and sum them."
+ },
+ {
+  "job": "add",
+  "question": "How many beds do the clinics in the south district have between them?",
+  "want": "beds across the south clinics",
+  "how": "Filter clinics in the south and sum the bed column."
+ },
+ {
+  "job": "add",
+  "question": "Add the overtime hours Priya wrote down for each week of November",
+  "want": "Priya's overtime hours in November",
+  "how": "Filter Priya's weekly rows for November and sum the hours."
+ },
+ {
+  "job": "add",
+  "question": "How many visitors came to the museum over the long weekend, Friday to Monday?",
+  "want": "visitors over four days",
+  "how": "Take the daily visitor numbers for Friday to Monday and add them."
+ },
+ {
+  "job": "add",
+  "question": "If the council pays every road works bill still open, how much money leaves the account?",
+  "want": "sum of open bills",
+  "how": "Filter bills with status open and sum the amounts."
+ },
+ {
+  "job": "add",
+  "question": "All told, how many trees were planted in the six parks according to the planting sheet?",
+  "want": "trees planted in six parks",
+  "how": "Sum the trees planted column over the six parks."
+ },
+ {
+  "job": "add",
+  "question": "Guests paid city tax at the hotel every day in June. What should we hand over for the month?",
+  "want": "June city tax total",
+  "how": "Sum the daily city tax amounts for June."
+ },
+ {
+  "job": "add",
+  "question": "How many books were donated altogether, school by school figures included in the list?",
+  "want": "total books donated",
+  "how": "Add the books donated column for all schools."
+ },
+ {
+  "job": "add",
+  "question": "What was the whole amount of grant money handed to rowing clubs since 2019?",
+  "want": "grant money to rowing clubs",
+  "how": "Filter grants for rowing clubs from 2019 on and sum the amounts."
+ },
+ {
+  "job": "add",
+  "question": "Raffle 310, cake stand 145, entry fees in the sheet: how much did the fete take in?",
+  "want": "fete income total",
+  "how": "Take the income lines from the sheet and add them together."
+ },
+ {
+  "job": "add",
+  "question": "My invoices from the plumber are all in one table and I want the grand total",
+  "want": "grand total of plumber invoices",
+  "how": "Filter the invoices to the plumber and sum the amount column."
+ },
+ {
+  "job": "add",
+  "question": "How many litres did the watering trucks use across the whole heatwave?",
+  "want": "litres used during the heatwave",
+  "how": "Filter the truck log to the heatwave dates and sum the litres."
+ },
+ {
+  "job": "add",
+  "question": "Count up the hours of sunshine listed for spring.",
+  "want": "hours of sunshine in spring",
+  "how": "Sum the sunshine hours for March, April and May."
+ },
+ {
+  "job": "add",
+  "question": "By the end of the year, how far had the school bus driven? Each month's kilometres are in the log.",
+  "want": "bus kilometres for the year",
+  "how": "Sum the monthly kilometres in the log."
+ },
+ {
+  "job": "add",
+  "question": "The crew needs to know how many metres of kerb get replaced on all the listed streets.",
+  "want": "metres of kerb over all streets",
+  "how": "Sum the kerb metres column over the streets listed."
+ },
+ {
+  "job": "compare",
+  "question": "How much more did the Saturday market earn than the Sunday one?",
+  "want": "difference in market earnings",
+  "how": "Read both earnings and subtract Sunday from Saturday."
+ },
+ {
+  "job": "compare",
+  "question": "By what percent did library visits go up from 2021 to 2022?",
+  "want": "percent change in visits",
+  "how": "Subtract the 2021 visits from 2022, divide by 2021 and multiply by 100."
+ },
+ {
+  "job": "compare",
+  "question": "Which used more power in January, the pool or the gym?",
+  "want": "bigger power user of two",
+  "how": "Read the January use of both and see which is larger."
+ },
+ {
+  "job": "compare",
+  "question": "What share of the parks budget goes to mowing?",
+  "want": "mowing as a share of the budget",
+  "how": "Divide the mowing cost by the parks budget and multiply by 100."
+ },
+ {
+  "job": "compare",
+  "question": "The rain in May was said to be unusual. How does it stand against the May normal in the table?",
+  "want": "May rain versus normal",
+  "how": "Read the May rain and the normal value and compute the difference."
+ },
+ {
+  "job": "compare",
+  "question": "How many fewer pupils does Ridge School have this autumn?",
+  "want": "drop in pupil numbers",
+  "how": "Subtract this autumn's pupil number from last autumn's."
+ },
+ {
+  "job": "compare",
+  "question": "Paper makes up what percentage of all the waste picked up in Corran?",
+  "want": "paper as percent of all waste",
+  "how": "Divide the tonnes of paper by the total tonnes and multiply by 100."
+ },
+ {
+  "job": "compare",
+  "question": "Did my electricity bill shrink or grow since the new fridge, and by how much?",
+  "want": "change in the electricity bill",
+  "how": "Subtract the old bill from the new bill and see if it is positive or negative."
+ },
+ {
+  "job": "compare",
+  "question": "Put the cost of the two quotes for the Station Road works side by side and say who's cheaper.",
+  "want": "cheaper of two quotes",
+  "how": "Read both quotes and choose the lower one."
+ },
+ {
+  "job": "compare",
+  "question": "how many times bigger is the hospital's staff than the clinic's",
+  "want": "ratio of hospital staff to clinic staff",
+  "how": "Divide the hospital staff number by the clinic staff number."
+ },
+ {
+  "job": "compare",
+  "question": "Hotel prices doubled, people say. What was the rise in percent between the 2018 and 2023 room rate?",
+  "want": "percent rise in room rate",
+  "how": "Subtract the 2018 rate from the 2023 rate, divide by the 2018 rate and multiply by 100."
+ },
+ {
+  "job": "compare",
+  "question": "The rowing club planned to spend 4,000. How far over did they go?",
+  "want": "amount over the budget",
+  "how": "Read the actual spending and subtract 4,000 from it."
+ },
+ {
+  "job": "compare",
+  "question": "What fraction of registered voters actually cast a ballot in Ward 9? Percent is fine.",
+  "want": "turnout in percent",
+  "how": "Divide the ballots cast by the registered voters and multiply by 100."
+ },
+ {
+  "job": "compare",
+  "question": "Is the average speed on Lime Avenue higher than on Orchard Row? Both averages are in the report.",
+  "want": "higher of two average speeds",
+  "how": "Read both averages from the report and compare them."
+ },
+ {
+  "job": "compare",
+  "question": "I'm short compared with my colleague. What's the gap between our salaries on the pay sheet?",
+  "want": "salary gap",
+  "how": "Read both salaries and subtract the smaller from the larger."
+ },
+ {
+  "job": "compare",
+  "question": "Vaccinations at Harbour clinic, this year against last, as a percent change please",
+  "want": "percent change in vaccinations",
+  "how": "Subtract last year's number from this year's, divide by last year's and multiply by 100."
+ },
+ {
+  "job": "compare",
+  "question": "Out of the total fees of the tennis club, how large a part comes from juniors?",
+  "want": "junior part of total fees",
+  "how": "Divide the junior fees by the total fees."
+ },
+ {
+  "job": "compare",
+  "question": "Whose score was better in the final, Aveline's or Tomas's, and by how many points?",
+  "want": "better score and the point difference",
+  "how": "Read both scores, pick the higher and subtract the lower."
+ },
+ {
+  "job": "compare",
+  "question": "How much taller is the new library than the old one?",
+  "want": "height difference of the buildings",
+  "how": "Subtract the height of the old library from the height of the new one."
+ },
+ {
+  "job": "compare",
+  "question": "We hit what percent of our target for food parcels?",
+  "want": "parcels as percent of target",
+  "how": "Divide the parcels given by the target and multiply by 100."
+ },
+ {
+  "job": "divide",
+  "question": "What does a stall at the night market pay on a typical evening?",
+  "want": "average stall fee per evening",
+  "how": "Sum the stall fees and divide by the number of evenings."
+ },
+ {
+  "job": "divide",
+  "question": "How many pupils per teacher at Saint Brannoc's?",
+  "want": "pupils per teacher",
+  "how": "Divide the number of pupils by the number of teachers."
+ },
+ {
+  "job": "divide",
+  "question": "If the bus hire is split evenly among the chess club members, what's each one's bit?",
+  "want": "cost per member",
+  "how": "Divide the bus hire cost by the number of members."
+ },
+ {
+  "job": "divide",
+  "question": "Average wait at the Fenwick clinic in minutes, worked out from the visit log",
+  "want": "average wait in minutes",
+  "how": "Sum the wait minutes in the log and divide by the number of visits."
+ },
+ {
+  "job": "divide",
+  "question": "How much did one tonne of garbage cost us to haul away?",
+  "want": "haulage cost per tonne",
+  "how": "Divide the total haulage cost by the tonnes collected."
+ },
+ {
+  "job": "divide",
+  "question": "On any given day last month, about how many books went across the counter?",
+  "want": "mean books lent per day",
+  "how": "Sum last month's loans and divide by the number of days."
+ },
+ {
+  "job": "divide",
+  "question": "The flat on the third floor used 2,480 units over the year, so what is that a month?",
+  "want": "units per month",
+  "how": "Divide 2,480 by 12."
+ },
+ {
+  "job": "divide",
+  "question": "price per square metre for the new playground surface?",
+  "want": "surface cost per square metre",
+  "how": "Divide the surface cost by the square metres."
+ },
+ {
+  "job": "divide",
+  "question": "How many guests slept in each occupied room, roughly, over the festival?",
+  "want": "guests per occupied room",
+  "how": "Divide the number of guests by the number of occupied rooms."
+ },
+ {
+  "job": "divide",
+  "question": "Between them the eight gardeners planted a lot of bulbs. What would be an equal share?",
+  "want": "bulbs per gardener",
+  "how": "Sum the bulbs and divide by 8."
+ },
+ {
+  "job": "divide",
+  "question": "I coach under-tens and want our usual number of goals in a match.",
+  "want": "goals per match",
+  "how": "Add up the goals of all matches and divide by the number of matches."
+ },
+ {
+  "job": "divide",
+  "question": "What's the going rate we pay per metre of asphalt, judging from the Hill Street bill?",
+  "want": "cost per metre of asphalt",
+  "how": "Divide the bill amount by the metres of asphalt laid."
+ },
+ {
+  "job": "divide",
+  "question": "Mean rainfall for the ten stations on 2 February",
+  "want": "mean rainfall of ten stations",
+  "how": "Sum the ten station values and divide by ten."
+ },
+ {
+  "job": "divide",
+  "question": "How much water does a household on Tern Close get through, taking the street's total and the homes on it?",
+  "want": "water use per household",
+  "how": "Divide the street's total water use by the number of homes."
+ },
+ {
+  "job": "divide",
+  "question": "Each kilometre the gritter drives burns how much fuel?",
+  "want": "fuel per kilometre",
+  "how": "Divide the litres of fuel by the kilometres driven."
+ },
+ {
+  "job": "divide",
+  "question": "Staff sick days are high. What do they come to for one employee?",
+  "want": "sick days per employee",
+  "how": "Divide the total sick days by the number of employees."
+ },
+ {
+  "job": "divide",
+  "question": "How long does a typical visit to the sports hall last, given total hours and number of visits?",
+  "want": "hours per visit",
+  "how": "Divide the total hours by the number of visits."
+ },
+ {
+  "job": "divide",
+  "question": "On the whole, how old are the volunteers at the food bank?",
+  "want": "mean age of volunteers",
+  "how": "Sum the ages of the volunteers and divide by how many there are."
+ },
+ {
+  "job": "divide",
+  "question": "Work out people per hectare in the Glasshouse quarter.",
+  "want": "people per hectare",
+  "how": "Divide the population by the hectares."
+ },
+ {
+  "job": "divide",
+  "question": "Our school kitchen spent 9,300 on 3,100 lunches. What's the money behind one lunch?",
+  "want": "cost of one lunch",
+  "how": "Divide 9,300 by 3,100."
+ },
+ {
+  "job": "true_or_false",
+  "question": "The councillor claims bin collections were late because of the snow. Can we say that from the log?",
+  "want": "whether snow caused late bins",
+  "how": "Check if the log gives causes, and if it only shows dates say the claim is not supported."
+ },
+ {
+  "job": "true_or_false",
+  "question": "Is it correct that no clinic in the east has a wheelchair ramp?",
+  "want": "whether the claim on ramps is right",
+  "how": "Filter the east clinics and check if any has a ramp, then say true or false."
+ },
+ {
+  "job": "true_or_false",
+  "question": "Can I use these 2012 rainfall figures to plan next year's drains?",
+  "want": "whether old rain data is safe to use",
+  "how": "Check the date and coverage of the data and judge if it suits planning for next year."
+ },
+ {
+  "job": "true_or_false",
+  "question": "\"All the market traders are happy with the new rules.\" Does the survey really back that up?",
+  "want": "whether the survey supports the statement",
+  "how": "Check who answered and what they said and judge if the statement about all traders holds."
+ },
+ {
+  "job": "true_or_false",
+  "question": "My neighbour says the school got worse after the new head came. Fair conclusion from the exam table?",
+  "want": "whether the conclusion about the school is fair",
+  "how": "See what the exam table shows and judge if it proves the head is the reason."
+ },
+ {
+  "job": "true_or_false",
+  "question": "True or false: the Hawthorn library opens every day of the week",
+  "want": "truth of the opening statement",
+  "how": "Read the Hawthorn opening hours and see if every day has times, then answer true or false."
+ },
+ {
+  "job": "true_or_false",
+  "question": "Would it be safe to publish the staff list online just as it is?",
+  "want": "whether the list is safe to publish",
+  "how": "Check the list for private details and judge if publishing it is allowed."
+ },
+ {
+  "job": "true_or_false",
+  "question": "Someone wrote that the park is bigger than the zoo and the cemetery combined. Is that right?",
+  "want": "whether the size statement is right",
+  "how": "Compare the three sizes with the statement and say if it is right."
+ },
+ {
+  "job": "true_or_false",
+  "question": "Only four people answered the pool questionnaire. Is it okay to tell the press that residents want it open longer?",
+  "want": "whether four answers are enough",
+  "how": "Judge whether a sample of four can stand for all residents."
+ },
+ {
+  "job": "true_or_false",
+  "question": "Please check this sentence in my draft: \"Electricity use fell in every month of 2022.\"",
+  "want": "whether the draft sentence holds",
+  "how": "Look at each month of 2022 and see if use fell every time, then judge the sentence."
+ },
+ {
+  "job": "true_or_false",
+  "question": "Is a street with more reported potholes necessarily in worse shape, as the paper has it?",
+  "want": "whether the paper's reasoning is valid",
+  "how": "Judge if report counts measure road condition or just how often people report."
+ },
+ {
+  "job": "true_or_false",
+  "question": "The hotel association says guests now stay longer. Do the booking records let us conclude that?",
+  "want": "whether records support longer stays",
+  "how": "Check if the records hold stay lengths for both periods and judge the conclusion."
+ },
+ {
+  "job": "true_or_false",
+  "question": "Can two meters with different units be lumped together the way this table does it?",
+  "want": "whether mixing units is valid",
+  "how": "Check the units of both meters and say if combining them is right."
+ },
+ {
+  "job": "true_or_false",
+  "question": "We have data for boys' teams only. May I say how sport is doing for all children?",
+  "want": "whether the data covers all children",
+  "how": "Check which groups are in the data and judge if the general claim is allowed."
+ },
+ {
+  "job": "true_or_false",
+  "question": "Is the report wrong where it says Dr Halloran was on duty on 6 March?",
+  "want": "whether the duty statement is right",
+  "how": "Find 6 March in the duty roster and compare with the report's statement."
+ },
+ {
+  "job": "true_or_false",
+  "question": "I reckon speed bumps cut the accidents on Weaver Street, since there were fewer afterwards. Am I right to say so?",
+  "want": "whether the speed bump conclusion is right",
+  "how": "Check if fewer accidents afterwards is enough proof and look for other causes."
+ },
+ {
+  "job": "true_or_false",
+  "question": "The map has no accuracy note. Should we rely on it for settling the fence dispute?",
+  "want": "whether the map is reliable for this use",
+  "how": "Check the map's source and accuracy and judge if it is good enough for a boundary decision."
+ },
+ {
+  "job": "true_or_false",
+  "question": "\"Half the trees in Moss Park are over fifty years old\", does that check out?",
+  "want": "whether the tree claim checks out",
+  "how": "Compare the number of trees over fifty with the total and say if the claim is true."
+ },
+ {
+  "job": "true_or_false",
+  "question": "A blog states that the waste centre broke the noise limit last July. True?",
+  "want": "whether the noise claim is true",
+  "how": "Look at the July noise readings against the limit and answer true or false."
+ },
+ {
+  "job": "true_or_false",
+  "question": "Given that half the rows have no date, is it sensible to draw a trend from this complaints file?",
+  "want": "whether a trend is justified",
+  "how": "Check how many dates are missing and judge if a trend can be trusted."
+ }
+]

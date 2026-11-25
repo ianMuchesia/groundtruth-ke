@@ -1,0 +1,335 @@
+[
+ [
+  "B1",
+  "I'm putting together a leaflet for the Allerton Manor golf course (TPO429A). Of the 108 patches drawn for it on the zones map, how many are woodland?",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "B2",
+  "Which species turns up most in the tree points GeoJSON, going by the notes exactly as typed?",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "B3",
+  "When will DfT next update the workbook on passenger journeys?",
+  [
+   "look_up"
+  ],
+  []
+ ],
+ [
+  "B4",
+  "Our newsletter wants to run the line \"London accounts for just under half of all bus trips in England\". Going by year ending March 2025, can we print that?",
+  [
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "B5",
+  "By what percentage did bus journeys in Bristol go up or down between the years ending March 2010 and March 2025?",
+  [
+   "compare"
+  ],
+  []
+ ],
+ [
+  "B6",
+  "Please split the Liverpool order register (trees-dataset-2026-06-23.csv) by the decade each order was made and tell me which decade was busiest. Skip rows with no made date.",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "B7",
+  "In metres, how far is tree T1 from tree T8 on the Hadassah Grove order?",
+  [
+   "distance"
+  ],
+  []
+ ],
+ [
+  "B8",
+  "A colleague put the bus vehicle-miles workbook and the kilometres one on top of each other to get \"all activity\". Is she OK doing that?",
+  [
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "B9",
+  "Spread England's vehicle kilometres for the year to March 2025 over all its buses as at March 2025. How far does a typical bus go in a year? Nearest thousand km.",
+  [
+   "divide"
+  ],
+  []
+ ],
+ [
+  "B10",
+  "Bishop Eton Monastery, TPO453. All I want is the number of individual trees on the map.",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "B11",
+  "Some residents are nervous about how patchy the address data is. How many of the tree points have nothing at all in the uprn box?",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "B12",
+  "When was the Beech Street and Oak Terrace order (TPO202) made, when was it confirmed, and how long was that in days?",
+  [
+   "look_up",
+   "days"
+  ],
+  []
+ ],
+ [
+  "B13",
+  "The tree by my gate isn't in trees.gpkg. So I'm free to cut it down, right?",
+  [
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "B14",
+  "Espoo, 2024: what was the gap in GWh between electric heating and oil heating?",
+  [
+   "compare"
+  ],
+  []
+ ],
+ [
+  "B15",
+  "On sheet BUS01e, how many English local authorities had more bus journeys in 2025 than in 2010? Leave out the regional rows and the England line, and any authority without both years.",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "B16",
+  "District heating, oil and electric heating: what do the three come to together for the city of Helsinki in 2024? GWh, one decimal.",
+  [
+   "add"
+  ],
+  []
+ ],
+ [
+  "B17",
+  "Zones typed Area in the GeoJSON: give me the tally and the share of all 727 it comes to. One decimal place is fine.",
+  [
+   "count",
+   "compare"
+  ],
+  []
+ ],
+ [
+  "B18",
+  "Vantaa people keep telling me their city uses less energy overall than it did in 1990. Are they right? I'd also like to see the percentage change from 1990 to 2024.",
+  [
+   "true_or_false",
+   "compare"
+  ],
+  []
+ ],
+ [
+  "B19",
+  "Does any property number (UPRN) crop up on more than one tree in trees-2026-06-23.geojson? List the ones that do; ignore blanks.",
+  [
+   "repeats"
+  ],
+  []
+ ],
+ [
+  "B20",
+  "hi, quick one: councils in BUS02c_km where the authority pays for more than 40% of the bus mileage. how many are there?",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "B21",
+  "Bluecoat Chambers on School Lane has ten protected trees under TPO244. What species is T3?",
+  [
+   "look_up"
+  ],
+  []
+ ],
+ [
+  "B22",
+  "Give me the district heating figures for Espoo and for Vantaa in 2024 and tell me how far ahead Espoo is.",
+  [
+   "look_up",
+   "compare"
+  ],
+  []
+ ],
+ [
+  "B23",
+  "Kauniainen used far less energy than the other three municipalities in 2024, so an intern has concluded that its residents must be the most frugal. Does the conclusion follow from that?",
+  [
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "B24",
+  "From 2005 to 2025, in how many years were London buses carrying more than 20 people each on average? It's the occupancy sheet in bus03.",
+  [
+   "count"
+  ],
+  []
+ ],
+ [
+  "B25",
+  "What slice of England's total estimated net support in the year ending March 2025 was the fare cap? Answer in percent, two decimals.",
+  [
+   "compare"
+  ],
+  []
+ ],
+ [
+  "B26",
+  "How big in square metres is woodland W1 at Stonedale Crescent (TPO478), and W1 at Parkview Road (TPO495)? And how much more ground does the larger one cover?",
+  [
+   "area",
+   "compare"
+  ],
+  []
+ ],
+ [
+  "B27",
+  "The energy sheet says Helsinki's \"Teollisuus ja työkoneet\" went up by more than 2,000% between 2023 and 2024. I'm a journalist and I'd love to headline it as a factory boom. Safe?",
+  [
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "B28",
+  "I gather some trees in tpo-trees.csv have no confirmed date. What's the figure? And would it be fair to tell councillors that those trees were never protected at all?",
+  [
+   "count",
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "B29",
+  "Leaving London to one side, which English local authority comes top for bus journeys per resident in 2025?",
+  [
+   "compare"
+  ],
+  []
+ ],
+ [
+  "B30",
+  "Please list Cornwall's bus journeys for the years ending March 2024 and 2025, and work out the mean of the two.",
+  [
+   "look_up",
+   "divide"
+  ],
+  []
+ ],
+ [
+  "B31",
+  "Which orders in the register CSV never made it onto either of the two GeoJSON maps, so no tree point and no zone?",
+  [
+   "missing"
+  ],
+  []
+ ],
+ [
+  "B32",
+  "BUS05ai has fare income in England going from £2,321 million in 2005 to £3,417 million in 2025. Our press officer calls that a rise \"in real terms\". Would you sign it off?",
+  [
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "B33",
+  "Number of single trees and number of zones on the maps for Hope University's TPO335, please, plus the confirmation date in the order register.",
+  [
+   "count",
+   "look_up"
+  ],
+  []
+ ],
+ [
+  "B34",
+  "Battery electric buses in London against Scotland: how many percentage points separate them on BUS06e?",
+  [
+   "compare"
+  ],
+  []
+ ],
+ [
+  "B35",
+  "I need Great Britain's bus fleet for March 2019 and March 2025, the drop in percent to two decimals, and your view on whether these tables let me say Covid caused it.",
+  [
+   "look_up",
+   "compare",
+   "true_or_false"
+  ],
+  []
+ ],
+ [
+  "B36",
+  "How many protected tree points does the GeoJSON hold, how many different orders do they belong to, and what does that make per order on average?",
+  [
+   "count",
+   "divide"
+  ],
+  []
+ ],
+ [
+  "B37",
+  "Greater Manchester CA versus Merseyside CA: what were the total bus journeys for each over the years ending March 2021 to 2025, and how much higher is the bigger total?",
+  [
+   "add",
+   "compare"
+  ],
+  []
+ ],
+ [
+  "B38",
+  "Someone told me the Cuckoo Way order, TPO005, still runs with no end. Is that right? Quote me the end date if the register has one.",
+  [
+   "true_or_false",
+   "look_up"
+  ],
+  []
+ ],
+ [
+  "B39",
+  "What does the Helsinki region workbook itself say about how it evens out the heating numbers?",
+  [
+   "look_up"
+  ],
+  []
+ ],
+ [
+  "B40",
+  "Parish council query. The TPO on Sudley House (TPO486) covers lots of species. I'm after the headcount of individual trees in it put down as Sycamore.",
+  [
+   "count"
+  ],
+  []
+ ]
+]

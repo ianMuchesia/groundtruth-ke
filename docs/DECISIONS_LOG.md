@@ -121,3 +121,79 @@ claims in S4) stays in IDEAS.md until it is tested and agreed.
 
 ### Still open
 - **O3** model size: strict 3.00B or the "3B class" (~3.2B)?
+
+---
+
+## DL-004 (24 Nov 2026): Read the question in three small steps (agreed in principle, details to review)
+
+**Status:** Ian agreed to the three steps on 24 Nov. The menu, the pass marks and the time limit below
+are proposals until Ian has read them. No code has been written.
+
+### What we saw
+- On 20 Nov we gave qwen3.5:2b one form with ten boxes, for the 9 Train questions (laptop CPU).
+  Right answers: years 6/6, grid 1/1, things 6/7, compare 8/9, decimals 6/7, files 2/3, precision 5/7,
+  ids 1/2, **calculation 4/9**. "Measure" was never marked.
+- The prompt was poor. It asked for ten things at once, used names from our code (`ratio_percent`,
+  `points_difference`), and listed the same sum under several names: share, ratio_percent and divide
+  are all one number divided by another.
+- The model was asked to copy codes and file names. D3 says code does that first. We had skipped it.
+- On 24 Nov we tried asking for "parts" with one calculation each. It was stopped after 4 of 9
+  questions, all 4 wrong. It kept the same long list of names, so it says nothing about a better menu.
+- Two of the 9 are not clear-cut. Q2 is a claim to check, and we had marked it "share". Q6 can fairly
+  be read as 82.85% of 2019 or 17.15% down.
+
+### Proposal
+1. **Code first, no model.** Find years, file names, codes and grid names in the question and Context,
+   and match them to the files (D3, step 1).
+2. **What is it about?** One model call: which places or things, and what is being measured.
+3. **What do we need to do?** One model call, with the question shown again so that a mistake in
+   step 2 does not carry over. Menu: look_up, count, repeats, missing, days, area, distance, add,
+   compare, divide, check.
+   - If it picks `compare`, one more small call: say the answer as a number, a percent, or both?
+   - Code has the two numbers and does the sum. Part of a whole: the share. Same thing at two times or
+     places: "X% of the other, up or down Y%". Two percentages: percentage points.
+
+Decimals and precision come from the Context and are handled apart (method still open).
+
+### Calls per question
+The architecture allows 2 to 7 calls in the normal path, with one for the plan. This makes the plan up
+to three, so 2 to 9. Our cap stays 12 calls and 9,000 tokens.
+
+### What this does not solve
+- Q7 needs two steps: each city's share, then the gap between them. The menu has no way to say that yet.
+- A double question can still lose a part.
+- Giving both readings adds a number the marker may not want.
+- The model may pick the wrong two numbers.
+
+### How we test it (proposed)
+- We answer the 9 Train questions by hand with the menu first. If we find it confusing, we fix the menu.
+- Then 20 new questions that we write ourselves on the Train files. No Test questions. Right answers
+  written down before the run.
+- Same model, run once, old prompt against new prompt on the same 20. Each box marked on its own.
+- The 9 Train questions are reported too, but they do not decide: we have looked at them too much.
+- **Rule for "what do we need to do":** 80% or more, continue. 50 to 80%, one round of fixes, then 20
+  fresh questions. Under 50%, or no better than the old prompt, stop and review.
+- **Time limit:** one day.
+
+**Changes agreed on 24 Nov, before the run:**
+- 30 new questions, not 20: 10 to practise on while we fix the prompt, and 20 for the exam, which is
+  run once the prompt is final.
+- Ian reviewed the 30 questions and their right answers. That, and reading the marks for the 9, replaces
+  filling in the menu by hand.
+- Only "what do we need to do" is measured first. The exam has 5 counting questions out of 20, so a
+  model that always says "count" gets 5/20.
+
+### Rejected
+- **Better wording in the same ten-box form.** Still too much at once. The old form is in the test, as
+  the one to beat.
+- **More examples in the prompt.** Test is worded differently, and small models copy examples.
+- **The label-only classifier now.** It would choose from the same confusing menu. Stays in IDEAS.md.
+
+### What would change this decision
+- The test rule above.
+- The calls or the time per question turn out too high on the review GPU.
+
+### Still open
+- How to say a two-step sum (Q7).
+- Decimals when the Context gives none (Q8).
+- Finding the right table among many (78 in the London bus files).
