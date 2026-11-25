@@ -1,0 +1,121 @@
+[
+ {
+  "name": "T1",
+  "must": [
+   "area"
+  ],
+  "got": [],
+  "parts": [],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 1500
+ },
+ {
+  "name": "T2",
+  "must": [
+   "true_or_false"
+  ],
+  "got": [],
+  "parts": [],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 1500
+ },
+ {
+  "name": "T3",
+  "must": [
+   "compare"
+  ],
+  "got": [],
+  "parts": [],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 1500
+ },
+ {
+  "name": "T4",
+  "must": [
+   "missing",
+   "repeats"
+  ],
+  "got": [],
+  "parts": [],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 1500
+ },
+ {
+  "name": "T5",
+  "must": [
+   "look_up",
+   "days"
+  ],
+  "got": [],
+  "parts": [],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 1500
+ },
+ {
+  "name": "T6",
+  "must": [
+   "compare"
+  ],
+  "got": [],
+  "parts": [],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 1500
+ },
+ {
+  "name": "T7",
+  "must": [
+   "compare"
+  ],
+  "got": [],
+  "parts": [],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 1500
+ },
+ {
+  "name": "T8",
+  "must": [
+   "divide"
+  ],
+  "got": [],
+  "parts": [],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 1500
+ },
+ {
+  "name": "T9",
+  "must": [
+   "compare"
+  ],
+  "got": [],
+  "parts": [],
+  "ok": false,
+  "has_all": false,
+  "first_ok": false,
+  "calls": 1,
+  "tokens": 1500
+ }
+]
