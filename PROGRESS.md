@@ -1,18 +1,18 @@
 # Progress of the home laptop
 
-Written 25 Nov 2026, 10:14. Updated every hour while the queue is running.
+Written 25 Nov 2026, 11:15. Updated every hour while the queue is running.
 
 **Last things started**
 
 ```
-[08:31] L1 L2 L3 L4 L5 L6 K1
-[08:44] L4 K1 blind
-[08:58] setfit
-[08:58] T1 train practice
 [09:59] all done
 [09:59] sorter
 [10:04] smol one menu at a time
 [10:04] smolA4
+[10:23] smolA5
+[10:42] smolA7
+[11:01] smolV1
+[11:01] smolS1
 ```
 
 **All scores so far** (all jobs exactly right; main job right in brackets)
@@ -46,7 +46,11 @@ GV        3        3/9 ( 4)         8/16 (11)        22/40 (30)                 
 J2        3        4/9 ( 4)         6/16 ( 7)        20/40 (27)                   -
 J4        5        5/9 ( 5)         6/16 ( 7)        20/40 (25)                   -
 Z5        3        6/9 ( 7)         7/16 ( 9)        19/40 (27)                   -
+smolA5     1        3/9 ( 4)         8/16 (13)        18/40 (29)                   -
 G1        1        1/9 ( 3)         8/16 ( 9)        16/40 (21)                   -
+smolA7     1        3/9 ( 4)         9/16 (11)        16/40 (24)                   -
+smolV1     3        4/9 ( 5)        10/16 (11)        16/40 (27)                   -
+smolA4     1        3/9 ( 4)         8/16 ( 9)        15/40 (26)                   -
 J1        2        2/9 ( 2)         2/16 ( 3)        13/40 (17)                   -
 Z1        0        5/9 ( 7)         5/16 ( 9)        13/40 (20)                   -
 J3        4        2/9 ( 2)         2/16 ( 3)        12/40 (16)                   -
@@ -72,7 +76,7 @@ L6        1        4/9 ( 6)         7/16 (12)                   -               
 T1        1        0/9 ( 0)         3/16 ( 3)                   -                 -
 X1        1        6/9 ( 7)        13/16 (14)                   -                 -
 X7        1        8/9 ( 9)        13/16 (15)                   -                 -
-smolA4     1        3/9 ( 4)         8/16 ( 9)                   -                 -
+smolS1     1        6/9 ( 6)        11/16 (13)                   -                 -
 ```
 
 **Sorter**
