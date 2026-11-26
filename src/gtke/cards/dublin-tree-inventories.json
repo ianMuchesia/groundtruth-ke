@@ -1,0 +1,59 @@
+{
+  "family": "dublin-tree-inventories",
+  "made_from": ["SourceGuide.md", "Analysis.md", "DCC_metadata.json", "DLR_metadata.json", "the ID cards of DCC.json and DLR.json"],
+  "about": "Two council tree inventories in the Dublin area. Historic records, not a count of all living trees today.",
+
+  "files": {
+    "DCC.json": {
+      "owner": "Dublin City Council",
+      "one_row_is": "one record in the Dublin City tree inventory: a tree, or an empty spot where one could be planted",
+      "date": "2024 inventory (from its metadata)",
+      "row_key": "_id",
+      "columns": {
+        
+        "ID": "the council's own tree ID; keep exactly as written, some look like numbers (for example 0.00E+00)",
+        "Age": "age class in words, from 'Newly Planted (Within 5 years)' to 'Ancient (Ruin)'",
+        "Condition": "condition class in words, for example 'Poor (Low Vitality/Extensive Defects)'; also Dead, Stump, Felled, Fallen",
+        "Proximity": "where it stands next to the building: FRONT OF, OPPOSITE, REAR GARDEN ...",
+        "BuildingNumber": "house number on the street; sometimes a word like Path",
+        "Street": "street or park name; letter case is mixed",
+        "Area": "council parks area; mostly empty",
+        "StemDiameter": "trunk width band measured at 1.5 m, for example '26cm-30cm (@1.5m)'",
+        "Spread": "crown width band, for example '6-9m (Diameter)'",
+        "Height": "height band, from '00 to 05m' to 'Over 25m'",
+        "Species": "Latin species name; 'Suitable Planting Location' means an empty spot, not a tree"
+      }
+    },
+    "DLR.json": {
+      "owner": "Dún Laoghaire-Rathdown County Council",
+      "one_row_is": "one tree record in the DLR 2019 inventory; only part of the area's trees",
+      "date": "2019 inventory (from its metadata)",
+      "row_key": "Tree_code",
+      "columns": {
+        "FID": "another row number from the export; not a tree ID",
+        "Tree_locn": "where the tree is, free text",
+        "Common_nam": "common species name, for example 'Lime spp'; also 'Stump', 'Vacant tree pit', 'Unknown - Dead'",
+        "Site_name": "site or road name; often empty",
+        "Location": "district, for example 'Dundrum-Sandyford'; often empty",
+        "Act_height": "height as a number; unit not stated",
+        "Act_spread": "spread as a number; unit not stated",
+        "Height": "class code 0 to 5; meaning not documented",
+        "Spread": "class code; meaning not documented",
+        "Trunk": "class code; meaning not documented",
+        "Age": "class code; meaning not documented"
+      }
+    },
+    "InspectionCosts.csv": {
+      "owner": "the organisers",
+      "one_row_is": "one street and its made-up inspection cost in credits; organiser assumptions, not real prices"
+    }
+  },
+
+   "same_idea_different_column": {
+    "species": {"DCC.json": ["Species"], "DLR.json": ["Common_nam"]},
+    "height": {"DCC.json": ["Height"], "DLR.json": ["Act_height"]},
+    "place": {"DCC.json": ["Street"], "DLR.json": ["Site_name", "Location"]}
+  },
+
+  "rules_from_analysis_md": "read Analysis.md itself, word for word, when a question uses its terms"
+}

@@ -152,3 +152,23 @@ def test_train_1d78cef6_tpo453_dates():                          # (Train)
     assert f.evidence("made 20 April 2018, confirmed 25 May 2018").startswith(
         "SRC_5b6ce878f23c | trees-dataset-2026-06-23.csv, field reference, made_date, confirmed_date, "
         "filter reference = TPO453, row ")
+    
+    
+    
+    
+def test_json_record_list(tmp_path):
+    p = tmp_path / "SRC_000000000000__mini.json"
+    p.write_text('[{"ID": "A1", "Height": 15, "Spread": 4.5, "Ok": true, "Street": "  ABBEY DRIVE "},'
+                 ' {"ID": "A2", "Height": null, "Street": ""}]', encoding="utf-8")
+    rec = read_records(p)[""]
+    assert rec.count() == 2
+    assert rec.sql('SELECT "Height", "Spread", "Ok", "Street" FROM rows ORDER BY _row') == [
+        ("15", "4.5", "true", "  ABBEY DRIVE "), (None, None, None, "")]   # kept as written; null stays empty
+    assert "2 different sets of fields" in rec.card()
+
+
+def test_json_that_is_not_records_is_refused(tmp_path):
+    p = tmp_path / "SRC_000000000000__meta.json"
+    p.write_text('{"title": "a catalogue page"}', encoding="utf-8")
+    with pytest.raises(ValueError, match="not a list of records"):
+        read_records(p)
