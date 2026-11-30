@@ -59,3 +59,33 @@ def pick_way(question):
         _PICKER.extend([SentenceTransformer(str(WAY_MODEL), device="cpu"), joblib.load(WAY_MODEL / "model_head.pkl")])
     body, head = _PICKER
     return str(head.predict(body.encode([question]))[0])
+
+
+
+# ---- Direction (DL-006 follow-up): high = most / biggest / latest, low = fewest / smallest / earliest. ----
+# qwen W3: 3 asks with the order and wording changed, keep what 2 of 3 say. Measured in evals/direction.py:
+# top_group 29/29, all 83/87; the 4 misses were 'oldest' on dates (fixed later by naming the column).
+from collections import Counter
+
+from gtke import llm
+
+DIRECTION_WORDS = [
+    {"high": "the one with the MOST, or the biggest / highest / longest / latest value",
+     "low": "the one with the FEWEST, or the smallest / lowest / shortest / earliest value"},
+    {"high": "the top one: the largest amount or the greatest value",
+     "low": "the bottom one: the smallest amount or the least value"},
+]
+DIRECTION_ASKS = [(("high", "low"), DIRECTION_WORDS[0]), (("low", "high"), DIRECTION_WORDS[0]),
+                  (("high", "low"), DIRECTION_WORDS[1])]
+
+
+def pick_direction(question, choose=None):
+    """'high' or 'low'. choose is the qwen door (llm.choose); tests pass a fake one."""
+    choose = choose or llm.choose
+    said = []
+    for order, words in DIRECTION_ASKS:
+        menu = "\n".join(f"{o:5} {words[o]}" for o in order)
+        said.append(choose(f"A question asks for one end of a list, sorted by size or by how many.\n\n{menu}\n\n"
+                           f"Question: {question}\n\nWhich end does it want? Reply as JSON. side: one word from the list above.",
+                           "side", order))
+    return Counter(said).most_common(1)[0][0]

@@ -44,3 +44,17 @@ def test_way_picker_loads_and_answers():
     assert ask.pick_way("What is the average height of lime trees?") == "mean"
     assert ask.pick_way("How many stumps are on Griffith Avenue?") == "count"
     assert ask.pick_way("Which street has the most trees?") == "top_group"
+    
+    
+    
+def test_direction_keeps_what_two_of_three_say():
+    # fake qwen that always picks the first option: asks give high, low, high -> high
+    assert ask.pick_direction("Which ward has the most parks?", lambda prompt, field, options: options[0]) == "high"
+    # fake qwen that always says low
+    assert ask.pick_direction("Which ward has the fewest parks?", lambda prompt, field, options: "low") == "low"
+
+
+def test_direction_prompt_carries_the_question():
+    seen = []
+    ask.pick_direction("Which ward has the fewest parks?", lambda prompt, field, options: seen.append(prompt) or "low")
+    assert len(seen) == 3 and all("Which ward has the fewest parks?" in p for p in seen)
