@@ -267,3 +267,25 @@ range, top_group or other. A word list cannot know every way people say "average
 - The word list stays only as a cross-check. We stop measuring the way picker here and move on.
 
 **Review if** submission 2 shows many wrong ways, or a family's questions use ways outside these 8.
+
+**Follow-up (30 Nov): direction.** top_group needs "most or fewest". Measured on 87 made-up questions
+(evals/direction.py): qwen W3 83/87 (top_group 29/29), SetFit cross-writer 78/87. qwen W3 picks the
+direction (`ask.pick_direction`). Its 4 misses were all "oldest / longest" on dates: high for an age column,
+low for a date column. Fix when the path is joined: ask with the column named ("sorted by InstallDate, which end?").
+
+**Follow-up (30 Nov): the 12-call cap.** Each qwen W3 choice costs 3 calls, so they must be few.
+Changes to the decision above:
+- The qwen second opinion on the way is **dropped**. SetFit alone picks the way (0 qwen calls).
+- Direction and ignore_case are asked **in the same 3 calls**, and only when they are needed
+  (top_group, or max / min on a date column).
+
+| Step | qwen calls |
+|---|---|
+| jobs (W3) | 3 |
+| way (SetFit, a classifier) | 0 |
+| direction + ignore_case, only when needed | 0 or 3 |
+| judgement part (claim check) | at most 3 |
+| sentence + one retry | 1 or 2 |
+| **worst case** | **11 (cap 12)** |
+
+**Still open:** ignore_case test questions (1 Dec); which column (steps 3/4, by 3 Dec).

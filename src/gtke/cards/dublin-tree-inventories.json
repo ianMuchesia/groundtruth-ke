@@ -2,6 +2,8 @@
   "family": "dublin-tree-inventories",
   "made_from": ["SourceGuide.md", "Analysis.md", "DCC_metadata.json", "DLR_metadata.json", "the ID cards of DCC.json and DLR.json"],
   "about": "Two council tree inventories in the Dublin area. Historic records, not a count of all living trees today.",
+  "documents": ["SRC_36c9e32d5795__Analysis.md", "SRC_446335db0716__SourceGuide.md",
+                "SRC_9478c20ac637__DCC_metadata.json", "SRC_2c9766a7c172__DLR_metadata.json"],
 
   "files": {
     "DCC.json": {

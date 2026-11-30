@@ -48,11 +48,13 @@ def _usable(w):
     return len(w) >= 4 and not w.replace(" ", "").isdigit()
 
 
-def _found(question, card):
-    """Like mentions, but also keeps the matched words (' griffith avenue '), which the negation check needs."""
+def _found(question, card, filters=False):
+    """Like mentions, but also keeps the matched words (' griffith avenue '), which the negation check needs.
+    filters=True looks only in the card's filter_columns (all described columns if a file has none)."""
     q, found = words(question), []
     for file, info in card["files"].items():
-        for column in info.get("columns", {}):
+        columns = info.get("columns", {})
+        for column in (info.get("filter_columns", columns) if filters else columns):
             for v in values(card, file, column):
                 whole, short = words(v), words(head(v))
                 if _usable(whole) and whole in q:
@@ -96,7 +98,7 @@ def conditions(question, card):
     """The finds turned into conditions for record_ops.rows_where: 'is' -> one_of, 'is not' -> not_one_of.
     Values of the same file, column and sense go together: both spellings of Griffith Avenue make one condition."""
     groups = {}
-    for file, column, value, _, matched in _found(question, card):
+    for file, column, value, _, matched in _found(question, card, filters=True):
         op = "not_one_of" if sense(question, matched) == "is not" else "one_of"
         groups.setdefault((file, column, op), []).append(value)
     return [{"file": f, "column": c, "op": op, "values": vals} for (f, c, op), vals in groups.items()]

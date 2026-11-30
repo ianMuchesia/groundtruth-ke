@@ -374,3 +374,56 @@ def distinct_values(rec, col, conditions=()):
     cols = tuple(dict.fromkeys([col] + [c["column"] for c in conditions]))
     where = f"distinct {col}" + (f" where {_where(conditions)}" if conditions else "")
     return Fact(vals, rec, cols, where, tuple(r for r, _ in filled), notes)
+
+
+
+
+
+
+
+
+
+# ---- Top group: which value of a column has the most (or fewest) rows, with conditions (S3, 30 Nov) ----
+# Analysis.md (Dublin): ignore letter case only when the question asks for normalisation; never merge spellings.
+# So the caller picks ignore_case; the other choice is tried too, and a note says when it would change the answer.
+
+def _groups(cells, ignore_case):
+    groups = {}
+    for r, v in cells:
+        if is_empty(v):
+            continue
+        v = v.strip()
+        g = groups.setdefault(v.lower() if ignore_case else v, {"names": set(), "rows": []})
+        g["names"].add(v)
+        g["rows"].append(r)
+    return groups
+
+
+def _winners(groups, which):
+    best = (max if which == "most" else min)(len(g["rows"]) for g in groups.values())
+    win = [g for g in groups.values() if len(g["rows"]) == best]
+    return sorted(" / ".join(sorted(g["names"])) for g in win), best, win
+
+
+def top_group(rec, col, which="most", conditions=(), ignore_case=False):
+    """value = {'groups': [winner names], 'count': rows in each}. Ties: every winner. 'A / a' = merged capitals."""
+    if which not in ("most", "fewest"):
+        raise RecordError(f"unknown way {which!r}. Allowed: most, fewest")
+    cells, notes = _cells(rec, col, conditions)
+    groups = _groups(cells, ignore_case)
+    if not groups:
+        raise RecordError(f"no filled {col} on these rows of {rec.file}")
+    names, n, win = _winners(groups, which)
+    empty = sum(is_empty(v) for _, v in cells)
+    if empty:
+        notes.append(f"{empty} rows with empty {col} are not a group")
+    if which == "fewest":
+        notes.append(f"only {col} values that appear at least once can be the fewest")
+    other_names, other_n, _ = _winners(_groups(cells, not ignore_case), which)
+    if ({x.lower() for x in names}, n) != ({x.lower() for x in other_names}, other_n):
+        how = "keeping" if ignore_case else "ignoring"
+        notes.append(f"letter case changes the answer: {how} letter case gives {other_names} with {other_n}")
+    cols = tuple(dict.fromkeys([col] + [c["column"] for c in conditions]))
+    where = f"{which} rows by {col}" + (" (letter case ignored)" if ignore_case else "") + \
+            (f" where {_where(conditions)}" if conditions else "")
+    return Fact({"groups": names, "count": n}, rec, cols, where, tuple(sorted(r for g in win for r in g["rows"])), notes)
