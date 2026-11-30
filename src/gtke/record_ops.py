@@ -121,6 +121,53 @@ def _bound(text):
 
 # ---- the operations -------------------------------------------------------------------------
 
+
+# ---- several conditions at once (DL-005, 30 Nov) ----------------------------------------------
+# A condition: {"column": ..., "op": ..., "value": ...} or, for one_of / not_one_of, "values": [...].
+# New kinds next to OPERATORS: one_of (equals one of the values), not_one_of, starts_with, null (JSON null only).
+# Safety rule, as everywhere: an empty cell never passes a value test, not even a 'not' test. Rows left out
+# for that reason are counted in a note, so the answer can say so.
+MORE_OPERATORS = ("one_of", "not_one_of", "starts_with", "null")
+
+
+def rows_where(rec, conditions):
+    """Row numbers that pass EVERY condition, and plain notes about what was left out."""
+    keep = {r for r, in rec.sql("SELECT _row FROM rows")}
+    notes = []
+    for c in conditions:
+        col, op = c["column"], c["op"]
+        if op in OPERATORS:
+            rows, n = matching_rows(rec, col, op, c.get("value", ""))
+            notes += n
+        elif op in MORE_OPERATORS:
+            pairs = _column(rec, col)
+            if op == "null":
+                rows = [r for r, v in pairs if v is None]
+            else:
+                values = [str(v).strip() for v in c.get("values", [c.get("value", "")])]
+                filled = [(r, v.strip()) for r, v in pairs if not is_empty(v)]
+                if op == "one_of":
+                    rows = [r for r, v in filled if v in values]
+                elif op == "not_one_of":
+                    rows = [r for r, v in filled if v not in values]
+                    left_out = len(pairs) - len(filled)
+                    if left_out:
+                        notes.append(f"{left_out} rows with empty {col} were left out (their {col} is unknown)")
+                else:                                   # starts_with: the value as given, spaces kept
+                    start = str(c.get("value", ""))
+                    rows = [r for r, v in filled if v.startswith(start)]
+        else:
+            raise RecordError(f"unknown operator {op!r}. Allowed: {', '.join(OPERATORS + MORE_OPERATORS)}")
+        keep &= set(rows)
+    return sorted(keep), notes
+
+
+def count_rows(rec, conditions):
+    """How many rows pass every condition, with the rows as receipts."""
+    rows, notes = rows_where(rec, conditions)
+    where = " and ".join(f"{c['column']} {c['op']} {c.get('values', c.get('value', ''))}".rstrip() for c in conditions)
+    return Fact(len(rows), rec, tuple(dict.fromkeys(c["column"] for c in conditions)), where or "all rows", tuple(rows), notes)
+
 def count(rec):
     rows = tuple(r for r, in rec.sql("SELECT _row FROM rows ORDER BY _row"))
     return Fact(len(rows), rec, (), "", rows)
