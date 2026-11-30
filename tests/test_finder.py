@@ -57,3 +57,15 @@ def test_word_after_the_value(tmp_path, monkeypatch):
     got = conds("Lime trees aside, how many are on Griffith Avenue?", tmp_path, monkeypatch)
     assert got == {("Species", "not_one_of", frozenset({"Lime spp"})),
                    ("Street", "one_of", frozenset({"GRIFFITH AVENUE", "Griffith Avenue"}))}
+    
+    
+    
+    
+    
+def test_only_filter_columns_become_conditions(tmp_path, monkeypatch):
+    found("", tmp_path, monkeypatch)
+    card = {"family": "made-up-trees", "files": {"mini_trees.json": {
+        "columns": CARD["files"]["mini_trees.json"]["columns"], "filter_columns": ["Condition"]}}}
+    question = "How many stumps are on Griffith Avenue?"
+    assert [c["column"] for c in finder.conditions(question, card)] == ["Condition"]
+    assert "Street" in {column for _, column, _, _ in finder.mentions(question, card)}   # still seen, just not a condition

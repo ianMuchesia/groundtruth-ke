@@ -9,9 +9,11 @@
       "one_row_is": "one record in the Dublin City tree inventory: a tree, or an empty spot where one could be planted",
       "date": "2024 inventory (from its metadata)",
       "row_key": "_id",
+      "filter_columns": ["Age", "Condition", "Proximity", "Street", "Area", "StemDiameter", "Spread", "Height", "Species"],
       "columns": {
         
         "ID": "the council's own tree ID; keep exactly as written, some look like numbers (for example 0.00E+00)",
+        
         "Age": "age class in words, from 'Newly Planted (Within 5 years)' to 'Ancient (Ruin)'",
         "Condition": "condition class in words, for example 'Poor (Low Vitality/Extensive Defects)'; also Dead, Stump, Felled, Fallen",
         "Proximity": "where it stands next to the building: FRONT OF, OPPOSITE, REAR GARDEN ...",
@@ -29,6 +31,7 @@
       "one_row_is": "one tree record in the DLR 2019 inventory; only part of the area's trees",
       "date": "2019 inventory (from its metadata)",
       "row_key": "Tree_code",
+      "filter_columns": ["Common_nam", "Site_name", "Location"],
       "columns": {
         "FID": "another row number from the export; not a tree ID",
         "Tree_locn": "where the tree is, free text",

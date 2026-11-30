@@ -45,6 +45,11 @@ def check(card, sources=SOURCES):
             problems.append(f"{file}: the file has '{col}', but the card does not describe it")
         if info.get("row_key") and info["row_key"] not in real:
             problems.append(f"{file}: row_key '{info['row_key']}' is not a column")
+            
+    for file, info in card["files"].items():
+            for col in info.get("filter_columns", []):
+                if col not in info.get("columns", {}):
+                    problems.append(f"{file}: filter column '{col}' is not described on the card")
     for idea, where in card.get("same_idea_different_column", {}).items():
         for file, cols in where.items():
             for col in cols:
