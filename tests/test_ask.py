@@ -1,0 +1,22 @@
+from gtke import ask
+from test_finder import CARD, found
+
+
+def count(question, tmp_path, monkeypatch):
+    found("", tmp_path, monkeypatch)          # made-up file from test_finder
+    return ask.count(question, CARD)
+
+
+def test_count_with_two_conditions_and_not(tmp_path, monkeypatch):
+    got = count("How many trees on Griffith Avenue are not stumps?", tmp_path, monkeypatch)
+    assert list(got) == ["mini_trees.json"]
+    assert got["mini_trees.json"].value == 1          # GRIFFITH AVENUE, Poor, Lime
+    assert "Street" in got["mini_trees.json"].columns and "Condition" in got["mini_trees.json"].columns
+
+
+def test_both_spellings_are_counted(tmp_path, monkeypatch):
+    assert count("How many trees are on Griffith Avenue?", tmp_path, monkeypatch)["mini_trees.json"].value == 2
+
+
+def test_nothing_found_means_no_answer(tmp_path, monkeypatch):
+    assert count("How many trees are on Malahide Road?", tmp_path, monkeypatch) == {}
