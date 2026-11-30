@@ -244,3 +244,26 @@ to three, so 2 to 9. Our cap stays 12 calls and 9,000 tokens.
 ### What would change this decision
 - Dublin is not answering anything from start to finish by 4 Dec: stop and review.
 - A family turns out to need much more than its card and our general functions.
+
+
+## DL-006 (30 Nov 2026): The way to calculate is picked by a trained SetFit, with qwen as second opinion
+
+**Problem.** After the job is known, code must know HOW to calculate: count, distinct, mean, max, min,
+range, top_group or other. A word list cannot know every way people say "average" or "tallest".
+
+**Measured** (evals/ways.py, evals/ways_colab.py; 120 Gemini + 112 ChatGPT made-up questions, no Test):
+
+| Picker | Gemini 120 | ChatGPT 112 (other writer) |
+|---|---|---|
+| word list | 64 | 34 |
+| MiniLM, not trained + small classifier | 59 | 89 (trained on Gemini) |
+| qwen W3 (3 shuffled menus, 2 of 3) | 107 | 79 |
+| SetFit (MiniLM trained) | 90 (5-fold) | 93 (trained on Gemini) |
+| qwen and SetFit agree | | agree on 77, right on 71 (92%) |
+
+**Decision.**
+- SetFit trained on all 232 questions picks the way (evals/train_ways.py, model in outputs/models, not in git).
+- qwen W3 gives a second opinion when the path is joined. Agree: confident. Disagree: use SetFit, log "unsure".
+- The word list stays only as a cross-check. We stop measuring the way picker here and move on.
+
+**Review if** submission 2 shows many wrong ways, or a family's questions use ways outside these 8.

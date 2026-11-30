@@ -31,3 +31,16 @@ def test_way_from_the_words():
     assert ask.way("What is the range of heights?") == "range"
     assert ask.way("How many stumps are there?") == "count"
     assert ask.way("Which street has the most trees?") is None          # grouping, not built yet
+    
+    
+    
+    
+import pytest
+
+
+@pytest.mark.skipif(not ask.WAY_MODEL.exists(), reason="way model not downloaded (outputs/models/ways_setfit)")
+def test_way_picker_loads_and_answers():
+    # a check that loading works, not a score: the scores are in evals/ways_colab.py
+    assert ask.pick_way("What is the average height of lime trees?") == "mean"
+    assert ask.pick_way("How many stumps are on Griffith Avenue?") == "count"
+    assert ask.pick_way("Which street has the most trees?") == "top_group"

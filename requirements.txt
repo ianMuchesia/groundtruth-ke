@@ -9,3 +9,6 @@ laspy[lazrs]  # LiDAR point clouds (.laz) - used from stage S8
 rasterio      # raster maps (.tif) - used from stage S8
 duckdb        # SQL on CSV files: counts, filters, groups (records reader)
 pandas        # hands GeoJSON / GeoPackage rows to DuckDB
+sentence-transformers  # the way picker's MiniLM (DL-006)
+scikit-learn           # the way picker's head (DL-006)
+

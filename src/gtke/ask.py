@@ -4,7 +4,8 @@ The finder's conditions are grouped by file, and each file is counted with recor
 so every number comes with its rows and notes (evidence). If the finder finds nothing, the answer is {}:
 this code never guesses 'all rows'; deciding that is the job of step 1 (jobs).
 """
-
+import os
+from pathlib import Path
 from gtke import finder
 from gtke.record_ops import count_rows
 
@@ -38,3 +39,23 @@ def way(question):
         if any(finder.words(p) in q for p in phrases):
             return name
     return None
+
+
+
+
+# ---- The way picker (DL-006): SetFit trained on 232 made-up questions (Gemini + ChatGPT, no Test). ----
+# Trained on Colab by evals/train_ways.py. Here it only loads: sentence-transformers + the scikit-learn head.
+# The word list way() above stays as a cross-check; qwen's second opinion is added when the path is joined.
+WAY_MODEL = Path(os.environ.get("GTKE_WAY_MODEL",
+                                Path(__file__).resolve().parents[2] / "outputs" / "models" / "ways_setfit"))
+_PICKER = []
+
+
+def pick_way(question):
+    """count, distinct, mean, max, min, range, top_group or other. Always answers (it was trained on 8 ways)."""
+    if not _PICKER:
+        import joblib
+        from sentence_transformers import SentenceTransformer
+        _PICKER.extend([SentenceTransformer(str(WAY_MODEL), device="cpu"), joblib.load(WAY_MODEL / "model_head.pkl")])
+    body, head = _PICKER
+    return str(head.predict(body.encode([question]))[0])
