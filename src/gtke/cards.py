@@ -37,7 +37,8 @@ def check(card, sources=SOURCES):
             continue
         if not info.get("columns"):
             continue
-        real = set(read_records(path)[""].columns)
+        recs = read_records(path)[""]
+        real = set(recs.columns)
         for col in info["columns"]:
             if col not in real:
                 problems.append(f"{file}: the card describes '{col}', but the file has no such column")
@@ -45,6 +46,12 @@ def check(card, sources=SOURCES):
             problems.append(f"{file}: the file has '{col}', but the card does not describe it")
         if info.get("row_key") and info["row_key"] not in real:
             problems.append(f"{file}: row_key '{info['row_key']}' is not a column")
+            
+        for col, band in card.get("bands", {}).get(file, {}).items():
+            have = {v for v, in recs.sql(f'SELECT DISTINCT "{col}" FROM rows')}
+            for label in band["lower_edge"]:
+                if label not in have:
+                    problems.append(f"{file}: band '{label}' is not a value of {col}")
             
     for file, info in card["files"].items():
             for col in info.get("filter_columns", []):

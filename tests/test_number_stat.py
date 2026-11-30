@@ -52,3 +52,17 @@ def test_clear_errors(rec):
         number_stat(rec, "Act_height", "average")
     with pytest.raises(RecordError, match="no number"):
         number_stat(rec, "Species", "max")
+        
+        
+        
+        
+def test_band_lower_edge_mean(tmp_path):
+    from gtke.record_ops import band_stat
+    rows = [{"Height": "00 to 05m"}, {"Height": "05 to 10m"}, {"Height": "Over 25m"}, {"Height": ""}, {"Height": "Unknown"}]
+    p = tmp_path / "SRC_000000000000__bands.json"
+    p.write_text(json.dumps(rows), encoding="utf-8")
+    edges = {"00 to 05m": 0, "05 to 10m": 5, "10 to 15m": 10, "15 to 20m": 15, "20 to 25m": 20, "Over 25m": 25}
+    fact = band_stat(read_records(p)[""], "Height", "mean", edges)
+    assert fact.value == 10                                    # (0 + 5 + 25) / 3
+    assert any("1 rows with empty" in n for n in fact.notes)
+    assert any("not one of the bands" in n for n in fact.notes)

@@ -20,3 +20,14 @@ def test_both_spellings_are_counted(tmp_path, monkeypatch):
 
 def test_nothing_found_means_no_answer(tmp_path, monkeypatch):
     assert count("How many trees are on Malahide Road?", tmp_path, monkeypatch) == {}
+    
+    
+    
+    
+def test_way_from_the_words():
+    assert ask.way("What is the average height of lime trees?") == "mean"
+    assert ask.way("How many different species are on the street?") == "distinct"
+    assert ask.way("Which is the tallest tree in the park?") == "max"
+    assert ask.way("What is the range of heights?") == "range"
+    assert ask.way("How many stumps are there?") == "count"
+    assert ask.way("Which street has the most trees?") is None          # grouping, not built yet

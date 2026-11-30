@@ -57,6 +57,14 @@
     "height": {"DCC.json": ["Height"], "DLR.json": ["Act_height"]},
     "place": {"DCC.json": ["Street"], "DLR.json": ["Site_name", "Location"]}
   },
+    "bands": {
+    "DCC.json": {
+      "Height": {
+        "from": "Analysis.md (Dublin): lower-edge height calculation; average only records with a supplied band",
+        "lower_edge": {"00 to 05m": 0, "05 to 10m": 5, "10 to 15m": 10, "15 to 20m": 15, "20 to 25m": 20, "Over 25m": 25}
+      }
+    }
+  },
 
   "rules_from_analysis_md": "read Analysis.md itself, word for word, when a question uses its terms"
 }

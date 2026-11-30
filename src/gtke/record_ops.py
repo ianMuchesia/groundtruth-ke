@@ -320,6 +320,26 @@ def number_stat(rec, col, how, conditions=()):
         notes.append(f"{len(cells) - len(filled)} rows with empty {col} were left out")
     if bad:
         notes.append(f"{bad} rows with {col} that is not a number were left out")
+    return _finish(rec, col, how, conditions, nums, notes)
+
+
+def band_stat(rec, col, how, edges, conditions=()):
+    """Like number_stat, for a column of bands ('05 to 10m'). Each band becomes the number in edges
+    (for Dublin, Analysis.md gives the lower edge of each height band). Empty cells and bands
+    that are not in edges are left out, and the notes say how many."""
+    if how not in NUMBER_WAYS:
+        raise RecordError(f"unknown way {how!r}. Allowed: {', '.join(NUMBER_WAYS)}")
+    cells, notes = _cells(rec, col, conditions)
+    filled = [(r, v.strip()) for r, v in cells if not is_empty(v)]
+    nums = [(r, Decimal(str(edges[v]))) for r, v in filled if v in edges]
+    if len(cells) > len(filled):
+        notes.append(f"{len(cells) - len(filled)} rows with empty {col} were left out")
+    if len(filled) > len(nums):
+        notes.append(f"{len(filled) - len(nums)} rows with a {col} that is not one of the bands were left out")
+    return _finish(rec, col, how, conditions, nums, notes)
+
+
+def _finish(rec, col, how, conditions, nums, notes):
     if not nums:
         raise RecordError(f"no number in {col} on these rows of {rec.file}")
     vals = [n for _, n in nums]
