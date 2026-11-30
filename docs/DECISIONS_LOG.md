@@ -197,3 +197,50 @@ to three, so 2 to 9. Our cap stays 12 calls and 9,000 tokens.
 - How to say a two-step sum (Q7).
 - Decimals when the Context gives none (Q8).
 - Finding the right table among many (78 in the London bus files).
+
+### Result (25 Nov)
+- About 50 ways tried; full report in `evals/REPORT_25_NOV.md`. Best: W3 (three shuffled menus, two must agree)
+  plus SetFit for claims: Train 8/9, practice 13/16, fresh 32/40. Kept as the way for now, to revisit later.
+- The locked 20 has not been opened.
+
+---
+
+## DL-005 (30 Nov 2026): Finish one Test family first, from question to answer (Dublin trees)
+
+**Status:** agreed by Ian on 25 Nov (spoken), written down on 30 Nov.
+
+### Why
+- 25 days in, and no question is answered from start to finish. Our only score is 0.
+- The Train families (London buses, Helsinki energy, Liverpool trees) are not in Test.
+- Building one stage at a time for every family means nothing is usable until the very end.
+  Like building the walls of every room before any room has a roof.
+
+### Decision
+- Build **one Test family completely**, then the next. Like finishing one room of a house before the next.
+- **First family: Dublin trees** (6.25% of the score, 36 questions). Then the other tree families
+  (Berlin, Zürich, Montréal): together the four are about 21.6%.
+- Each family gets a **card** (decision D2, "Mode S"): what each file, row and column means, from its guide.
+  Never answers. Code checks every card against the real files.
+- We may read a family's Test questions to see **what shapes of questions exist** (staff, 13 Nov).
+  We write down shapes only, never numbers or answers.
+- The stages (S1, S3, S4) stay the same. For each family we do the parts of them it needs.
+
+### What the Dublin questions need (shape table, 30 Nov)
+- 20 of 36 have a judgement part ("should we...", "does that prove..."): stage S4.
+- Counting with one condition: we have it. Missing: several conditions at once; empty vs blank;
+  mean, largest and range of a number column; how many different values; grouping with conditions.
+
+### Order
+1. Counting with several conditions (the biggest gap).
+2. Mean, largest, range, different values.
+3. Grouping with conditions.
+4. Judgement parts, using the sentences in Analysis.md.
+5. Submission 2 as soon as Dublin answers anything from start to finish.
+
+### Kept from the old plan
+- The 9 Train questions stay as a check: whatever we build must not break them.
+- No answers in code, no Test IDs in code, no training on Test.
+
+### What would change this decision
+- Dublin is not answering anything from start to finish by 4 Dec: stop and review.
+- A family turns out to need much more than its card and our general functions.
