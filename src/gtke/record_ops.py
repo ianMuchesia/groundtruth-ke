@@ -277,3 +277,80 @@ def date_difference(rec, key_col, key, col_from, col_to):
     days = (out[col_to] - out[col_from]).days
     return Fact({"from": out[col_from], "to": out[col_to], "days": days}, rec,
                 (key_col, col_from, col_to), f"{key_col} = {key}", tuple(rows), notes)
+    
+    
+    
+    
+    
+    
+    
+    
+# ---- Numbers and distinct values over the rows that pass conditions (S3, 30 Nov) ----------------
+# Empty cells and words that are not numbers are left out, and the notes say how many. Never guessed.
+
+NUMBER_WAYS = ("mean", "max", "min", "range")
+
+
+def _where(conditions):
+    return " and ".join(f"{c['column']} {c['op']} {c.get('values', c.get('value', ''))}".rstrip() for c in conditions)
+
+
+def _cells(rec, col, conditions):
+    """[(row, value)] of one column, only on the rows that pass every condition."""
+    rows, notes = rows_where(rec, list(conditions))
+    keep = set(rows)
+    return [(r, v) for r, v in _column(rec, col) if r in keep], list(notes)
+
+
+def number_stat(rec, col, how, conditions=()):
+    """mean, max, min or range of a number column, on the rows that pass the conditions.
+    max / min give every row with that value; range gives the rows of both ends."""
+    if how not in NUMBER_WAYS:
+        raise RecordError(f"unknown way {how!r}. Allowed: {', '.join(NUMBER_WAYS)}")
+    cells, notes = _cells(rec, col, conditions)
+    filled = [(r, v) for r, v in cells if not is_empty(v)]
+    style = value_style([v for _, v in filled])
+    nums, bad = [], 0
+    for r, v in filled:
+        try:
+            nums.append((r, parse_number(v, style)))
+        except RecordError:
+            bad += 1
+    if len(cells) > len(filled):
+        notes.append(f"{len(cells) - len(filled)} rows with empty {col} were left out")
+    if bad:
+        notes.append(f"{bad} rows with {col} that is not a number were left out")
+    if not nums:
+        raise RecordError(f"no number in {col} on these rows of {rec.file}")
+    vals = [n for _, n in nums]
+    hi, lo = max(vals), min(vals)
+    if how == "mean":
+        value, rows = sum(vals) / len(vals), tuple(r for r, _ in nums)
+    elif how == "max":
+        value, rows = hi, tuple(r for r, n in nums if n == hi)
+    elif how == "min":
+        value, rows = lo, tuple(r for r, n in nums if n == lo)
+    else:
+        value, rows = hi - lo, tuple(r for r, n in nums if n in (hi, lo))
+    cols = tuple(dict.fromkeys([col] + [c["column"] for c in conditions]))
+    where = f"{how} of {col}" + (f" where {_where(conditions)}" if conditions else "")
+    return Fact(value, rec, cols, where, rows, notes)
+
+
+def distinct_values(rec, col, conditions=()):
+    """The different filled values of a column on the rows that pass the conditions, as written.
+    'Tilia' and 'tilia' stay two values; a note says so. 'How many different' is len(fact.value)."""
+    cells, notes = _cells(rec, col, conditions)
+    filled = [(r, v) for r, v in cells if not is_empty(v)]
+    vals = sorted({v.strip() for _, v in filled})
+    if len(cells) > len(filled):
+        notes.append(f"{len(cells) - len(filled)} rows with empty {col} are not counted as a value")
+    by_lower = {}
+    for v in vals:
+        by_lower.setdefault(v.lower(), []).append(v)
+    same = [g for g in by_lower.values() if len(g) > 1]
+    if same:
+        notes.append(f"{len(same)} values differ only in capital letters, for example {same[0]}; they are counted separately")
+    cols = tuple(dict.fromkeys([col] + [c["column"] for c in conditions]))
+    where = f"distinct {col}" + (f" where {_where(conditions)}" if conditions else "")
+    return Fact(vals, rec, cols, where, tuple(r for r, _ in filled), notes)
