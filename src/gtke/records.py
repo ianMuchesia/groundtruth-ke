@@ -222,6 +222,31 @@ def read_geojson(path, con=None):
         rec.notes.append(f"{sum(1 for f in features if not f.get('geometry'))} features have NO geometry")
     return rec
 
+def _text(v):
+    """A JSON value as text, exactly as the file writes it: 15 -> '15', true -> 'true', null -> empty."""
+    if v is None:
+        return None
+    return v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+
+
+def read_json(path, con=None):
+    """A .json file that is a list of records: one object = one row. A GeoJSON inside .json goes to read_geojson."""
+    path = Path(path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(data, dict) and "features" in data:
+        return read_geojson(path, con)
+    if not (isinstance(data, list) and data and all(isinstance(r, dict) for r in data)):
+        raise ValueError(f"{path.name} is JSON but not a list of records (it may be metadata)")
+    sid, file = original_name(path)
+    con = con or duckdb.connect()
+    frame = pd.DataFrame([{k: _text(v) for k, v in r.items()} for r in data], dtype="object")
+    name = _table_name(path)
+    _from_frame(con, name, frame)
+    rec = Records(sid, file, "", name, con, "utf-8 (proven)")
+    keys = {tuple(r) for r in data}
+    if len(keys) > 1:
+        rec.notes.append(f"records have {len(keys)} different sets of fields; a missing field reads as empty")
+    return rec
 
 def read_gpkg(path, con=None):
     """Every table of a GeoPackage (a SQLite file), read-only. Returns {layer: Records}."""
@@ -255,4 +280,6 @@ def read_records(path, con=None):
         return {"": read_geojson(path, con)}
     if suffix == ".gpkg":
         return read_gpkg(path, con)
+    if suffix == ".json":
+        return {"": read_json(path, con)}
     raise ValueError(f"not a records file this reader knows: {Path(path).name}")

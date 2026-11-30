@@ -1,0 +1,3232 @@
+[
+ {
+  "id": "chatgpt_01-1",
+  "question": "Hey, I'm about to tell our manager that Oakridge Soap outsold Lavender Balm every single week last month—let me know if our sales log backs that up before I walk into her office.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-2",
+  "question": "hey quick one whats the square footage of the West Wing Recovery Ward and how much space dose each bed get in there",
+  "jobs": [
+   "area",
+   "divide"
+  ],
+  "order": "area + divide",
+  "place": "hospital",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_01-3",
+  "question": "Hi! I want to name Clara Benson as our top volunteer this term since she logged 45 library hours—does the volunteer sheet actually show her ahead of everyone else?",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (wants to rank someone as best because of it)",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-4",
+  "question": "Hey there, which room numbers show up twice on the November linen log, and what's the full bill for all the towel replacements?",
+  "jobs": [
+   "repeats",
+   "add"
+  ],
+  "order": "repeats + add",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-5",
+  "question": "Morning! How many guests checked into the Bridal Suite in October, and what did all their minibar charges come to altogether?",
+  "jobs": [
+   "count",
+   "add"
+  ],
+  "order": "count + add",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-6",
+  "question": "Hi, did any member's name get entered twice on the fall tennis ladder, and how much bigger is the juniors' entry fee pool than the seniors'?",
+  "jobs": [
+   "repeats",
+   "compare"
+  ],
+  "order": "repeats + compare",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-7",
+  "question": "hey sarah told me year 4 raised 300 dollars more than year 5 at the bake sale so how big is the actual gap between their totals and did she get that right",
+  "jobs": [
+   "compare",
+   "true_or_false"
+  ],
+  "order": "compare + CLAIM (a colleague told them)",
+  "place": "school",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_01-8",
+  "question": "I'm assuming our shelf stock sheet has every single item from the supplier invoice, so I'm putting the new mugs out now unless you spot any brands on the invoice that aren't on our sheet.",
+  "jobs": [
+   "missing",
+   "true_or_false"
+  ],
+  "order": "missing + CLAIM (assumes the list is complete)",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-9",
+  "question": "So I was just talking to Dr. Patel by the breakroom and we got onto talking about how busy the pharmacy counter has been lately, and he mentioned that Ward 3 used up way more surgical gloves than Ward 1 all through September, which honestly surprised me a bit, so before I order extra boxes for Ward 3 does the supply ledger actually show them going through more?",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (a colleague told them)",
+  "place": "hospital",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_01-10",
+  "question": "How long was The Silver Key checked out to Maya Lin?",
+  "jobs": [
+   "days"
+  ],
+  "order": "days",
+  "place": "library",
+  "style": "very short"
+ },
+ {
+  "id": "chatgpt_01-11",
+  "question": "Good afternoon! Could you please let me know how many swimmers attended Saturday practice, how much higher attendance was compared to Wednesday, and what the average lap time was across the group?",
+  "jobs": [
+   "count",
+   "compare",
+   "divide"
+  ],
+  "order": "count + compare + divide",
+  "place": "sports club",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_01-12",
+  "question": "I saw a note saying the History Annex has 1,200 square feet and took 18 days to recarpet, so I'm updating the renovation board at noon. Check the floor map and contractor dates to see how big the annex is, how long the carpet job actually took, and whether that note holds up.",
+  "jobs": [
+   "area",
+   "days",
+   "true_or_false"
+  ],
+  "order": "area + days + CLAIM (saw it in a message)",
+  "place": "library",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_01-13",
+  "question": "Hi, what price do we have written down for the Copper Kettle, and how far is our Main Street branch from the Birchwood warehouse?",
+  "jobs": [
+   "look_up",
+   "distance"
+  ],
+  "order": "look_up + distance",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-14",
+  "question": "Hey, can you check what aisle the Maple Candles are listed under, how far the Northside store is from the delivery depot, and which items from the spring catalog aren't in our inventory tab yet?",
+  "jobs": [
+   "look_up",
+   "distance",
+   "missing"
+  ],
+  "order": "look_up + distance + missing",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-15",
+  "question": "Hello, how big is the Quiet Reading Room on the second floor blueprint?",
+  "jobs": [
+   "area"
+  ],
+  "order": "area",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-16",
+  "question": "Hey, how far is it from the clubhouse to the river boathouse on the grounds map, and how long was the gap between Coach Miller's first and last rowing trials?",
+  "jobs": [
+   "distance",
+   "days"
+  ],
+  "order": "distance + days",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-17",
+  "question": "I have the autumn delivery manifest open next to our display floor tracker. Which ceramic bowls from the manifest haven't been logged onto the floor tracker yet?",
+  "jobs": [
+   "missing"
+  ],
+  "order": "missing",
+  "place": "shop",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_01-18",
+  "question": "quick question what dosage is written next to bed 14 on the morning chart i cant read my own handwriting",
+  "jobs": [
+   "look_up"
+  ],
+  "order": "look_up",
+  "place": "hospital",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_01-19",
+  "question": "I was just organizing the back counter and thinking about our upcoming staff meeting with Mr. Henderson, because he always asks which supplier gives us the best deal on packaging, and looking at the boxes here I'm pretty sure BrightPack charged us less per crate than SwiftBox all quarter—I'm about to tell him we should switch everything to BrightPack, unless the vendor spreadsheet shows otherwise.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "shop",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_01-20",
+  "question": "hey how far is the childrens corner from the front entrance on the floorplan because im thinking the noise from the door made membership signups drop at that desk so let me know if the foot traffic sheet backs that up",
+  "jobs": [
+   "distance",
+   "true_or_false"
+  ],
+  "order": "distance + CLAIM (thinks one thing caused another)",
+  "place": "library",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_01-21",
+  "question": "hi im about to sign off on the banquet invoice so check if any catering tray was billed twice and tell me if the total really stayed under two grand like the manager promised",
+  "jobs": [
+   "repeats",
+   "true_or_false"
+  ],
+  "order": "repeats + CLAIM (about to sign)",
+  "place": "hotel",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_01-22",
+  "question": "Good morning! Could you tell me how long Leo Vance took to finish shelving the sci-fi return cart, as I'd love to give him our fastest shelver award if nobody else beat his turnaround time on the shift log?",
+  "jobs": [
+   "days",
+   "true_or_false"
+  ],
+  "order": "days + CLAIM (wants to rank someone as best because of it)",
+  "place": "library",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_01-23",
+  "question": "Hey, how long was the gap between the mobile van's visit to Elmwood and its stop at Cedar Park, how far apart are those two stops on the route map, and does the schedule really show fewer than ten miles between them before I send the flyer to print?",
+  "jobs": [
+   "days",
+   "distance",
+   "true_or_false"
+  ],
+  "order": "days + distance + CLAIM (about to print it)",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-24",
+  "question": "I'm about to sign the lease renewal for Court 4 under the impression that we ran 30 paid clinics there this summer—just checking the booking sheet before I put pen to paper.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to sign)",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_01-25",
+  "question": "whats the gap between room 102 and room 105 test scores",
+  "jobs": [
+   "compare"
+  ],
+  "order": "compare",
+  "place": "school",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_01-26",
+  "question": "You know how the trustees have been asking whether we have enough study tables upstairs, well I was walking past the periodicals section earlier thinking about how cramped it feels around the oak desks, so could you check the second-floor plan and tell me how big the Periodicals Lounge is and how much space each study table gets?",
+  "jobs": [
+   "divide",
+   "area"
+  ],
+  "order": "divide + area",
+  "place": "library",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_01-27",
+  "question": "how many kids signed up for choir",
+  "jobs": [
+   "count"
+  ],
+  "order": "count",
+  "place": "school",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_01-28",
+  "question": "hey whats the full cost of all the lab kits on the october order and which supplies from the clinic checklist arent on that order sheet",
+  "jobs": [
+   "add",
+   "missing"
+  ],
+  "order": "add + missing",
+  "place": "hospital",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_01-29",
+  "question": "hi quick check which patient id appears twice on the tuesday clinic sheet what is the combined cost of all the blood panels and what room is listed for dr nora",
+  "jobs": [
+   "repeats",
+   "add",
+   "look_up"
+  ],
+  "order": "repeats + add + look_up",
+  "place": "hospital",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_01-30",
+  "question": "Hi, what was the average number of books borrowed per visitor during the summer reading week?",
+  "jobs": [
+   "divide"
+  ],
+  "order": "divide",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-1",
+  "question": "Hey, did any guest names show up twice on the October brunch seating sheet?",
+  "jobs": [
+   "repeats"
+  ],
+  "order": "repeats",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-2",
+  "question": "What is our per-student spend on the Tuesday after-school tutoring snacks? If it's over twelve dollars a kid, I'm dropping the program next semester.",
+  "jobs": [
+   "divide",
+   "true_or_false"
+  ],
+  "order": "divide + CLAIM (plans to stop doing something because of it)",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-3",
+  "question": "How much wider is the gap between our May and June linen expenses? Dr. Patel told me June jumped by more than forty percent over May.",
+  "jobs": [
+   "compare",
+   "true_or_false"
+  ],
+  "order": "compare + CLAIM (a colleague told them)",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-4",
+  "question": "Sorry to bother you during shift change, I've been trying to straighten out the supply cabinet downstairs all morning and the labels are peeling off everything. On the surgical glove log, which box numbers were entered twice, and which sizes from the warehouse delivery slip never made it onto the log?",
+  "jobs": [
+   "repeats",
+   "missing"
+  ],
+  "order": "repeats + missing",
+  "place": "hospital",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_02-5",
+  "question": "Could you tell me which of our two winter coat brands brought in more revenue last month, and how many coats we sold at full price?",
+  "jobs": [
+   "compare",
+   "count"
+  ],
+  "order": "compare + count",
+  "place": "shop",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_02-6",
+  "question": "need the exact square footage of the back storeroom behind the shoe dispaly before the shelving guys get here",
+  "jobs": [
+   "area"
+  ],
+  "order": "area",
+  "place": "shop",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_02-7",
+  "question": "Which room numbers appear twice on the weekend housekeeping chart, and what time did Mrs. Gable check out of Suite 402?",
+  "jobs": [
+   "repeats",
+   "look_up"
+  ],
+  "order": "repeats + look_up",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-8",
+  "question": "How long did it take from when Mr. Vance placed his catering deposit to when we hosted the rehearsal dinner?",
+  "jobs": [
+   "days"
+  ],
+  "order": "days",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-9",
+  "question": "What is the late fee listed for Priya Nair, and how many patrons still have unpaid fines from spring? I'm walking into Mr. Henderson's office in five minutes to tell him over fifty people still owe us money.",
+  "jobs": [
+   "look_up",
+   "count",
+   "true_or_false"
+  ],
+  "order": "look_up + count + CLAIM (about to tell the boss)",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-10",
+  "question": "How many square feet is the quiet reading alcove on the second floor, and how long was it closed between the carpet tear-out and the reopening?",
+  "jobs": [
+   "area",
+   "days"
+  ],
+  "order": "area + days",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-11",
+  "question": "How far is it from the main pharmacy counter to the pediatric wing nurse station? I'm about to sign off on the new pneumatic tube route.",
+  "jobs": [
+   "distance",
+   "true_or_false"
+  ],
+  "order": "distance + CLAIM (about to sign)",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-12",
+  "question": "How big is the north playground lot in square yards? I want to put last year's 4,200 figure on this fall's permit renewal.",
+  "jobs": [
+   "area",
+   "true_or_false"
+  ],
+  "order": "area + CLAIM (wants to use an old number for this year)",
+  "place": "school",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_02-13",
+  "question": "I'm putting 310 active swimmers on the new brochure since that's what we had last summer. Just checking before it goes to the printer.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (wants to use an old number for this year)",
+  "place": "sports club",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_02-14",
+  "question": "Which kids from the Maple Street reading club aren't on the summer raffle sheet, and how many books did Leo Ortiz finish? I want to give Leo the top reader trophy at Friday's assembly.",
+  "jobs": [
+   "missing",
+   "count",
+   "true_or_false"
+  ],
+  "order": "missing + count + CLAIM (wants to rank someone as best because of it)",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-15",
+  "question": "How many espresso machines did we sell during the holiday promo? I'm about to tell Sara we beat our target of eighty units.",
+  "jobs": [
+   "count",
+   "true_or_false"
+  ],
+  "order": "count + CLAIM (about to tell the boss)",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-16",
+  "question": "putting Maya Lin down for top honors since nobody else hit ninety percent in chemistry",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (wants to rank someone as best because of it)",
+  "place": "school",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_02-17",
+  "question": "Would you mind checking how far the archive annex is from the main desk, and what shelf code is written next to the 1924 town ledger?",
+  "jobs": [
+   "distance",
+   "look_up"
+  ],
+  "order": "distance + look_up",
+  "place": "library",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_02-18",
+  "question": "How far is the walk from the cafeteria doors to the gym bleachers, how big is the wrestling mat storage closet, and what do all the equipment repair bills for October come to together?",
+  "jobs": [
+   "distance",
+   "area",
+   "add"
+  ],
+  "order": "distance + area + add",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-19",
+  "question": "What did we pay per unit for the ceramic mugs on invoice INV-88, and what is the average price we charged customers for them?",
+  "jobs": [
+   "look_up",
+   "divide"
+  ],
+  "order": "look_up + divide",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-20",
+  "question": "Someone texted me saying Room 214 is already paid in full for the whole week, so I'm about to hand them the keys.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (saw it in a message)",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-21",
+  "question": "Everyone in Grade 4 has turned in their permission slip since the permission sheet has zero blank rows, right?",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (assumes the list is complete)",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-22",
+  "question": "Could you give me the combined cost of the new graphic novels we ordered in August, and tell me which titles from the distributor box aren't in our catalog yet?",
+  "jobs": [
+   "add",
+   "missing"
+  ],
+  "order": "add + missing",
+  "place": "library",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_02-23",
+  "question": "What is the mean checkout length for hardcover mysteries this quarter?",
+  "jobs": [
+   "divide"
+  ],
+  "order": "divide",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-24",
+  "question": "I was just talking to the night nurse about how crowded the recovery floor felt during the holiday rush, and we couldn't agree on whether it was actually busier than usual. How many patients were admitted to Ward B during the first week of January?",
+  "jobs": [
+   "count"
+  ],
+  "order": "count",
+  "place": "hospital",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_02-25",
+  "question": "about to sign the linen contract assuming we used fewer than five hundred towels last weekend",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to sign)",
+  "place": "hotel",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_02-26",
+  "question": "how far from the science lab to the fire exit",
+  "jobs": [
+   "distance"
+  ],
+  "order": "distance",
+  "place": "school",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_02-27",
+  "question": "How long did the history display stay up from setup to takedown, by what percentage did weekend visitors beat weekday visitors during it, and what was our daily visitor average?",
+  "jobs": [
+   "days",
+   "compare",
+   "divide"
+  ],
+  "order": "days + compare + divide",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_02-28",
+  "question": "We've been debating at the front desk whether our audiobook rentals actually grew as fast as the board thinks, especially with everyone traveling all summer. How much higher were August audiobook checkouts than July's?",
+  "jobs": [
+   "compare"
+  ],
+  "order": "compare",
+  "place": "library",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_02-29",
+  "question": "Sorry for the messy note, my shift ran over and I'm still trying to match the clinic's supply boxes against what billing has on file. Which items from the dental tray manifest aren't on the billing sheet, and what is the combined dollar amount of all the billed items?",
+  "jobs": [
+   "missing",
+   "add"
+  ],
+  "order": "missing + add",
+  "place": "hospital",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_02-30",
+  "question": "Which donor names got typed twice on the gala thank-you sheet, who from the pledge card stack never made it onto the sheet, and how long passed between Arthur Pendelton's pledge date and his payment date?",
+  "jobs": [
+   "repeats",
+   "missing",
+   "days"
+  ],
+  "order": "repeats + missing + days",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-1",
+  "question": "Hey which candles from the autumn crate sheet arent on the shelf tag sheet yet",
+  "jobs": [
+   "missing"
+  ],
+  "order": "missing",
+  "place": "shop",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_03-2",
+  "question": "What is the combined weight of all the kettlebells in the locker sheet, and what is the mean weight per piece?",
+  "jobs": [
+   "add",
+   "divide"
+  ],
+  "order": "add + divide",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-3",
+  "question": "On the Sunday housekeeping sheet, what is the mean minutes spent per suite, and which room numbers show up twice?",
+  "jobs": [
+   "divide",
+   "repeats"
+  ],
+  "order": "divide + repeats",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-4",
+  "question": "Which guest names appear twice on the May spa log, and how long elapsed from Maya Lin's first booking to her second one?",
+  "jobs": [
+   "repeats",
+   "days"
+  ],
+  "order": "repeats + days",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-5",
+  "question": "We are finally sorting out the lockers for the Year 9 hallway before Monday morning and the labels are a total mess because last term's group never cleared their locks properly. Looking at the locker assignment sheet against the current homeroom roster, which students on the roster don't have a locker assigned yet, and which locker numbers are listed twice?",
+  "jobs": [
+   "missing",
+   "repeats"
+  ],
+  "order": "missing + repeats",
+  "place": "school",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_03-6",
+  "question": "What supplier price is written next to the 12oz ceramic mugs on the kitchenware stock sheet?",
+  "jobs": [
+   "look_up"
+  ],
+  "order": "look_up",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-7",
+  "question": "How big is the indoor turf pitch in square meters on the facility map? Also, how many youth teams are booked onto it for Saturday?",
+  "jobs": [
+   "area",
+   "count"
+  ],
+  "order": "area + count",
+  "place": "sports club",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_03-8",
+  "question": "I'm putting 410 members from last autumn's sheet on the new leaflet, just checking.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (wants to use an old number for this year)",
+  "place": "library",
+  "style": "very short"
+ },
+ {
+  "id": "chatgpt_03-9",
+  "question": "Can you check what discount percent is written next to the linen aprons on the April promo sheet, and tell me which aprons from the warehouse sheet never got added to that promo? I'm thinking that 15% markdown is the whole reason the oat-colored ones sold out so fast.",
+  "jobs": [
+   "look_up",
+   "missing",
+   "true_or_false"
+  ],
+  "order": "look_up + missing + CLAIM (thinks one thing caused another)",
+  "place": "shop",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_03-10",
+  "question": "I've been rearranging the front window display all morning because the ceramic planters look a bit crowded next to the woven baskets and nobody stops near the corner table anymore. Looking at the spring sales sheet, it really seems like moving the terracotta pots to the lower shelf in March is what made their weekly sales drop off, so I want to mention that in my update.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (thinks one thing caused another)",
+  "place": "shop",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_03-11",
+  "question": "What dosage is written for pediatric amoxicillin on the Ward B protocol sheet, because Nurse Patel told me we switched everyone to the 250mg suspension last week?",
+  "jobs": [
+   "look_up",
+   "true_or_false"
+  ],
+  "order": "look_up + CLAIM (a colleague told them)",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-12",
+  "question": "Would you mind giving me the combined cost of all the hardcover history books on the October invoice sheet?",
+  "jobs": [
+   "add"
+  ],
+  "order": "add",
+  "place": "library",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_03-13",
+  "question": "Our linen van has been running late all week and the laundry manager keeps asking why the afternoon loads are piling up near the loading dock instead of going straight to the folding room. On the laundry run sheet, what is the mean bag weight per trip, how far apart are the North Wing chute and the basement press room on the floor map, and what is the combined weight of all Tuesday's towel bags?",
+  "jobs": [
+   "divide",
+   "distance",
+   "add"
+  ],
+  "order": "divide + distance + add",
+  "place": "hotel",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_03-14",
+  "question": "Could you let me know how much higher the Saturday takings were than the Friday takings on the bakery register sheet?",
+  "jobs": [
+   "compare"
+  ],
+  "order": "compare",
+  "place": "shop",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_03-15",
+  "question": "How many square feet is the clay court on the grounds layout, because I'm about to print the tournament flyers saying it's 7,200 square feet?",
+  "jobs": [
+   "area",
+   "true_or_false"
+  ],
+  "order": "area + CLAIM (about to print it)",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-16",
+  "question": "How much wider is the aisle by the freezer cases than the aisle by the dry goods on the store layout, and how far apart are the front register and the stockroom door? Also, how many display racks are marked along that back wall?",
+  "jobs": [
+   "compare",
+   "distance",
+   "count"
+  ],
+  "order": "compare + distance + count",
+  "place": "shop",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_03-17",
+  "question": "Please let me know the mean profit per jar on the honey pricing sheet, as I'm about to print shelf labels saying we make $3.40 on every jar.",
+  "jobs": [
+   "divide",
+   "true_or_false"
+  ],
+  "order": "divide + CLAIM (about to print it)",
+  "place": "shop",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_03-18",
+  "question": "Which runners from the club sign-up sheet aren't on the Saturday penalty log, since I want to put Chloe Vance down as our cleanest sprinter this season?",
+  "jobs": [
+   "missing",
+   "true_or_false"
+  ],
+  "order": "missing + CLAIM (wants to rank someone as best because of it)",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-19",
+  "question": "About to print the lobby signs saying breakfast starts at 6:30 AM.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to print it)",
+  "place": "hotel",
+  "style": "very short"
+ },
+ {
+  "id": "chatgpt_03-20",
+  "question": "How many winter coats are marked as damaged on the clearance rack sheet?",
+  "jobs": [
+   "count"
+  ],
+  "order": "count",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-21",
+  "question": "Would you please tell me the combined fee balance on the Year 6 trip sheet, since a message in the parent chat said we've already collected $1,850?",
+  "jobs": [
+   "add",
+   "true_or_false"
+  ],
+  "order": "add + CLAIM (saw it in a message)",
+  "place": "school",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_03-22",
+  "question": "The front desk has been chaotic all morning with tour groups dropping luggage everywhere and someone spilled coffee right next to the bell stand before the 9 AM shuttle left. I saw a message on the staff board saying Suite 404 is empty until Friday, so I'm going to move the early arrivals in there now.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (saw it in a message)",
+  "place": "hotel",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_03-23",
+  "question": "On the basement archive map, how much bigger is the Periodicals vault than the Rare Maps room, and how far apart are the main elevator and the fire exit?",
+  "jobs": [
+   "compare",
+   "distance"
+  ],
+  "order": "compare + distance",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-24",
+  "question": "How long did it take from when the blue box of donated novels arrived to when it was shelved on the intake log? The volunteer coordinator wants to know our turnaround time.",
+  "jobs": [
+   "days"
+  ],
+  "order": "days",
+  "place": "library",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_03-25",
+  "question": "All forty-two beds on the surgical ward sheet are accounted for, right?",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (assumes the list is complete)",
+  "place": "hospital",
+  "style": "very short"
+ },
+ {
+  "id": "chatgpt_03-26",
+  "question": "How long elapsed between Dr. Osei's admission note and the discharge order for bed 14 on the trauma log, and what blood pressure is written on that admission line?",
+  "jobs": [
+   "days",
+   "look_up"
+  ],
+  "order": "days + look_up",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-27",
+  "question": "How far apart are the chemistry lab and the main stairwel on the second floor map, and how many fire extinguishers are drawn along that hall?",
+  "jobs": [
+   "distance",
+   "count"
+  ],
+  "order": "distance + count",
+  "place": "school",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_03-28",
+  "question": "By what percentage did Junior Swim sign-ups beat Adult Swim on the April pool sheet, which swimmer names appear twice on that sheet, and is it right that Coach Miller got 90 sign-ups like the group chat said?",
+  "jobs": [
+   "compare",
+   "repeats",
+   "true_or_false"
+  ],
+  "order": "compare + repeats + CLAIM (saw it in a message)",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-29",
+  "question": "How big is the children's reading corner in square meters on the ground floor plan?",
+  "jobs": [
+   "area"
+  ],
+  "order": "area",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_03-30",
+  "question": "Would you mind telling me how big the triage bay is on the clinic map, which nurses on the shift roster aren't on the keycard sheet, and how long passed between the sterilizer check and the cabinet restock on Tuesday's log?",
+  "jobs": [
+   "area",
+   "missing",
+   "days"
+  ],
+  "order": "area + missing + days",
+  "place": "hospital",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_04-1",
+  "question": "Hey, how much bigger was the recovery gap for Marcus Vance compared to Elena Vance, and how long did it take from admission to discharge for both?",
+  "jobs": [
+   "compare",
+   "days"
+  ],
+  "order": "compare + days",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-2",
+  "question": "Did any student names show up twice on the detention log, because I think the new locker rules caused all the tardies this week.",
+  "jobs": [
+   "repeats",
+   "true_or_false"
+  ],
+  "order": "repeats + CLAIM (thinks one thing caused another)",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-3",
+  "question": "Coach Miller says our Saturday swim meet brought in 400 dollars at the gate, I'm heading into his office now to give him the final word.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-4",
+  "question": "we won twelve out of fifteen home games this season sending the flyer to the printer now",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to print it)",
+  "place": "sports club",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_04-5",
+  "question": "How big is the East Wing lab, what's the average patient load per nurse there, and since Sarah Jenkins handled the highest share, I'm putting her down for the quarterly merit award.",
+  "jobs": [
+   "area",
+   "divide",
+   "true_or_false"
+  ],
+  "order": "area + divide + CLAIM (wants to rank someone as best because of it)",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-6",
+  "question": "I was just sorting through the old donation boxes in the basement and realized we barely have room for the new history collection, so before I walk upstairs to talk to Director Hayes, how many square feet is the North Reading Room and does it actually hold 5,000 volumes?",
+  "jobs": [
+   "area",
+   "true_or_false"
+  ],
+  "order": "area + CLAIM (about to tell the boss)",
+  "place": "library",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_04-7",
+  "question": "What's the late fee rate listed for the rare maps, what's the average fine per borrower in October, and what do all those fines come to altogether?",
+  "jobs": [
+   "look_up",
+   "divide",
+   "add"
+  ],
+  "order": "look_up + divide + add",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-8",
+  "question": "How long was Suite 402 empty between the two bookings, and how big is the balcony on that floor?",
+  "jobs": [
+   "days",
+   "area"
+  ],
+  "order": "days + area",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-9",
+  "question": "Someone in the parent group chat said Mrs. Gable's third-grade class had zero absences all month, just checking before I reply to them.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (saw it in a message)",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-10",
+  "question": "Could you please tell me how many crates of blue mugs sold in July, how long they sat in the back room before hitting the floor, and what supplier code is listed for them?",
+  "jobs": [
+   "count",
+   "days",
+   "look_up"
+  ],
+  "order": "count + days + look_up",
+  "place": "shop",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_04-11",
+  "question": "I've been looking at the budget sheets all morning trying to figure out if we can afford new science lab tables before the fall term starts, so before I put my signature on the purchase order, how many laptops were returned broken last semester and did we really spend under two grand on repairs?",
+  "jobs": [
+   "count",
+   "true_or_false"
+  ],
+  "order": "count + CLAIM (about to sign)",
+  "place": "school",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_04-12",
+  "question": "need the locker combo written next to Leo Brooks",
+  "jobs": [
+   "look_up"
+  ],
+  "order": "look_up",
+  "place": "school",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_04-13",
+  "question": "By what percentage did the cafeteria lunch sales beat the snack bar sales on Friday?",
+  "jobs": [
+   "compare"
+  ],
+  "order": "compare",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-14",
+  "question": "Everyone who signed up for the tennis ladder has paid their 30-dollar entry fee, right? I'm locking the brackets at five.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (assumes the list is complete)",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-15",
+  "question": "How far is it from the main desk to the microfilm annex, and how many seats are in that section?",
+  "jobs": [
+   "distance",
+   "count"
+  ],
+  "order": "distance + count",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-16",
+  "question": "What's the average time visitors spent at the self-checkout kiosks yesterday?",
+  "jobs": [
+   "divide"
+  ],
+  "order": "divide",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-17",
+  "question": "What do all the room service charges for the conference group come to, and which guests from the check-in sheet aren't on the breakfast voucher roster?",
+  "jobs": [
+   "add",
+   "missing"
+  ],
+  "order": "add + missing",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-18",
+  "question": "The track team's towel budget was 650 dollars last spring, I'm copying that exact figure onto this season's order form.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (wants to use an old number for this year)",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-19",
+  "question": "Which parent emails appear twice on the field trip permission sheet? I want to make sure we don't print extra name tags.",
+  "jobs": [
+   "repeats"
+  ],
+  "order": "repeats",
+  "place": "school",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_04-20",
+  "question": "What room number is listed for Mr. Henderson's woodshop class, and how big is that space?",
+  "jobs": [
+   "look_up",
+   "area"
+  ],
+  "order": "look_up + area",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-21",
+  "question": "How much faster was Dr. Patel's response time than Dr. Cho's, and how far is the trauma bay from the radiology desk? Since Dr. Patel had the shortest walk and quickest times, I'm naming him top resident.",
+  "jobs": [
+   "compare",
+   "distance",
+   "true_or_false"
+  ],
+  "order": "compare + distance + CLAIM (wants to rank someone as best because of it)",
+  "place": "hospital",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_04-22",
+  "question": "Which SKU codes show up twice on the clearance rack sheet, and what's the average price per item in that batch?",
+  "jobs": [
+   "repeats",
+   "divide"
+  ],
+  "order": "repeats + divide",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-23",
+  "question": "How much higher was our weekend occupancy rate than our weekday rate, because a text from front desk claimed Saturday was completely sold out?",
+  "jobs": [
+   "compare",
+   "true_or_false"
+  ],
+  "order": "compare + CLAIM (saw it in a message)",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-24",
+  "question": "What do the concession stand receipts for the tournament come to altogether? The treasurer said we cleared 1,200 dollars, and I'm about to sign off on the deposit slip.",
+  "jobs": [
+   "add",
+   "true_or_false"
+  ],
+  "order": "add + CLAIM (about to sign)",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-25",
+  "question": "which nurses on the Tuesday shift sheet aren't on the payroll roster",
+  "jobs": [
+   "missing"
+  ],
+  "order": "missing",
+  "place": "hospital",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_04-26",
+  "question": "What do all the pharmacy supply invoices from MedCorp come to for the third quarter?",
+  "jobs": [
+   "add"
+  ],
+  "order": "add",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-27",
+  "question": "Please let me know the average test score for Room 14, which students on the class roster don't have a grade listed, and if any student IDs show up twice.",
+  "jobs": [
+   "divide",
+   "missing",
+   "repeats"
+  ],
+  "order": "divide + missing + repeats",
+  "place": "school",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_04-28",
+  "question": "Would you mind telling me how many active members registered for the morning yoga class?",
+  "jobs": [
+   "count"
+  ],
+  "order": "count",
+  "place": "sports club",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_04-29",
+  "question": "Which items from the delivery manifest aren't on the shelf inventory sheet, and how far is the loading dock from Aisle 4?",
+  "jobs": [
+   "missing",
+   "distance"
+  ],
+  "order": "missing + distance",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_04-30",
+  "question": "How long was the pool closed between the filter repair and the health inspection, and how far is the chemical shed from the shallow end?",
+  "jobs": [
+   "days",
+   "distance"
+  ],
+  "order": "days + distance",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-1",
+  "question": "Hey, how big is the back stockroom on the floorplan, and also I'm telling the district manager that moving the candle display to the front window is what made March sales jump 20%.",
+  "jobs": [
+   "area",
+   "true_or_false"
+  ],
+  "order": "area + CLAIM (thinks one thing caused another)",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-2",
+  "question": "Hi there, how many kids in the Year 4 roster have a peanut allergy?",
+  "jobs": [
+   "count"
+  ],
+  "order": "count",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-3",
+  "question": "hey we dropped the price on wool socks and now boot sales are up so im putting that in the newsletter",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (thinks one thing caused another)",
+  "place": "shop",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_05-4",
+  "question": "Sorry to bother you, I've been sorting through the new boxes of donated paperbacks all morning and my desk is completely buried. Before I print out new spine labels, which ISBNs show up twice on the intake sheet, and is the fiction section bigger than non-fiction by percentage right now?",
+  "jobs": [
+   "repeats",
+   "compare"
+  ],
+  "order": "repeats + compare",
+  "place": "library",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_05-5",
+  "question": "How far is it from the main gym to the west annex on the campus map? Also, how many locker bays are currently assigned to the swim team?",
+  "jobs": [
+   "distance",
+   "count"
+  ],
+  "order": "distance + count",
+  "place": "school",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_05-6",
+  "question": "I'm about to place the spring order since every single supplier we use is already on the vendor spreadsheet.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (assumes the list is complete)",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-7",
+  "question": "how many square meters is the bridal suite on the third floor layout",
+  "jobs": [
+   "area"
+  ],
+  "order": "area",
+  "place": "hotel",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_05-8",
+  "question": "What's the combined weight of all the kettlebells on the equipment sheet, and how far is the track shed from the tennis courts? Also, which members on the sign-up sheet aren't on the paid dues roster?",
+  "jobs": [
+   "add",
+   "distance",
+   "missing"
+  ],
+  "order": "add + distance + missing",
+  "place": "sports club",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_05-9",
+  "question": "Quick one—how far is the radiology wing from the south pharmacy on the map, and what do all the May glove orders come to on the supply sheet?",
+  "jobs": [
+   "distance",
+   "add"
+  ],
+  "order": "distance + add",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-10",
+  "question": "I was just organizing the carts near the kids' reading corner and noticed we have way more picture books than we had last autumn, mostly because of the big book drive. Looking at the annual budget sheet, what does each branch get when you split the children's book fund evenly across all four locations?",
+  "jobs": [
+   "divide"
+  ],
+  "order": "divide",
+  "place": "library",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_05-11",
+  "question": "We're trying to finalize the autumn timetable before the parents' evening next week and everyone in the staffroom is stressed about room clashes. Which Room 12 classes on the master schedule aren't on the caretaker's cleaning roster, because I'm cancelling the Friday afternoon mop-up since nobody uses the room then.",
+  "jobs": [
+   "missing",
+   "true_or_false"
+  ],
+  "order": "missing + CLAIM (plans to stop doing something because of it)",
+  "place": "school",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_05-12",
+  "question": "How long did it take between ordering and shelving 'The Glass Bell'?",
+  "jobs": [
+   "days"
+  ],
+  "order": "days",
+  "place": "library",
+  "style": "very short"
+ },
+ {
+  "id": "chatgpt_05-13",
+  "question": "Hey, did the velvet cushions or the linen throws bring in more cash last quarter on the sales tracker?",
+  "jobs": [
+   "compare"
+  ],
+  "order": "compare",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-14",
+  "question": "What's the combined fine balance for the overdue graphic novels on the ledger, and how far is the rare book vault from the front desk?",
+  "jobs": [
+   "add",
+   "distance"
+  ],
+  "order": "add + distance",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-15",
+  "question": "how far is the loading bay from the cold storage on the floor plan, which of the two pastry suppliers charges less per box, and im just going to put last summers ice cream quota on this years order form",
+  "jobs": [
+   "distance",
+   "compare",
+   "true_or_false"
+  ],
+  "order": "distance + compare + CLAIM (wants to use an old number for this year)",
+  "place": "shop",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_05-16",
+  "question": "Need this fast—whats the batch expiry date for the sterile gauze on the stock sheet, and how many bandages does each ward get on avarage from the weekly crate?",
+  "jobs": [
+   "look_up",
+   "divide"
+  ],
+  "order": "look_up + divide",
+  "place": "hospital",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_05-17",
+  "question": "Which SKU codes show up multiple times on the clearance tab, and Sam told me the ceramic mugs are completely sold out so I'm taking them off the website.",
+  "jobs": [
+   "repeats",
+   "true_or_false"
+  ],
+  "order": "repeats + CLAIM (a colleague told them)",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-18",
+  "question": "Good morning, would you mind checking which customer emails appear twice on the loyalty club spreadsheet?",
+  "jobs": [
+   "repeats"
+  ],
+  "order": "repeats",
+  "place": "shop",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_05-19",
+  "question": "How long did the roof repair take from start to sign-off on the maintenance log, and Brenda mentioned the Art Room passed its fire inspection so I'm unlocking it for Monday.",
+  "jobs": [
+   "days",
+   "true_or_false"
+  ],
+  "order": "days + CLAIM (a colleague told them)",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-20",
+  "question": "About to tell the boss that the Oak Street kiosk cleared $4,500 in profit last week.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-21",
+  "question": "sending the summer flyer to the printer with all jackets marked 40 percent off",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to print it)",
+  "place": "shop",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_05-22",
+  "question": "telling the head librarian at two that the biography section has zero overdue books",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "library",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_05-23",
+  "question": "Which nurses on the Tuesday shift roster aren't on the CPR cert sheet, and how big is the new triage bay on the floor plan?",
+  "jobs": [
+   "missing",
+   "area"
+  ],
+  "order": "missing + area",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-24",
+  "question": "Hey, how long was it between Mia's injury date and her clearance date on the physio log, and what's the average lap time across all the sprinters on the May sheet?",
+  "jobs": [
+   "days",
+   "divide"
+  ],
+  "order": "days + divide",
+  "place": "sports club",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-25",
+  "question": "whats the wholesale price for the brass lamp on the supplier sheet",
+  "jobs": [
+   "look_up"
+  ],
+  "order": "look_up",
+  "place": "shop",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "chatgpt_05-26",
+  "question": "How many patrons on the archive log requested microfilm in October, and Leo told me we only have three working readers left so I'm putting up a waitlist sign.",
+  "jobs": [
+   "count",
+   "true_or_false"
+  ],
+  "order": "count + CLAIM (a colleague told them)",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-27",
+  "question": "which DVDs from the shelf audit arent on the catalog spreadsheet and whats the combined replacement cost for the lost hardcovers on the damge sheet",
+  "jobs": [
+   "missing",
+   "add"
+  ],
+  "order": "missing + add",
+  "place": "library",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_05-28",
+  "question": "Hi, what's the Wi-Fi password listed for the conference hall, which room numbers show up twice on the weekend booking sheet, and what's the average nightly rate across the penthouse suites?",
+  "jobs": [
+   "look_up",
+   "repeats",
+   "divide"
+  ],
+  "order": "look_up + repeats + divide",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-29",
+  "question": "Did the history or science journals cost more this year on the subscription sheet, who is the donor listed for the map cabinet, and how long did it sit in storage between arrival and cataloging?",
+  "jobs": [
+   "compare",
+   "look_up",
+   "days"
+  ],
+  "order": "compare + look_up + days",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_05-30",
+  "question": "How big is the main cafeteria on the building blueprint, and how many lunch tables are listed on the furniture inventory? I saw a text saying the new fire code caps that room at 120 kids, so I'm splitting lunch into three shifts.",
+  "jobs": [
+   "area",
+   "count",
+   "true_or_false"
+  ],
+  "order": "area + count + CLAIM (saw it in a message)",
+  "place": "school",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_06-1",
+  "question": "Which items from the Autumn Jacket manifest aren't on the backroom rack sheet, and how many square feet is the seasonal display bay on the floor plan?",
+  "jobs": [
+   "missing",
+   "area"
+  ],
+  "order": "missing + area",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-2",
+  "question": "Do any SKUs from Tuesday's velvet-hanger delivery fail to show up in the stockroom ledger, and are there any barcode numbers showing up twice in that same batch?",
+  "jobs": [
+   "missing",
+   "repeats"
+  ],
+  "order": "missing + repeats",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-3",
+  "question": "What do all the library book fines in the Year 4 homeroom sheet come to altogether?",
+  "jobs": [
+   "add"
+  ],
+  "order": "add",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-4",
+  "question": "About to tell Dr. Vance that Ward 3B hasn't used a single box of sterile gloves since Friday.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "hospital",
+  "style": "very short"
+ },
+ {
+  "id": "chatgpt_06-5",
+  "question": "I need the shelf code and purchase date listed for the 1974 edition of *The Copper Lantern* in the rare-books catalog. We're pulling titles for the weekend display and want to grab it fast.",
+  "jobs": [
+   "look_up"
+  ],
+  "order": "look_up",
+  "place": "library",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_06-6",
+  "question": "How much bigger was the paperback checkout share than the hardcover share in the October circulation log?",
+  "jobs": [
+   "compare"
+  ],
+  "order": "compare",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-7",
+  "question": "On the Pediatrics shift ledger, what was the average hourly rate paid to agency nurses, how long ran from Nurse Okafor's first night shift to her discharge audit, and what is the combined supply spend across all four shifts?",
+  "jobs": [
+   "divide",
+   "days",
+   "add"
+  ],
+  "order": "divide + days + add",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-8",
+  "question": "by how much did Room 402's minibar tab beat Room 405's on the weekend folio, since i'm assuming the late checkout fee is what pushed 402 higher before i adjust their bill.",
+  "jobs": [
+   "compare",
+   "true_or_false"
+  ],
+  "order": "compare + CLAIM (thinks one thing caused another)",
+  "place": "hotel",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_06-9",
+  "question": "Marta says Suite 118 was booked for all of July—just checking before I promise it.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (a colleague told them)",
+  "place": "hotel",
+  "style": "very short"
+ },
+ {
+  "id": "chatgpt_06-10",
+  "question": "How many night shifts did Dr. Kalu log on the ICU roster, how far apart are the blood bank fridge and Trauma Bay 2 on the wing map, and does that mean I can name him our top trauma responder this quarter?",
+  "jobs": [
+   "count",
+   "distance",
+   "true_or_false"
+  ],
+  "order": "count + distance + CLAIM (wants to rank someone as best because of it)",
+  "place": "hospital",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-11",
+  "question": "What supplier price is written next to the 12-inch ceramic planters in the spring catalog, and which item codes show up multiple times on the garden-aisle pallet sheet?",
+  "jobs": [
+   "look_up",
+   "repeats"
+  ],
+  "order": "look_up + repeats",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-12",
+  "question": "Saw a Slack note saying the Linen Blend Totes sold out at 2 PM—about to pull the window sign.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (saw it in a message)",
+  "place": "shop",
+  "style": "very short"
+ },
+ {
+  "id": "chatgpt_06-13",
+  "question": "What's the per-guest cost for the bridal brunch on the banquet sheet?",
+  "jobs": [
+   "divide"
+  ],
+  "order": "divide",
+  "place": "hotel",
+  "style": "very short"
+ },
+ {
+  "id": "chatgpt_06-14",
+  "question": "Check what discount tier is written next to Velour Wholesale on the vendor sheet, because I'm about to tell my manager they're still locked into our 15% winter rebate.",
+  "jobs": [
+   "look_up",
+   "true_or_false"
+  ],
+  "order": "look_up + CLAIM (about to tell the boss)",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-15",
+  "question": "We're reorganizing the crash carts before the evening handover and honestly the storage hallway has been a complete maze since they moved the linen bins last Tuesday, anyway could you tell me how many meters separate the pharmacy hatch from the dialysis bay on the floor blueprint?",
+  "jobs": [
+   "distance"
+  ],
+  "order": "distance",
+  "place": "hospital",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "chatgpt_06-16",
+  "question": "which batch numbers from the morning plasma delivery aren't on the cold-room log, as i think the broken door latch is why they never got scanned in.",
+  "jobs": [
+   "missing",
+   "true_or_false"
+  ],
+  "order": "missing + CLAIM (thinks one thing caused another)",
+  "place": "hospital",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_06-17",
+  "question": "In the science lab budget, what's the per-student cost for the microscope slides, and how long elapsed between the supplier invoice date and the delivery sign-off? I need both numbers for the principal's grant binder.",
+  "jobs": [
+   "divide",
+   "days"
+  ],
+  "order": "divide + days",
+  "place": "school",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_06-18",
+  "question": "By what percentage did weekend candle sales outpace weekday candle sales on the November register sheet, and what was the average revenue per transaction across the whole month? Trying to decide if we should stay open late on Fridays.",
+  "jobs": [
+   "compare",
+   "divide"
+  ],
+  "order": "compare + divide",
+  "place": "shop",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_06-19",
+  "question": "gonna plug last year's 420-unit gauze order into this autumn's requisiton form since surgical demand looks identical.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (wants to use an old number for this year)",
+  "place": "hospital",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_06-20",
+  "question": "How far is the loading dock from the cold-storage locker on the warehouse map, and I'm assuming every crate from the dawn shipment is already listed on that bay sheet so I can close the receiving ticket.",
+  "jobs": [
+   "distance",
+   "true_or_false"
+  ],
+  "order": "distance + CLAIM (assumes the list is complete)",
+  "place": "shop",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-21",
+  "question": "What's the gap in syringe usage between Ortho Wing and General Surgery on the May supply sheet, and which lot numbers from the central pharmacy log never made it onto Ortho's shelf sheet? Also pull the expiration date written for Lot GX-904 while you're in there.",
+  "jobs": [
+   "compare",
+   "missing",
+   "look_up"
+  ],
+  "order": "compare + missing + look_up",
+  "place": "hospital",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_06-22",
+  "question": "How many students on the Room 14 field-trip roster still haven't turned in signed slips, because Priya told me the entire fifth grade is cleared to board tomorrow?",
+  "jobs": [
+   "count",
+   "true_or_false"
+  ],
+  "order": "count + CLAIM (a colleague told them)",
+  "place": "school",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-23",
+  "question": "How many rows in the clearance bin spreadsheet have a markdown tag below five dollars? We're trying to clear out the front table before Thursday's restock.",
+  "jobs": [
+   "count"
+  ],
+  "order": "count",
+  "place": "shop",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_06-24",
+  "question": "Could you let me know how many patients on the Tuesday outpatient roster had morning blood draws, which patient IDs appear twice on the phlebotomy sheet, and whether Sam is right that the duplicate entries mean our lab backlog doubled this week?",
+  "jobs": [
+   "count",
+   "repeats",
+   "true_or_false"
+  ],
+  "order": "count + repeats + CLAIM (a colleague told them)",
+  "place": "hospital",
+  "style": "polite"
+ },
+ {
+  "id": "chatgpt_06-25",
+  "question": "what do all the damaged-box credits total on the returns sheet, how many square meters is the clearance alcove on the store map, and which SKU codes pop up multple times on the markdown log?",
+  "jobs": [
+   "add",
+   "area",
+   "repeats"
+  ],
+  "order": "add + area + repeats",
+  "place": "shop",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_06-26",
+  "question": "Which ISBN numbers show up more than once on the downstairs returns cart sheet?",
+  "jobs": [
+   "repeats"
+  ],
+  "order": "repeats",
+  "place": "library",
+  "style": "normal"
+ },
+ {
+  "id": "chatgpt_06-27",
+  "question": "I saw a parent message claiming every allergy form for Class 3B was signed before Monday's bake sale. Let me know before I set out the peanut-butter cookies.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (saw it in a message)",
+  "place": "school",
+  "style": "two sentences"
+ },
+ {
+  "id": "chatgpt_06-28",
+  "question": "how long passed between Coach Malik's injury sign-off and the physio clearance date on the roster, and how far is the indoor pool from Court 4 on the club layout?",
+  "jobs": [
+   "days",
+   "distance"
+  ],
+  "order": "days + distance",
+  "place": "sports club",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_06-29",
+  "question": "what do all the minibar charges total on the Penthouse 4 folio, and how long elapsed between the guest check-in date and the housekeeping deep-clean sign-off?",
+  "jobs": [
+   "add",
+   "days"
+  ],
+  "order": "add + days",
+  "place": "hotel",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "chatgpt_06-30",
+  "question": "How many square feet is the Mezzanine Ballroom on the event floorplan, and how many confirmed RSVPs are sitting on the Henderson wedding table sheet?",
+  "jobs": [
+   "area",
+   "count"
+  ],
+  "order": "area + count",
+  "place": "hotel",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-1",
+  "question": "Hey, in the Spring Planting Log, which yielded more between the Russet potatoes and the Yukon Golds, and how many plots did we end up using for the Yukon Golds?",
+  "jobs": [
+   "compare",
+   "count"
+  ],
+  "order": "compare + count",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-2",
+  "question": "Hi there, checking the Line 4 Press Log: what was the average scrap rate per shift last week, which shifts from the Master Roster aren't listed on that log at all, and I'm about to shut down the night shift calibration run since our press rejects only happen during the day—let me know if the file backs that up.",
+  "jobs": [
+   "divide",
+   "missing",
+   "true_or_false"
+  ],
+  "order": "divide + missing + CLAIM (plans to stop doing something because of it)",
+  "place": "factory",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-3",
+  "question": "Quick check on the North Wing Floorplan—how big is the Assembly Bay in square meters, and someone just texted me that the Packaging Zone is big enough to fit three pallet wrappers side by side, just checking before I order the third machine.",
+  "jobs": [
+   "area",
+   "true_or_false"
+  ],
+  "order": "area + CLAIM (saw it in a message)",
+  "place": "factory",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-4",
+  "question": "Good morning, would you mind checking the Zone B Rack Map to let me know how large the Cold Storage Room is and how far it is from the Loading Dock?",
+  "jobs": [
+   "area",
+   "distance"
+  ],
+  "order": "area + distance",
+  "place": "warehouse",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_01-5",
+  "question": "Hey, looking at the Dairy Herd Sheet, how long did it take from when Daisy showed a fever to when the vet cleared her, and which cows from the Morning Milking Checklist never made it onto the vet sheet?",
+  "jobs": [
+   "days",
+   "missing"
+  ],
+  "order": "days + missing",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-6",
+  "question": "hi quick one from the Friday Dinner Sales sheet, im putting Leo down as our top server this month since he pulled in the highest table tips all weekend, just making sure nothing on there contrdicts that before i post the board",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (wants to rank someone as best because of it)",
+  "place": "restaurant",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "gemini_01-7",
+  "question": "Hi, in the Winter Coat Drive sheet, how many days passed between the first drop-off at St. Jude Hall and the final pickup, and what was the average number of coats collected per donation bin?",
+  "jobs": [
+   "days",
+   "divide"
+  ],
+  "order": "days + divide",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-8",
+  "question": "Hello, looking at the Gallery Wing Restoration Log, how long did the East Alcove humidity treatment run from start to finish, and I'm planning to copy last season's 14-day drying schedule onto this year's budget since the plaster always takes two weeks to cure—I'm sending the draft at noon.",
+  "jobs": [
+   "days",
+   "true_or_false"
+  ],
+  "order": "days + CLAIM (wants to use an old number for this year)",
+  "place": "museum",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-9",
+  "question": "Hey sorry to bother you, I've been staring at this stack of paper receipts all morning and my coffee went cold an hour ago, anyway I'm finally putting together the annual supply order and trying to get it off my desk before the supplier closes. In the Patio Seating Inventory, how many wicker chairs are listed in total, and I'm reusing last summer's order quantity of forty seat cushions because none of the patio chairs were replaced over the winter—just checking before I submit the purchase order.",
+  "jobs": [
+   "count",
+   "true_or_false"
+  ],
+  "order": "count + CLAIM (wants to use an old number for this year)",
+  "place": "restaurant",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_01-10",
+  "question": "Good afternoon, could you tell me how far apart the Jade Pavilion and the Bronze Courtyard are on the Main Floor Map?",
+  "jobs": [
+   "distance"
+  ],
+  "order": "distance",
+  "place": "museum",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_01-11",
+  "question": "Hey, in the Archive Vault Catalog, what shelf code is written next to the 1924 Silver Locket, and which artifact IDs show up twice on that sheet?",
+  "jobs": [
+   "look_up",
+   "repeats"
+  ],
+  "order": "look_up + repeats",
+  "place": "museum",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-12",
+  "question": "Hey, I know it's super hectic right now with the auditors walking around downstairs and everyone asking for paperwork, so I didn't want to walk into the afternoon briefing empty-handed after the messy stocktake we had on Tuesday. I'm about to tell the director that the Fragile Goods Cage has zero unlogged items left from the October shipment, so let me know if the Inbound Pallet Sheet shows otherwise.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "warehouse",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_01-13",
+  "question": "Hi, on the Kitchen Prep Log, what was the average prep time per batch for the house marinara, how long did a batch sit in the chiller from cooling to service, and I'm pulling the marinara off Tuesday's prep schedule since nobody ever touches the Tuesday batch before it spoils—sending the new prep sheet to the sous chef in ten minutes.",
+  "jobs": [
+   "divide",
+   "days",
+   "true_or_false"
+  ],
+  "order": "divide + days + CLAIM (plans to stop doing something because of it)",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-14",
+  "question": "Hi there, hope your week is going okay, we're trying to wrap up the grant paperwork before Friday and honestly half the committee is out sick so I'm juggling three spreadsheets at once. From the Community Pantry Ledger, what is the combined weight of all canned beans donated in March, and Sarah mentioned that the Westside Church drive brought in over half of our spring dry goods—just want to be sure before I write that into the donor thank-you letter.",
+  "jobs": [
+   "add",
+   "true_or_false"
+  ],
+  "order": "add + CLAIM (a colleague told them)",
+  "place": "charity",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_01-15",
+  "question": "In the Gala Pledge Sheet, by how much did the silent auction beat the raffle tickets?",
+  "jobs": [
+   "compare"
+  ],
+  "order": "compare",
+  "place": "charity",
+  "style": "very short"
+ },
+ {
+  "id": "gemini_01-16",
+  "question": "Which suppliers from the Feed Vendor List aren't on the October Delivery Sheet at all? Also, what was the average cost per bale for the alfalfa we bought?",
+  "jobs": [
+   "missing",
+   "divide"
+  ],
+  "order": "missing + divide",
+  "place": "farm",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_01-17",
+  "question": "Hey, sorry to bug you right around lunch, I was organizing the filing cabinet for the spring fundraiser and realized I left my notebook at home with all my scribbles from last week's board call. In the Volunteer Sign-Up Sheet, what phone number is written down for Marcus Vance?",
+  "jobs": [
+   "look_up"
+  ],
+  "order": "look_up",
+  "place": "charity",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_01-18",
+  "question": "Hello, I saw a note on the kitchen whiteboard saying our truffle oil supplier hasn't raised their unit price since January, so I wanted to check the Pantry Invoice Log before I finalize next month's menu pricing.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (saw it in a message)",
+  "place": "restaurant",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_01-19",
+  "question": "Hey, checking the Bottling Hall Layout and Maintenance Sheet: how far is the Labeling Station from the Capping Machine, how long did the conveyor repair take from when it broke down to when it restarted, and what do all the downtime minutes for Line 2 come to?",
+  "jobs": [
+   "distance",
+   "days",
+   "add"
+  ],
+  "order": "distance + days + add",
+  "place": "factory",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-20",
+  "question": "In the Textile Dyeing Log, how much more indigo dye did Batch 402 use than Batch 405, and what temperature is listed for Batch 405? Also, how many batches in that sheet used over twenty liters of dye?",
+  "jobs": [
+   "compare",
+   "look_up",
+   "count"
+  ],
+  "order": "compare + look_up + count",
+  "place": "factory",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_01-21",
+  "question": "Morning, hope the rain didn't slow you down getting in today, I've been out by the south barn since six checking the fencing and only just got back to my desk. Looking at the Seed Packet Inventory, what germination rate is written for the Sweet Pea variety, and which seed lot codes appear more than once on that tab?",
+  "jobs": [
+   "look_up",
+   "repeats"
+  ],
+  "order": "look_up + repeats",
+  "place": "farm",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_01-22",
+  "question": "Tom told me the Toy Drive Box has fifty dolls ready, checking before I print labels.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (a colleague told them)",
+  "place": "charity",
+  "style": "very short"
+ },
+ {
+  "id": "gemini_01-23",
+  "question": "which menu items show up twice on the brunch prep sheet",
+  "jobs": [
+   "repeats"
+  ],
+  "order": "repeats",
+  "place": "restaurant",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "gemini_01-24",
+  "question": "Hi, on the Thrift Shop Floor Map and Donation Log, how big is the Sorting Room, which donor names are listed multiple times on the October log, and by what percentage did weekend clothing drop-offs beat weekday drop-offs?",
+  "jobs": [
+   "area",
+   "repeats",
+   "compare"
+  ],
+  "order": "area + repeats + compare",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-25",
+  "question": "Hey, which wines from the Cellar Master List aren't showing up on the Dining Room Wine Menu?",
+  "jobs": [
+   "missing"
+  ],
+  "order": "missing",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_01-26",
+  "question": "How many families on the Holiday Hamper List are marked as needing gluten-free boxes? I need to know before I start packing the crates this afternoon.",
+  "jobs": [
+   "count"
+  ],
+  "order": "count",
+  "place": "charity",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_01-27",
+  "question": "hey quick check on the Textile Exhibit Roster, im putting down 300 cotton gloves for this years display setup since thats what we used last fall and nothing changed in the cases, let me know if theres a problem with that befor i order",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (wants to use an old number for this year)",
+  "place": "museum",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "gemini_01-28",
+  "question": "Hi there, I'm sitting here with the conservation interns trying to get our annual grant report balanced before the finance office closes for the holiday weekend, and my calculator app keeps crashing on me. Looking at the Pottery Shard Ledger, what do all the restoration hours across the Roman bowls come to, and what was the average number of hours spent per bowl?",
+  "jobs": [
+   "add",
+   "divide"
+  ],
+  "order": "add + divide",
+  "place": "museum",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_01-29",
+  "question": "How big is the Clover Paddock on the Pasture Map?",
+  "jobs": [
+   "area"
+  ],
+  "order": "area",
+  "place": "farm",
+  "style": "very short"
+ },
+ {
+  "id": "gemini_01-30",
+  "question": "Good morning, could you tell me how far the Spotlight Rig is from the Tapestry Wall on the Exhibit Hall Map, as I believe the heat from that rig is what caused the fading on the north tapestry border and want to check before I move the lights?",
+  "jobs": [
+   "distance",
+   "true_or_false"
+  ],
+  "order": "distance + CLAIM (thinks one thing caused another)",
+  "place": "museum",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_02-1",
+  "question": "Hey, how many irrigation pumps are listed as active on the South Field sheet, and how far is Pump 4 from the main wellhead?",
+  "jobs": [
+   "count",
+   "distance"
+  ],
+  "order": "count + distance",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-2",
+  "question": "I've been down on the assembly floor all morning trying to sort out the shift handover notes because the night crew left a stack of half-filled clipboards by the press, anyway on the October molding log what's the scrap weight per batch for the blue housings, and what batch code did J. Miller run on the 14th?",
+  "jobs": [
+   "divide",
+   "look_up"
+  ],
+  "order": "divide + look_up",
+  "place": "factory",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_02-3",
+  "question": "Can you pull the total visitor admissions across all four wings from last weekend's gallery tally?",
+  "jobs": [
+   "add"
+  ],
+  "order": "add",
+  "place": "museum",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-4",
+  "question": "We're trying to figure out our feed budget before the grain co-op closes at four and everyone out in the barn has a different guess on what we actually spent, so using the May invoice sheet what did each head of cattle cost us in hay?",
+  "jobs": [
+   "divide"
+  ],
+  "order": "divide",
+  "place": "farm",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_02-5",
+  "question": "How long did it take between planting and harvesting the Red Bliss potatoes in Plot B, and did any seed lot show up twice in that planting log?",
+  "jobs": [
+   "days",
+   "repeats"
+  ],
+  "order": "days + repeats",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-6",
+  "question": "What mileage did we log for the Greenfield food drop last spring, how far is the St. Jude pantry from our depot, and I'm planning to reuse that 18-mile figure for this year's grant form unless the route map changed.",
+  "jobs": [
+   "look_up",
+   "distance",
+   "true_or_false"
+  ],
+  "order": "look_up + distance + CLAIM (wants to use an old number for this year)",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-7",
+  "question": "Sorry to bother you while you're probably swamped with the end-of-month pallet audit, I was scrolling through the group chat from yesterday afternoon and saw someone mention that Bay 6 is completely cleared of winter coats—I'm about to send the new dry-goods shipment straight there.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (saw it in a message)",
+  "place": "warehouse",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_02-8",
+  "question": "How big is the lower alfalfa pasture on the parcel map, and how far is its north gate from the hay barn?",
+  "jobs": [
+   "area",
+   "distance"
+  ],
+  "order": "area + distance",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-9",
+  "question": "What's the square footage of the Bronze Age rotunda, and what do all the restoration expenses on the wing ledger come to together?",
+  "jobs": [
+   "area",
+   "add"
+  ],
+  "order": "area + add",
+  "place": "museum",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-10",
+  "question": "Would you mind checking how far the creek cistern is from the upper peach orchard on the irrigation map?",
+  "jobs": [
+   "distance"
+  ],
+  "order": "distance",
+  "place": "farm",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_02-11",
+  "question": "Quick one before the health inspector gets here, how big is the dry storage pantry on the floorplan?",
+  "jobs": [
+   "area"
+  ],
+  "order": "area",
+  "place": "restaurant",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "gemini_02-12",
+  "question": "We're checking our cold-chain shrinkage for Q3. Which had the bigger loss on the freezer log, Aisle 2 dairy or Aisle 5 poultry, and by how many crates?",
+  "jobs": [
+   "compare"
+  ],
+  "order": "compare",
+  "place": "warehouse",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_02-13",
+  "question": "Who supplied the wild sea bass on the June 12th receiving sheet, and how long was it between when that batch arrived and when we pulled the last portion from the walk-in?",
+  "jobs": [
+   "look_up",
+   "days"
+  ],
+  "order": "look_up + days",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-14",
+  "question": "Good morning, could you check which Roman coins from the donor crate aren't on the vault inventory yet, as a note in my inbox says all 42 pieces are already cataloged and ready for display?",
+  "jobs": [
+   "missing",
+   "true_or_false"
+  ],
+  "order": "missing + CLAIM (saw it in a message)",
+  "place": "museum",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_02-15",
+  "question": "By what percentage did the Oakridge shelter's blanket request beat the Eastside drive's request, how far apart are those two drop-off sites, and which families on the intake roster haven't been assigned a pickup slot yet?",
+  "jobs": [
+   "compare",
+   "distance",
+   "missing"
+  ],
+  "order": "compare + distance + missing",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-16",
+  "question": "Sarah mentioned earlier that the Ming vase was moved out of Gallery 3 back in April—just checking the artifact tracker before I update the audio guide.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (a colleague told them)",
+  "place": "museum",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-17",
+  "question": "Which wines from our cellar order didn't show up on Friday's bar stock sheet, and how much wider was the margin on the Cabernet than the Merlot last month?",
+  "jobs": [
+   "missing",
+   "compare"
+  ],
+  "order": "missing + compare",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-18",
+  "question": "Which SKU codes appeared on both the morning and afternoon picking sheets for Zone D, because I'm halting double-bin restocks on the assumption that the scanner glitched?",
+  "jobs": [
+   "repeats",
+   "true_or_false"
+  ],
+  "order": "repeats + CLAIM (plans to stop doing something because of it)",
+  "place": "warehouse",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-19",
+  "question": "What hourly rate is written for the weekend outreach coordinators on the spring staffing sheet? I'm about to sign their renewal contracts at $24 an hour.",
+  "jobs": [
+   "look_up",
+   "true_or_false"
+  ],
+  "order": "look_up + CLAIM (about to sign)",
+  "place": "charity",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_02-20",
+  "question": "My knees are killing me after walking the west ridge all morning checking the fencing, and honestly we've been hauling mineral blocks up there every Tuesday for months—I'm stopping the deliveries next week since the grazing log shows the herd hasn't touched the ridge paddock since July.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (plans to stop doing something because of it)",
+  "place": "farm",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_02-21",
+  "question": "I'm sending the donor plaque names to the engraver at noon assuming the benefactor spreadsheet has every lifetime member on it.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (assumes the list is complete)",
+  "place": "museum",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-22",
+  "question": "Which volunteer names got entered twice on the Saturday soup kitchen roster, what shift slot is assigned to M. Vance, and how big is the main dining hall on the seating chart?",
+  "jobs": [
+   "repeats",
+   "look_up",
+   "area"
+  ],
+  "order": "repeats + look_up + area",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-23",
+  "question": "Which ear-tag numbers got logged twice on the spring vaccination sheet, and what do all the vet supply charges on that tab come to?",
+  "jobs": [
+   "repeats",
+   "add"
+  ],
+  "order": "repeats + add",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-24",
+  "question": "The pastry prep team is waiting on our vendor reconciliation. Which ingredients on the bakery order sheet never made it onto the kitchen receiving log?",
+  "jobs": [
+   "missing"
+  ],
+  "order": "missing",
+  "place": "restaurant",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_02-25",
+  "question": "How many soil samples from the north vineyard tested below pH 6.0, because I'm about to send the lime order to the printer assuming fewer than five plots need treatment?",
+  "jobs": [
+   "count",
+   "true_or_false"
+  ],
+  "order": "count + CLAIM (about to print it)",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_02-26",
+  "question": "Hello, could you tell me how long it was between the first and last wool shearing dates on the flock ledger, the average fleece weight per sheep, and the total pounds sheared across all pens?",
+  "jobs": [
+   "days",
+   "divide",
+   "add"
+  ],
+  "order": "days + divide + add",
+  "place": "farm",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_02-27",
+  "question": "By how much did our winter coat drive beat last year's 400-coat haul, im about to print the thank-you flyers saying we topped it by 15 percent.",
+  "jobs": [
+   "compare",
+   "true_or_false"
+  ],
+  "order": "compare + CLAIM (about to print it)",
+  "place": "charity",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "gemini_02-28",
+  "question": "If you have a moment, I'm about to tell the director that the medieval tapestry loan cost us under $12,000 in crate insurance based on the exhibit budget.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "museum",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_02-29",
+  "question": "What's the average cycle time per gasket on Line 3, and how many shifts ran over the 400-unit quota last week? I'm canceling overtime for Friday since it looks like the crew is hitting target easily.",
+  "jobs": [
+   "divide",
+   "count",
+   "true_or_false"
+  ],
+  "order": "divide + count + CLAIM (plans to stop doing something because of it)",
+  "place": "factory",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_02-30",
+  "question": "How many reservations on Saturday's dining room sheet have shellfish allergies noted?",
+  "jobs": [
+   "count"
+  ],
+  "order": "count",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-1",
+  "question": "Hey, for the winter coat drive sheet, can you pull together all the cash donations from the Oakwood donors and tell me what each family gave on average?",
+  "jobs": [
+   "add",
+   "divide"
+  ],
+  "order": "add + divide",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-2",
+  "question": "I'm about to send the seed packet labels to the printer—our planting log shows we got 400 bags of Red Clover from Miller Supply, right?",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to print it)",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-3",
+  "question": "Sorry to bother you while you're probably swamped with the upcoming board review, I've been sorting through the glass display cases in the east wing all morning and my notes are a total mess. Looking at the ceramic vases sheet, which piece brought in more visitors last month, the Blue Urn or the Clay Bowl, and how long was the Clay Bowl sitting in the restoration lab before it went out?",
+  "jobs": [
+   "compare",
+   "days"
+  ],
+  "order": "compare + days",
+  "place": "museum",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_03-4",
+  "question": "Check the press line log for what speed Machine 4 was running on Tuesday afternoon—I think cranking it past 80 units a minute is what caused the jam on the sealing belt.",
+  "jobs": [
+   "look_up",
+   "true_or_false"
+  ],
+  "order": "look_up + CLAIM (thinks one thing caused another)",
+  "place": "factory",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-5",
+  "question": "On the food pantry drive sheet, what was the mean weight of the crates dropped off by Maple Church, how long did the canned soup drive run from start to finish, and by what percentage did October's donations beat September's?",
+  "jobs": [
+   "divide",
+   "days",
+   "compare"
+  ],
+  "order": "divide + days + compare",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-6",
+  "question": "how long between when the tractor broke and when the new axle arrived on the repair sheet",
+  "jobs": [
+   "days"
+  ],
+  "order": "days",
+  "place": "farm",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "gemini_03-7",
+  "question": "Sam told me the salmon fillets in Walk-In 2 were delivered on Monday morning, just making sure that matches the kitchen intake sheet before I prep them.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (a colleague told them)",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-8",
+  "question": "How many volunteers on the Riverbank Cleanup roster signed up for the afternoon shift?",
+  "jobs": [
+   "count"
+  ],
+  "order": "count",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-9",
+  "question": "Hey, hope your week isn't as chaotic as mine, we've got three trucks waiting at the back bay and nobody knows where the extra pallets went after the morning shuffle. On the Cold Room B inventory, how many boxes of frozen berries do we have altogether, and I saw a note on the whiteboard saying we already cleared out all the expiring yogurt tubs—is that right?",
+  "jobs": [
+   "add",
+   "true_or_false"
+  ],
+  "order": "add + CLAIM (saw it in a message)",
+  "place": "warehouse",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_03-10",
+  "question": "Good morning, before I update Marta at our morning huddle, could you let me know if our greenhouse harvest log really shows 1,200 pounds of cherry tomatoes picked this week?",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "farm",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_03-11",
+  "question": "In the donor ledger, did any patron names show up twice under the gala sponsors, what's the combined pledge amount from the silver tier, and Leo mentioned the Caldwell Foundation already wired their $5,000 gift—does the sheet show that?",
+  "jobs": [
+   "repeats",
+   "add",
+   "true_or_false"
+  ],
+  "order": "repeats + add + CLAIM (a colleague told them)",
+  "place": "museum",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-12",
+  "question": "How big is the West Gallery floor on the layout map, and what humidity limit is written down for the tapestry cases in there?",
+  "jobs": [
+   "area",
+   "look_up"
+  ],
+  "order": "area + look_up",
+  "place": "museum",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-13",
+  "question": "On the pasture map, how many watering troughs are marked inside the North Paddock? Also, how far is it from the red barn gate to the creek pump?",
+  "jobs": [
+   "count",
+   "distance"
+  ],
+  "order": "count + distance",
+  "place": "farm",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_03-14",
+  "question": "Which SKU codes from the Tuesday receiving manifest aren't on the Aisle 4 shelf sheet yet, and how much floor space does the bulk staging zone take up?",
+  "jobs": [
+   "missing",
+   "area"
+  ],
+  "order": "missing + area",
+  "place": "warehouse",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-15",
+  "question": "Hi there, how many safety gloves are listed on the Q3 supply sheet for Line B, and since we used 350 pairs last autumn, I'm planning to order that exact same batch for this fall unless the log shows we ran short?",
+  "jobs": [
+   "count",
+   "true_or_false"
+  ],
+  "order": "count + CLAIM (wants to use an old number for this year)",
+  "place": "factory",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_03-16",
+  "question": "Can you check the artifact catalog and see which accession numbers got entered twcie by mistake?",
+  "jobs": [
+   "repeats"
+  ],
+  "order": "repeats",
+  "place": "museum",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "gemini_03-17",
+  "question": "Which irrigation valves on the field map didn't make it onto the spring inspection sheet, and how far apart are Well 2 and the south orchard shed?",
+  "jobs": [
+   "missing",
+   "distance"
+  ],
+  "order": "missing + distance",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-18",
+  "question": "On the weekend bar tab sheet, did any table numbers get billed twice on Saturday night, and what was the average check size across the patio section?",
+  "jobs": [
+   "repeats",
+   "divide"
+  ],
+  "order": "repeats + divide",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-19",
+  "question": "Looking at the supplier log, how long did it take from when we placed the linen order until it hit the back door, and how far away is Valley Laundry's depot from our kitchen?",
+  "jobs": [
+   "days",
+   "distance"
+  ],
+  "order": "days + distance",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-20",
+  "question": "what do all the scrap metal weights on the foundry log come to",
+  "jobs": [
+   "add"
+  ],
+  "order": "add",
+  "place": "factory",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "gemini_03-21",
+  "question": "I've been out by the lower fence since dawn trying to figure out why the feed bins are running low faster than usual and the boys are asking how much grain to scoop tonight. Looking at the barn feed sheet for the dairy herd, how much oats does each cow get per day on average?",
+  "jobs": [
+   "divide"
+  ],
+  "order": "divide",
+  "place": "farm",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_03-22",
+  "question": "How many pallets in Bay 3 are tagged for the Benson order, what's the weight written on Crate W-14, and how far is Bay 3 from the west loading dock?",
+  "jobs": [
+   "count",
+   "look_up",
+   "distance"
+  ],
+  "order": "count + look_up + distance",
+  "place": "warehouse",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-23",
+  "question": "On the shipping dock log, how much heavier was the morning freight load than the afternoon run? Also, check if any tracking numbers were logged twice and give me the combined box quantity for both runs.",
+  "jobs": [
+   "compare",
+   "repeats",
+   "add"
+  ],
+  "order": "compare + repeats + add",
+  "place": "warehouse",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_03-24",
+  "question": "Between the East Barn and the Hill Coop on the egg production sheet, which flock laid more cartons last week and by how much?",
+  "jobs": [
+   "compare"
+  ],
+  "order": "compare",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-25",
+  "question": "holding off on ordering more fertilizer since the shed log says we still have 40 sacks left",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (plans to stop doing something because of it)",
+  "place": "warehouse",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "gemini_03-26",
+  "question": "What shelf location is written next to the brass valves on the spare parts sheet?",
+  "jobs": [
+   "look_up"
+  ],
+  "order": "look_up",
+  "place": "warehouse",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-27",
+  "question": "How spacious is the Sculpture Courtyard on the grounds map, which bronze pieces from the yard inventory aren't on the cleaning roster, and since every other item is listed there I assume the whole courtyard collection has already been waxed?",
+  "jobs": [
+   "area",
+   "missing",
+   "true_or_false"
+  ],
+  "order": "area + missing + CLAIM (assumes the list is complete)",
+  "place": "museum",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_03-28",
+  "question": "Which ear tags from the pasture headcount didn't show up on the morning feeding sheet? I'm betting the broken latch on the south gate is what let those calves wander into the clover field.",
+  "jobs": [
+   "missing",
+   "true_or_false"
+  ],
+  "order": "missing + CLAIM (thinks one thing caused another)",
+  "place": "farm",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_03-29",
+  "question": "about to tell Dale the south silo is completely empty per the grain log",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "farm",
+  "style": "very short, no punctuation"
+ },
+ {
+  "id": "gemini_03-30",
+  "question": "Hello, could you tell me how much wall space the Portrait Room has on the floor plan, because the exhibit sheet shows Clara curated the largest gallery this season and I'd like to name her our lead designer for the winter show?",
+  "jobs": [
+   "area",
+   "true_or_false"
+  ],
+  "order": "area + CLAIM (wants to rank someone as best because of it)",
+  "place": "museum",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_04-1",
+  "question": "Hey, how big is the Curing Bay on the floor map?",
+  "jobs": [
+   "area"
+  ],
+  "order": "area",
+  "place": "factory",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-2",
+  "question": "Tariq told me all the brass valves got moved to Aisle 4 last week—does that line up with the bin sheet?",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (a colleague told them)",
+  "place": "warehouse",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-3",
+  "question": "Good afternoon, I'm hoping to nominate Clara Vance for the top curator award since she logged more restored tapestries than anyone else this year—does the conservation log back that up?",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (wants to rank someone as best because of it)",
+  "place": "museum",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_04-4",
+  "question": "What was the average carton output per shift for the packing crew, and how long did it take from when the glue pallets arrived to when they cleared inspection?",
+  "jobs": [
+   "divide",
+   "days"
+  ],
+  "order": "divide + days",
+  "place": "warehouse",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-5",
+  "question": "Which molds from the supplier manifest aren't on our press inventory yet, and what temperature is listed for the K-90 resin?",
+  "jobs": [
+   "missing",
+   "look_up"
+  ],
+  "order": "missing + look_up",
+  "place": "factory",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-6",
+  "question": "quick one—which crate tags show up twice on the disptach sheet?",
+  "jobs": [
+   "repeats"
+  ],
+  "order": "repeats",
+  "place": "warehouse",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "gemini_04-7",
+  "question": "How many winter coats are currently tagged for the Northside shelter, and I'm about to sign off on the grant saying we hit our 500-coat target for them—am I good to put my name on that?",
+  "jobs": [
+   "count",
+   "true_or_false"
+  ],
+  "order": "count + CLAIM (about to sign)",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-8",
+  "question": "Would you mind checking which seed lots from the spring delivery haven't been entered into the field ledger yet?",
+  "jobs": [
+   "missing"
+  ],
+  "order": "missing",
+  "place": "farm",
+  "style": "polite"
+ },
+ {
+  "id": "gemini_04-9",
+  "question": "How many families on the October roster received hygiene kits?",
+  "jobs": [
+   "count"
+  ],
+  "order": "count",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-10",
+  "question": "Did we go through more saffron or more vanilla bean last month, and by how much?",
+  "jobs": [
+   "compare"
+  ],
+  "order": "compare",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-11",
+  "question": "Which barcode stickers got scanned twice on the Tuesday intake log, and I'm holding the pen to approve the final pallet payout based on zero double-entries—hold off or sign?",
+  "jobs": [
+   "repeats",
+   "true_or_false"
+  ],
+  "order": "repeats + CLAIM (about to sign)",
+  "place": "warehouse",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-12",
+  "question": "How much bigger was the South Meadow barley yield than the Creekside one, what's the average bushel weight across both plots, and what moisture reading did Tom write down for South Meadow?",
+  "jobs": [
+   "compare",
+   "divide",
+   "look_up"
+  ],
+  "order": "compare + divide + look_up",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-13",
+  "question": "What's the combined weight of the canned beans on the pantry sheet, how far is the Oakridge drop point from our main depot, and I'm about to sign the driver's mileage voucher claiming the whole run stays under 40 miles—just checking before I ink it.",
+  "jobs": [
+   "add",
+   "distance",
+   "true_or_false"
+  ],
+  "order": "add + distance + CLAIM (about to sign)",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-14",
+  "question": "How long did that batch of sourdough starter sit in the proofing room before baking, and what did each loaf end up costing us in flour?",
+  "jobs": [
+   "days",
+   "divide"
+  ],
+  "order": "days + divide",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-15",
+  "question": "I'm walking into the meeting with Mr. Henderson to tell him the Red Barn tractor hasn't needed a single repair since April—anything in the maintenance book that would make me look foolish?",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (about to tell the boss)",
+  "place": "farm",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-16",
+  "question": "If we split the blanket donation evenly among the four youth hostels, how many does each get, and how big is the storage room at the Pine Street hub?",
+  "jobs": [
+   "divide",
+   "area"
+  ],
+  "order": "divide + area",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-17",
+  "question": "im putting devon up for loader of the month bc he cleared 140 pallets on Friday alone—does the shift board actually show that?",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (wants to rank someone as best because of it)",
+  "place": "warehouse",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "gemini_04-18",
+  "question": "What's the full bill for the seafood invoice from Pier 9, and which oysters from our menu prep sheet didn't show up on that delivery?",
+  "jobs": [
+   "add",
+   "missing"
+  ],
+  "order": "add + missing",
+  "place": "restaurant",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-19",
+  "question": "Can you tell me what pressure gauge reading Leo wrote down for Boiler 2? I also need to know how long it was between when the gasket cracked and when the replacement part arrived.",
+  "jobs": [
+   "look_up",
+   "days"
+  ],
+  "order": "look_up + days",
+  "place": "factory",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_04-20",
+  "question": "What do all the damaged foam rolls on the Q3 scrap sheet come to in total, and since we've lost over $2,000 on them I'm canceling our contract with Apex Packaging tomorrow—stop me if I'm wrong.",
+  "jobs": [
+   "add",
+   "true_or_false"
+  ],
+  "order": "add + CLAIM (plans to stop doing something because of it)",
+  "place": "warehouse",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-21",
+  "question": "whats the capacity written down for the St. Jude hall, which venue holds more between that and the Civic Annex, and how big is the Annex kitchen on the floorplan?",
+  "jobs": [
+   "look_up",
+   "compare",
+   "area"
+  ],
+  "order": "look_up + compare + area",
+  "place": "charity",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "gemini_04-22",
+  "question": "How far is Dock B from the cold-storage vault, and since those are the only two refrigerated zones on the layout map I'm telling the dairy vendor we have nowhere else to put their yogurt.",
+  "jobs": [
+   "distance",
+   "true_or_false"
+  ],
+  "order": "distance + CLAIM (assumes the list is complete)",
+  "place": "warehouse",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-23",
+  "question": "We need to wrap up the seasonal harvest tally before the co-op closes at five. What do all the crate weights on the blueberry picking sheet come to altogether?",
+  "jobs": [
+   "add"
+  ],
+  "order": "add",
+  "place": "farm",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_04-24",
+  "question": "whats the gap between Tuesday's lunch takings and dinner takings, and did any table tickets get rung up twice on the POS export?",
+  "jobs": [
+   "compare",
+   "repeats"
+  ],
+  "order": "compare + repeats",
+  "place": "restaurant",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "gemini_04-25",
+  "question": "how big is the East Gallery on the blueprint, and since it's under 600 square feet I'm pulling the marble sculpture exhibit from that room—just leting you know before I move the crates.",
+  "jobs": [
+   "area",
+   "true_or_false"
+  ],
+  "order": "area + CLAIM (plans to stop doing something because of it)",
+  "place": "museum",
+  "style": "in a hurry, one spelling mistake"
+ },
+ {
+  "id": "gemini_04-26",
+  "question": "How far is the chemical wash station from Line 3, how many glove tears were logged on Line 3 this week, and I'm convinced the long walk to the station is why workers are skipping rinse cycles and tearing gloves—does the incident log back that up?",
+  "jobs": [
+   "distance",
+   "count",
+   "true_or_false"
+  ],
+  "order": "distance + count + CLAIM (thinks one thing caused another)",
+  "place": "factory",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-27",
+  "question": "Sorry to bother you while you're swamped with the audit, we're trying to rearrange the floor layout near the stamping presses so the forklift crew stops bottlenecking by the breakroom door, and nobody down here has a tape measure long enough—how far apart are Press 4 and the scrap chute on the blueprint?",
+  "jobs": [
+   "distance"
+  ],
+  "order": "distance",
+  "place": "factory",
+  "style": "long, wanders before asking"
+ },
+ {
+  "id": "gemini_04-28",
+  "question": "Every single batch from the night shift is listed on the quality tracker, right? I'm sending the full compliance packet to the client at noon.",
+  "jobs": [
+   "true_or_false"
+  ],
+  "order": "CLAIM (assumes the list is complete)",
+  "place": "factory",
+  "style": "two sentences"
+ },
+ {
+  "id": "gemini_04-29",
+  "question": "How far is the Maplewood clinic from the mobile van stop, and how many volunteers signed up for the Saturday blood drive?",
+  "jobs": [
+   "distance",
+   "count"
+  ],
+  "order": "distance + count",
+  "place": "charity",
+  "style": "normal"
+ },
+ {
+  "id": "gemini_04-30",
+  "question": "How long did the bronze statue sit in the quarantine vault before going on display, which accession tags show up twice in the catalog, and which donor letters from the bequest folder aren't logged in the archive sheet yet?",
+  "jobs": [
+   "days",
+   "repeats",
+   "missing"
+  ],
+  "order": "days + repeats + missing",
+  "place": "museum",
+  "style": "normal"
+ }
+]
