@@ -1,0 +1,524 @@
+[
+ {
+  "q": "Which tree in Botanical Gardens is the tallest?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "What is the highest noise level recorded on Station Road?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which parking garage has the largest vehicle capacity?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "What is the latest date a bin was emptied in Silverlake?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which bus route has the highest daily ridership?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "What is the largest park in the eastern suburbs?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which library branch holds the highest number of physical volumes?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Show me the oldest tree still standing in Heritage Square.",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Where do you pay the steepest hourly rate to park a car?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which bus stop sits at the greatest elevation above sea level?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Find the longest-running noise complaint that is still open.",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "What is the heaviest load ever collected from a single street bin?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which park pavilion can fit the biggest crowd?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "When was the most recent tree planted on Chestnut Lane?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which library has the longest opening hours on a Sunday?",
+  "way": "max",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which park in the city has the smallest acreage?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "What is the lowest decibel reading logged in Whispering Pines?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which parking lot offers the lowest daily maximum fee?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "What is the smallest trunk width among trees planted in 2024?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which bus line has the lowest number of stops?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "What is the smallest capacity bin installed along the waterfront?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which branch library has the lowest annual visitor count?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Where is the cheapest place to park near City Hall?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which street tree in Morningside was planted earliest?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Find the quietest monitoring station in the industrial zone.",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which bus stop had the fewest boardings yesterday, excluding express lines?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "What is the shortest allowed parking duration on Market Street?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which bin in Meadowbrook was serviced longest ago?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which library branch has the tiniest floor area?",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Show the youngest sapling recorded in Valley View.",
+  "way": "min",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which street has the most trees in the entire city?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which neighborhood generates the most noise complaints?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which district has the fewest public trash bins?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which bus route has the most stops outside the city center?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which library branch had the most book renewals last month?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which ward has the fewest public parks?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which parking zone issued the most tickets in October?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Where are dog waste bins concentrated more than anywhere else?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which tree species dominates the canopy in Elmwood?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which street sees the heaviest volume of parking violations?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which neighborhood gets the least amount of bus service?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which library branch leads in weekend foot traffic?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which park needs the least frequent bin collection?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "What type of noise annoys residents of Southgate more than anything else?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which avenue is lined with the thinnest supply of shade trees?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "gemini"
+ },
+ {
+  "q": "Which tree on Oak Avenue stands the highest?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Where can I find the shortest tree in Brookside?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which street has the biggest collection of trees?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which recorded tree has the greatest trunk width?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Find the tree with the least canopy cover in Eastwood.",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which neighbourhood has the thinnest trees on record?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which bin has the biggest capacity in the city?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Where is the bin with the lowest recorded capacity?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which road has the greatest number of public bins?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which bin was emptied latest in the city?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which bin has gone the longest without being emptied?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which ward has the fewest bins per recorded location?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which parking zone charges the highest hourly fee?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Where is the cheapest parking spot in the city?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which street has the biggest supply of parking bays?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which parking space has the longest permitted stay?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Find the parking zone with the shortest allowed stay.",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which district has the least on-street parking?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which bus stop has the most routes passing through it?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which stop has the least route coverage in the city?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which neighbourhood has the biggest bus stop network?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which stop has the latest recorded installation date?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Where is the oldest bus shelter still listed?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which ward has the least bus stops?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which park covers the greatest area?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Where is the smallest public park in the city?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which ward has the largest park collection?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which park has the longest recorded opening hours?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which park closes earliest according to the records?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which neighbourhood has the least parkland available?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Where was the loudest noise reading recorded?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which location had the quietest recorded reading?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which street attracts the biggest number of noise reports?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which noise report has the latest submission date?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Where was the earliest noise complaint filed?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which neighbourhood has the quietest typical noise readings?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which library has the largest book collection?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which library has the fewest computers available?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which neighbourhood has the biggest library network?",
+  "way": "top_group",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which library was opened most recently?",
+  "way": "max",
+  "side": "high",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which library has been serving the city the longest?",
+  "way": "min",
+  "side": "low",
+  "writer": "chatgpt"
+ },
+ {
+  "q": "Which district has the least library coverage?",
+  "way": "top_group",
+  "side": "low",
+  "writer": "chatgpt"
+ }
+]
