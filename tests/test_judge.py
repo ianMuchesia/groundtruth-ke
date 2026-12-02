@@ -9,7 +9,7 @@ def fake(replies):
     """A fake qwen that gives these replies in turn, and remembers every prompt."""
     seen = []
 
-    def ask(prompt, schema):
+    def ask(prompt, schema, **kw):
         seen.append(prompt)
         return replies[len(seen) - 1]
     return ask, seen
@@ -47,3 +47,20 @@ def test_listed_source_comes_first_and_options_are_reversed():
     got = judge.judge("Is it a census?", PS, listed=["SRC_000000000002"], ask=ask)
     assert [p["n"] for p in got["passages"]] == [2, 1]
     assert seen[1].index("yes ") < seen[1].index("cannot_tell") and seen[2].index("cannot_tell") < seen[2].index("yes ")
+
+
+def test_reason_boxes_come_before_the_verdict():
+    schema = judge.decide_schema(judge.ORDERS[0], reason=True)
+    assert list(schema["properties"]) == ["rule", "did", "verdict"]
+    assert "rule: copy" in judge.decide_prompt("Q?", PS[:1], [], judge.ORDERS[0], reason=True)
+    assert list(judge.decide_schema(judge.ORDERS[0])["properties"]) == ["verdict"]
+
+
+def test_think_reaches_only_the_decide_calls():
+    seen_think = []
+
+    def ask(prompt, schema, think=False):
+        seen_think.append(think)
+        return {"passages": [1]} if "passages" in schema["properties"] else {"verdict": "no"}
+    judge.judge("Is it a census?", PS, ask=ask, think=True)
+    assert seen_think == [False, True, True]                     # FIND without thinking, both DECIDE with it
