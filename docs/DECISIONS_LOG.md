@@ -354,3 +354,7 @@ Fresh review cases may have none (O4). gtke.passages already takes any listed do
 lean on an empty question) is re-measured on a second family before trusting it beyond Dublin.
 A trained classifier for DECIDE may NOT be trained on our judge sets (written from Test sources; rule of
 24 Nov, thread 36229); a legal version would train on questions written from Train families' guides.
+
+**Follow-up (2 Dec, night): hybrid (NLI on statement rules, else logprob) rejected.** evals/judge_hybrid.py:
+judge40c 20 vs 22, judge40b 18 vs 18, judge40 20 vs 23 (logprob alone). Final: DECIDE = gtke.judge_lp.
+Details: findings/night_2dec_judge_findings.md.
