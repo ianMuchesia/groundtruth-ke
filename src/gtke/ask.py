@@ -89,3 +89,31 @@ def pick_direction(question, choose=None):
                            f"Question: {question}\n\nWhich end does it want? Reply as JSON. side: one word from the list above.",
                            "side", order))
     return Counter(said).most_common(1)[0][0]
+
+
+
+
+
+# ---- Parts (2 Dec): does the question need the calculator, the judge, or both? 0 qwen calls. ----
+# Judge if the claim catcher says so (SetFit, evals/train_parts.py: 25/26 and 10/10 found, 0-1 false alarms)
+# OR the way picker says 'other' (nothing to calculate: a question about the documents).
+# Measured on 120 judgement questions: catcher alone 83, catcher OR other 113 (94%).
+PARTS_MODEL = Path(os.environ.get("GTKE_PARTS_MODEL",
+                                  Path(__file__).resolve().parents[2] / "outputs" / "models" / "parts_setfit"))
+_PARTS = []
+
+
+def has_claim(question):
+    """True when the claim catcher sees a judgement part ('can I say...?', 'does that prove...?')."""
+    if not _PARTS:
+        import joblib
+        from sentence_transformers import SentenceTransformer
+        _PARTS.extend([SentenceTransformer(str(PARTS_MODEL), device="cpu"), joblib.load(PARTS_MODEL / "model_head.pkl")])
+    body, head = _PARTS
+    return bool(int(head.predict(body.encode([question]))[0]))
+
+
+def parts(question):
+    """{'way': count / mean / ... / other, 'calculate': bool, 'judge': bool}."""
+    way = pick_way(question)
+    return {"way": way, "calculate": way != "other", "judge": has_claim(question) or way == "other"}

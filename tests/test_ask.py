@@ -58,3 +58,11 @@ def test_direction_prompt_carries_the_question():
     seen = []
     ask.pick_direction("Which ward has the fewest parks?", lambda prompt, field, options: seen.append(prompt) or "low")
     assert len(seen) == 3 and all("Which ward has the fewest parks?" in p for p in seen)
+    
+    
+@pytest.mark.skipif(not ask.PARTS_MODEL.exists() or not ask.WAY_MODEL.exists(), reason="models not downloaded")
+def test_parts_router():
+    # a check that loading works, not a score: the scores are in evals/train_parts.py
+    assert ask.parts("How many stumps are on Griffith Avenue?") == {"way": "count", "calculate": True, "judge": False}
+    p = ask.parts("Can I tell the council that the inspection costs are real prices?")
+    assert p["judge"]
