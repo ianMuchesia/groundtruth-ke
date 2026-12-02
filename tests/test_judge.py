@@ -64,3 +64,12 @@ def test_think_reaches_only_the_decide_calls():
         return {"passages": [1]} if "passages" in schema["properties"] else {"verdict": "no"}
     judge.judge("Is it a census?", PS, ask=ask, think=True)
     assert seen_think == [False, True, True]                     # FIND without thinking, both DECIDE with it
+    
+    
+    
+def test_two_options_yes_no_both_orders():
+    ask, seen = fake([{"passages": [1]}, {"verdict": "no"}, {"verdict": "no"}])
+    got = judge.judge("Can we say it is a census?", PS, ask=ask, two=True)
+    assert got["verdict"] == "no" and got["sure"]
+    assert "cannot_tell" not in seen[1] and "cannot_tell" not in seen[2]
+    assert seen[1].index("yes ") < seen[1].index("no ") and seen[2].index("no ") < seen[2].index("yes ")
