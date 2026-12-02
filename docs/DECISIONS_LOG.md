@@ -321,3 +321,36 @@ the passages; file logs checked; sets live in outputs/, not in git):
 - Time box reached: we move on to joining the path. Next judge ideas, only if time allows:
   think (background run), and DECIDE as a comparison ("rule says" vs "they did": same or different?).
 - judge40c has now been looked at; a later final check needs a fresh set (judge40d).
+
+**Follow-up to DL-007 (2 Dec, late): claim rewrite + NLI tested, rejected.** evals/judge_nli.py, threshold 0.5
+fixed before the run, cross-encoder/nli-deberta-v3-base. STRICT on judge40c: gold A/B 12/30, found A/B 13/30;
+judge40b: gold 16, found 10-11; judge40: gold 15, found 12. All below v3.2 reason (19/30 on judge40c).
+Why it fails: (1) most rules are procedures ("average only records with a supplied band") and the claims are
+about deeds ("the script skips rows with no band"): applying a rule is not entailment, so NLI says neutral
+(E and C near 0) for most; (2) it gives confident contradictions (C 1.00) between unrelated sentences;
+(3) qwen's rewrite sometimes flips or garbles the meaning ("You do not have to credit..."). This answers the
+open question: a 3-way NLI model cannot tell a reporting restriction from a contradiction on our rules.
+**Decision:** keep FIND + DECIDE "reason". Because FIND is right 83% of the time and DECIDE is not reliable,
+the answer sentence (step 7) must always state what the found rule says, and give a firm yes / no only when
+the two DECIDE calls agree; when they do not, it reports the rule without a firm verdict.
+Not tried (later, if time): log-probability scoring of the verdicts; thinking mode in a background run.
+
+**Follow-up to DL-007 (2 Dec, night): DECIDE by calibrated log-probability.** evals/judge_logprob.py (rules
+fixed before the run). qwen writes one token after "Answer:"; the odds of yes / no / unclear are averaged over
+3 option orders and divided by qwen's lean on an empty question. STRICT calibrated: judge40c 22/30 (raw 18,
+reason 19), judge40b 18/30 (raw 16), judge40 23/30 (raw 21). Calibration helped on all three sets; "no" rose.
+Cost: FIND 1 call + 3 calls of 1 generated token (cheaper than "reason").
+**Decision:** DECIDE = calibrated logprob. Firm verdict only when its probability >= 0.5; otherwise the answer
+states the found rule with both halves. Honest limit: 22 vs 19 is inside the noise of 30 items; it is chosen
+because it is at least as good, cheaper, and shows its own uncertainty. The leaderboard decides the rest.
+Full story of the night: findings/night_2dec_judge_findings.md. Idea saved there: classify each rule sentence
+once per family as statement or instruction, and use NLI only for statements.
+
+**Note (2 Dec, night): the judge must not depend on Analysis.md.** SourceManifest: Analysis.md exists for only
+5 Test families; SourceGuide for 16 Test + 3 Train; other families have metadata (.json / .xml), ReadingGuide,
+Readme, ProductNotes, a data dictionary (.pdf) and a data guide (.xlsx). Train families have no Analysis.md.
+Fresh review cases may have none (O4). gtke.passages already takes any listed documents, but reads only
+.md / .txt / .json today: .xml, .xlsx and .pdf guides are needed when we reach those families. LEAN (qwen's
+lean on an empty question) is re-measured on a second family before trusting it beyond Dublin.
+A trained classifier for DECIDE may NOT be trained on our judge sets (written from Test sources; rule of
+24 Nov, thread 36229); a legal version would train on questions written from Train families' guides.

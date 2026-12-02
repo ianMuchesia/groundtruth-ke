@@ -23,3 +23,14 @@ def choose(prompt, field, options):
     """qwen picks ONE of options. The JSON schema makes any other reply impossible."""
     form = {"type": "object", "properties": {field: {"type": "string", "enum": list(options)}}, "required": [field]}
     return ask_json(prompt, form)[field]
+
+
+
+def top_tokens(prompt, n=20):
+    """qwen writes ONE token, with no JSON schema (a schema would bend the odds).
+    Returns its top n choices for that token as [(token, logprob)]. 1 call, 1 generated token."""
+    body = {"model": MODEL, "prompt": prompt, "stream": False, "think": False, "logprobs": True, "top_logprobs": n,
+            "options": {"temperature": 0, "seed": 0, "num_predict": 1, "num_ctx": 8192}}
+    req = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    reply = json.loads(urllib.request.urlopen(req, timeout=600).read())
+    return [(t["token"], t["logprob"]) for t in (reply.get("logprobs") or [{}])[0].get("top_logprobs", [])]
