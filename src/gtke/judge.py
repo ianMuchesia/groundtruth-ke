@@ -1,26 +1,27 @@
-"""Judgement parts (architecture D4): is what the question wants to say supported by the documents?
+"""Judgement parts (architecture D4), version 2 (2 Dec).
 
 qwen gets the question, the facts code computed, and the family's numbered passages (gtke.passages).
-It returns a verdict and the numbers of 1 to 3 passages. Asked 3 times with the verdicts in a different
-order (W3, 3 calls); the verdict 2 of 3 agree on is kept. Code then:
-  - drops passage numbers that do not exist (qwen cannot invent a source),
-  - puts passages from the question's own Source_IDs first, then guide / metadata lines
-    (O4, 17 Nov: cite the listed file for the data, and the guide line for scope or caveat).
+v1 asked "is it supported?" with 4 verdicts and got 22/40: qwen almost never said 'partly', and it read
+"we do X, ok?" questions the wrong way. v2:
+  - asks for the ANSWER to the question: yes / no / cannot_tell,
+  - 'partly' is a separate box: caveat = true when the answer needs a 'but' that a passage states,
+  - a yes / no vote that cites no passage counts half (an answer with no proof is weak).
+Asked 3 times, each verdict in each position once (W3, 3 calls). Code then:
+  - ignores a broken reply (no verdict), and drops passage numbers that do not exist,
+  - puts passages from the question's own Source_IDs first, then guide / metadata lines (O4, 17 Nov).
 """
 
-from collections import Counter
+from collections import defaultdict
 
 from gtke import llm
 from gtke.passages import numbered
 
 VERDICTS = {
-    "yes": "the documents and facts support it",
-    "no": "the documents show it is wrong, or outside what the data covers",
-    "partly": "true only in part, or only with a caveat that must be said",
-    "cannot_tell": "the documents and facts do not say",
+    "yes": "the passages say yes: it is right, allowed or true",
+    "no": "the passages say no: it is wrong, not allowed, or outside what the data covers",
+    "cannot_tell": "the passages and facts do not answer it",
 }
-ORDERS = [("yes", "no", "partly", "cannot_tell"), ("cannot_tell", "partly", "no", "yes"),
-          ("no", "yes", "cannot_tell", "partly")]
+ORDERS = [("yes", "no", "cannot_tell"), ("cannot_tell", "yes", "no"), ("no", "cannot_tell", "yes")]
 
 
 def _prompt(question, ps, facts, order):
@@ -29,31 +30,43 @@ def _prompt(question, ps, facts, order):
     return (f"Numbered passages from the documents of a dataset:\n{numbered(ps)}\n\n"
             f"Facts computed from the data:\n{fact_lines}\n\n"
             f"Question: {question}\n\n"
-            f"Is what the question asks about supported?\n{menu}\n\n"
-            "Reply as JSON. verdict: one word from the list above. "
-            "passages: the numbers of the 1 to 3 passages your verdict rests on.")
+            f"Answer the question the way the passages and facts answer it.\n{menu}\n\n"
+            "Reply as JSON.\n"
+            "verdict: one word from the list above.\n"
+            "caveat: true if the answer needs a 'but' that a passage states (a limit, a condition or a scope note), "
+            "else false.\n"
+            "passages: the numbers of the 1 to 3 passages that show the answer.")
 
 
 def _schema(order):
     return {"type": "object",
             "properties": {"verdict": {"type": "string", "enum": list(order)},
+                           "caveat": {"type": "boolean"},
                            "passages": {"type": "array", "items": {"type": "integer"}}},
-            "required": ["verdict", "passages"]}
+            "required": ["verdict", "caveat", "passages"]}
 
 
 def judge(question, ps, facts=(), listed=(), ask=None):
-    """{'verdict': ..., 'sure': True/False, 'passages': [passage dicts]}.
+    """{'verdict': yes/no/cannot_tell, 'caveat': bool, 'sure': bool, 'passages': [passage dicts]}.
     listed: the question's Source_IDs, e.g. ['SRC_a9426f7d7b10']. ask: the qwen door; tests pass a fake."""
     ask = ask or llm.ask_json
     valid = {p["n"]: p for p in ps}
     votes = []
     for order in ORDERS:
         reply = ask(_prompt(question, ps, facts, order), _schema(order))
+        if reply.get("verdict") not in VERDICTS:
+            continue                                            # a broken reply is not a vote
         nums = [n for n in reply.get("passages", []) if isinstance(n, int) and n in valid][:3]
-        votes.append((reply.get("verdict"), nums))
-    verdict, n_agree = Counter(v for v, _ in votes).most_common(1)[0]
-    if n_agree < 2:
-        verdict = votes[0][0]
-    cited = sorted({n for v, ns in votes if v == verdict for n in ns},
+        votes.append((reply["verdict"], bool(reply.get("caveat")), nums))
+    if not votes:
+        return {"verdict": "cannot_tell", "caveat": False, "sure": False, "passages": []}
+    weight = defaultdict(float)
+    for v, _, nums in votes:
+        weight[v] += 1 if (nums or v == "cannot_tell") else 0.5
+    has_proof = {v: any(ns for vv, _, ns in votes if vv == v) for v in weight}
+    verdict = max(weight, key=lambda v: (weight[v], has_proof[v]))    # a tie goes to the verdict with proof
+    mine = [x for x in votes if x[0] == verdict]
+    caveat = sum(c for _, c, _ in mine) * 2 > len(mine)
+    cited = sorted({n for _, _, ns in mine for n in ns},
                    key=lambda n: (valid[n]["source"][:16] not in listed, n))
-    return {"verdict": verdict, "sure": n_agree >= 2, "passages": [valid[n] for n in cited]}
+    return {"verdict": verdict, "caveat": caveat, "sure": weight[verdict] >= 2, "passages": [valid[n] for n in cited]}
