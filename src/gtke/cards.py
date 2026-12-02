@@ -62,6 +62,11 @@ def check(card, sources=SOURCES):
             for col in cols:
                 if file not in card["files"] or col not in card["files"][file].get("columns", {}):
                     problems.append(f"same idea '{idea}': {file} / {col} is not described on the card")
+                    
+                    
+    for name in card.get("documents", []):
+        if not (Path(sources) / name).exists():
+            problems.append(f"document {name} is not in {sources}")
     return problems
 
 

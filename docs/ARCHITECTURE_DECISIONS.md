@@ -189,7 +189,7 @@ Settings can be filled in two ways, behind one interface:
 
 **Rejected.** Letting the compose step improvise the judgement from the question alone.
 
-**Would change it.** If O4 says pack files outside a question's Source_IDs may not be used, retrieval is limited to listed IDs.
+**O4 answered (17 Nov):** guides outside Source_IDs may be used. Citation rule: cite the question's listed file for the data, and also the guide or metadata line when it holds the scope, definition, unit or caveat the answer depends on.
 
 **Test.** Train has two examples (the `[z]` case and the "estimate, not observed" case). More are written on Train packs. Measure verdict accuracy and whether the cited passage really supports the reason.
 
@@ -371,7 +371,7 @@ Order is by score share times reuse.
 | O1 | May tools and settings be designed per source family after inspecting Test sources and question wording? | **Answered 13 Nov (thread 35998): yes.** Reusable prompts/tools may be shaped by Test sources and questions; no hard-coded answers, Test ID lookups, or training/tuning on Test | D2 mode, D11 |
 | O2 | How is a case that spans domains aggregated? | Organisers | Priorities only |
 | O3 | Does the review apply the notebook's 3.00B assertion or the 3B-class allowance? Does a vision encoder count? | Organisers | D9 |
-| O4 | May a question use pack files not in its own Source_IDs, including the three unlisted guides? | Organisers | D4 |
+| O4 | May a question use pack files not in its own Source_IDs, including the three unlisted guides? | Organisers | D4 | **Answered 17 Nov (thread 36088) and 13 Nov (thread 35998 #4):** yes, guides may be read and cited; Source_IDs are the main sources. Cite the listed file for the data, and the guide / metadata line that holds the scope, definition, unit or caveat (see OPEN_QUESTIONS.md) |
 | O5 | Does the permissive-licence rule cover tools we call (GEOS, Poppler)? May ODbL-derived indexes be committed? | Organisers | D13 |
 | O6 | Wall-clock limit and internet access in the review container? | **Answered 13 Nov (thread 35998):** time limit is based on the token budget; no internet except package install | D10 |
 | O7 | Must development-only test data of the same format be proposed by 30 Nov? | Organisers | Section 7 |

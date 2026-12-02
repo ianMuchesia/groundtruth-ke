@@ -289,3 +289,10 @@ Changes to the decision above:
 | **worst case** | **11 (cap 12)** |
 
 **Still open:** ignore_case test questions (1 Dec); which column (steps 3/4, by 3 Dec).
+
+**Follow-up to DL-005 (2 Dec): the "card hidden" check.** O4's answer (17 Nov) says fresh review cases may use
+different records or datasets, so every Dublin result must also be tried WITHOUT its hand-made card.
+On the 4 Dec review, run Dublin with the card hidden and list what breaks. Fallbacks today: filter_columns -> all
+columns (built). Still card-only: column descriptions, bands, same-idea columns, documents list, row_key.
+Cheap ones first (documents from Source_IDs + pack guides, row_key = the all-unique column), then the ones that
+need qwen reading the guide (bands, which column).
