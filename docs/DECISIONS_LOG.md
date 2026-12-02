@@ -296,3 +296,28 @@ On the 4 Dec review, run Dublin with the card hidden and list what breaks. Fallb
 columns (built). Still card-only: column descriptions, bands, same-idea columns, documents list, row_key.
 Cheap ones first (documents from Source_IDs + pack guides, row_key = the all-unique column), then the ones that
 need qwen reading the guide (bands, which column).
+
+## DL-007 (2 Dec 2026): Judge = FIND, then DECIDE with written reasoning (v3.2, style "reason")
+
+**Problem.** 20 of 36 Dublin questions have a judgement part. qwen must say yes / no / cannot_tell and
+point to the rule (numbered passages from Analysis.md, SourceGuide.md and the two metadata records).
+
+**Measured** (evals/judge_colab.py; 3 sets of 40 made-up questions, each by a fresh helper that opened only
+the passages; file logs checked; sets live in outputs/, not in git):
+
+| Version | Set | Verdicts | Passages |
+|---|---|---|---|
+| v1 one call, 4 verdicts + passages | judge40 | 22/40 | 26/30 |
+| v2 one call, verdict + caveat + passages | judge40b (fresh) | 24/40 | 11/30 |
+| v3 FIND call, then 2 DECIDE calls, plain | judge40c (fresh) | strict 16-17/30, SURE 13/30 | **25/30** |
+| v3.2 yesno (DECIDE: yes / no only) | judge40c | strict 6/30 (32 of 40 disagree: picks the first option) | 25/30 |
+| **v3.2 reason** (writes the rule and the deed before the verdict) | judge40c | **strict 19/30**, only 5 disagree | 25/30 |
+| v3.2 think (thinking mode) | judge40c | not finished (30-45 min on a T4); run later in the background | |
+
+**Decision.**
+- FIND as its own call works (83% on a fresh set): kept.
+- DECIDE uses style **reason** for now: steady, almost free. Not yet at the 21/30 pass mark.
+- Known weakness: qwen agrees with confident claims ("...that's allowed, correct?"): "no" is 2/10.
+- Time box reached: we move on to joining the path. Next judge ideas, only if time allows:
+  think (background run), and DECIDE as a comparison ("rule says" vs "they did": same or different?).
+- judge40c has now been looked at; a later final check needs a fresh set (judge40d).
