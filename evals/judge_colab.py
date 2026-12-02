@@ -1,18 +1,21 @@
-"""Piece 3 (2 Dec): qwen as the judge for judgement parts (gtke.judge, W3 = 3 calls), on 40 made-up Dublin questions.
+"""Judge test (gtke.judge) on made-up Dublin judgement questions. Runs on a GPU (Colab / Kaggle).
 
-Questions: outputs/judge40.json, written by a fresh helper that opened ONLY the numbered Dublin passages
-(no Test questions; its file log is checked). Passages: outputs/dublin_passages.json (gtke.passages on the card).
-Both are made from competition files, so they are NOT in git: they come from Drive (see evals/README.md).
-Rules written before the run (v1, 2 Dec: 22/40 verdicts, 26/30 passages):
-  - verdict right = qwen's 2-of-3 verdict equals the label. Baseline: always one verdict = 10/40.
-  v2 (judge v2: verdicts yes / no / cannot_tell + a caveat box), rules written before the v2 run:
-  - label yes, no, cannot_tell: right when the verdict equals it (caveat not scored).
-  - label partly: right when the verdict is yes or no AND caveat is true.
-  - judge40.json is the set v2 was designed on, so its score is flattered; the final check is a fresh set
-    (outputs/judge40b.json, another fresh helper): python evals/judge_colab.py judge40b.json
-  - passage hit (yes / no / partly only) = at least one labelled passage among the cited ones.
-  - pass mark: 28/40 (70%) verdicts AND passage hit on 70% of the 30 that have passages.
-Colab:  python evals/judge_colab.py
+Questions: outputs/judge40.json, judge40b.json, judge40c.json, each written by a fresh helper that opened ONLY
+the numbered Dublin passages (and earlier batches); file logs checked. Passages: outputs/dublin_passages.json.
+All are made from competition files, so they are NOT in git: they come from Drive / a private Kaggle dataset.
+
+History (2 Dec):
+  v1  one call, 4 verdicts + passages:                       judge40 22/40 verdicts, 26/30 passages
+  v2  one call, verdict + caveat + passages:                  judge40 29/40, 19/30;  judge40b 24/40, 11/30
+  v3  call 1 finds 3 passages, calls 2-3 decide from only those (one job per call).
+Rules for v3, written before the v3 run:
+  - passage hit = at least one labelled passage among call 1's picks (labels yes / no / partly).
+  - verdict, strict = on the 30 yes / no / cannot_tell labels, the verdict equals the label.
+  - verdict, partly = label partly counts right when the verdict is yes or no (v3 has no caveat box; the
+    answer sentence carries the 'but'). Reported apart, never mixed into the strict score.
+  - pass mark on judge40c (never seen before the run): strict 21/30 (70%) and passage hit 21/30.
+  - judge40 and judge40b were looked at while designing v3: their scores are flattered.
+Run:  python evals/judge_colab.py judge40c.json
 """
 import json
 import sys
@@ -23,16 +26,9 @@ import lab
 sys.path.insert(0, str(lab.ROOT / "src"))
 from gtke import judge  # noqa: E402
 
+FILE = sys.argv[1] if len(sys.argv) > 1 else "judge40c.json"
 ps = json.loads((lab.ROOT / "outputs" / "dublin_passages.json").read_text(encoding="utf-8"))
-FILE = sys.argv[1] if len(sys.argv) > 1 else "judge40.json"
 items = json.loads((lab.ROOT / "outputs" / FILE).read_text(encoding="utf-8"))
-LABELS = ("yes", "no", "partly", "cannot_tell")
-
-
-def right(label, got):
-    if label == "partly":
-        return got["verdict"] in ("yes", "no") and got["caveat"]
-    return got["verdict"] == label
 
 
 def ask(prompt, schema):
@@ -42,21 +38,25 @@ def ask(prompt, schema):
 rows = []
 for it in items:
     got = judge.judge(it["q"], ps, facts=it.get("facts", []), ask=ask)
-    cited = [p["n"] for p in got["passages"]]
-    hit = bool(set(cited) & set(it["passages"])) if it["verdict"] != "cannot_tell" else None
-    rows.append((it, got, right(it["verdict"], got), cited, hit))
+    picked = [p["n"] for p in got["passages"]]
+    hit = bool(set(picked) & set(it["passages"])) if it["verdict"] != "cannot_tell" else None
+    ok = got["verdict"] in ("yes", "no") if it["verdict"] == "partly" else got["verdict"] == it["verdict"]
+    rows.append((it, got, ok, picked, hit))
 
+print(f"file {FILE}, judge version {judge.VERSION}")
 print(f"{'label':12}{'right':>8}{'passage hit':>14}")
-for lab_ in LABELS:
+for lab_ in ("yes", "no", "cannot_tell", "partly"):
     mine = [r for r in rows if r[0]["verdict"] == lab_]
     hits = [r[4] for r in mine if r[4] is not None]
     print(f"{lab_:12}{sum(r[2] for r in mine):>5}/{len(mine):<2}" + (f"{sum(hits):>11}/{len(hits)}" if hits else ""))
+strict = [r for r in rows if r[0]["verdict"] != "partly"]
 hits = [r[4] for r in rows if r[4] is not None]
-print(f"{'ALL':12}{sum(r[2] for r in rows):>5}/{len(rows):<2}{sum(hits):>11}/{len(hits)}")
-print(f"not sure: {sum(not r[1]['sure'] for r in rows)}")
-print("qwen said:", dict(Counter((r[1]["verdict"], r[1]["caveat"]) for r in rows)))
+print(f"{'STRICT':12}{sum(r[2] for r in strict):>5}/{len(strict):<2}   (yes / no / cannot_tell only)")
+print(f"{'PASSAGES':12}{sum(hits):>5}/{len(hits):<2}")
+print(f"not sure (the two decide calls disagreed): {sum(not r[1]['sure'] for r in rows)}")
+print("qwen said:", dict(Counter(r[1]["verdict"] for r in rows)))
 print("\nmistakes:")
-for it, got, ok, cited, hit in rows:
+for it, got, ok, picked, hit in rows:
     if not ok or hit is False:
-        said = got["verdict"] + (" +caveat" if got["caveat"] else "")
-        print(f"  want {it['verdict']:11} got {said:19} cited {cited} (label {it['passages']}) {it['q']}")
+        print(f"  want {it['verdict']:11} got {got['verdict']:11}{'' if got['sure'] else ' (not sure)':11}"
+              f" found {picked} (label {it['passages']}) {it['q']}")
