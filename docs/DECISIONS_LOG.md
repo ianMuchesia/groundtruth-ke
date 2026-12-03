@@ -358,3 +358,29 @@ A trained classifier for DECIDE may NOT be trained on our judge sets (written fr
 **Follow-up (2 Dec, night): hybrid (NLI on statement rules, else logprob) rejected.** evals/judge_hybrid.py:
 judge40c 20 vs 22, judge40b 18 vs 18, judge40 20 vs 23 (logprob alone). Final: DECIDE = gtke.judge_lp.
 Details: findings/night_2dec_judge_findings.md.
+
+## DL-008 (3 Dec 2026): The column to calculate on is picked by qwen from a filtered menu
+
+**Problem.** The runner must pick ONE file:column for mean / max / min / range / distinct / top group. The first
+real dry run picked DCC Street for a "max" (no numbers), so nothing was computed.
+
+**Fix 1 (code).** For number ways the menu shows only columns that hold numbers or are bands on the card
+(gtke.run.numeric). **Fix 2 (code).** compose makes no qwen call when there are no facts and no rules.
+
+**Measured** (evals/column_colab.py; questions by fresh helpers that opened only the card; rules fixed before
+the run on the fresh set):
+
+| Method | columns40 (seen) | **columns40b (fresh, decides)** |
+|---|---|---|
+| qwen, closed menu (1 call) | 31 (numbers 19, groups 12) | **34 (20, 14)** |
+| qwen + file hint (card words) | 33 | 34 |
+| ms-marco-MiniLM reranker (0 calls) | 27 | 24 |
+| split: qwen for numbers, reranker for groups | 34 | 31 |
+| bge-reranker-base | 20 | (dropped) |
+
+**Decision.** qwen alone, no file hint (tie with the hint; simpler; the hint is a word list). This is what
+gtke.run already does. Lesson: the reranker's lead on group questions in the seen set (15 vs 12) vanished on the
+fresh set (11 vs 14): a 40-question set can mislead; decide on unseen questions.
+**Known weak spot:** group questions with similar-sounding columns (Condition vs Area, Site_name vs Location).
+**Possible later:** drop ID-like columns (nearly all values different) from group menus; a finder false find
+can narrow the menu to the wrong file (one question in columns40).
