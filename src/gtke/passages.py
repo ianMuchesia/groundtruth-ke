@@ -37,7 +37,8 @@ def passages(card, sources=cards.SOURCES):
     out = []
     for name in card.get("documents", []):
         path = Path(sources) / name
-        out += [(name, w, t) for w, t in (_meta if name.endswith(".json") else _text)(path)]
+        out += [(name, w, t) for w, t in (_meta if name.endswith(".json") else _text)(path)
+                if name.endswith(".json") or len(t.split()) >= 4 or t.rstrip().endswith((".", ";"))]   # no headings
     return [{"n": i, "source": s, "where": w, "text": t} for i, (s, w, t) in enumerate(out, 1)]
 
 

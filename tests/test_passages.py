@@ -16,9 +16,9 @@ def make(tmp_path):
 
 def test_sentences_get_numbers_and_lines(tmp_path):
     ps = make(tmp_path)
-    # a break needs a capital letter after it, so 'census; count' stays one passage
-    assert [p["text"] for p in ps[:3]] == ["Rules", "The files are historic.", "They are not a census; count records."]
-    assert ps[1]["where"] == "line 3" and ps[1]["source"] == "SRC_000000000001__Guide.md"
+    # headings ('Rules') are dropped; a break needs a capital letter after it, so 'census; count' stays one passage
+    assert [p["text"] for p in ps[:2]] == ["The files are historic.", "They are not a census; count records."]
+    assert ps[0]["where"] == "line 3" and ps[0]["source"] == "SRC_000000000001__Guide.md"
     assert [p["n"] for p in ps] == list(range(1, len(ps) + 1))
 
 
@@ -29,4 +29,4 @@ def test_metadata_keeps_text_fields_not_machine_ones(tmp_path):
 
 
 def test_numbered_view(tmp_path):
-    assert passages.numbered(make(tmp_path)[:2]) == "[1] Rules\n[2] The files are historic."
+    assert passages.numbered(make(tmp_path)[:2]) == "[1] The files are historic.\n[2] They are not a census; count records."

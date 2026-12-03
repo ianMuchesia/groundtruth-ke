@@ -167,12 +167,12 @@ def judgement_sentence(j):
     """The judgement part, written by code from the judge's verdict and the rule it found (DL-007, DL-009)."""
     if not j or not j["passages"]:
         return "The supplied documents do not establish this."
-    rule = j["passages"][0]["text"].rstrip(".")
+    rule = " ".join(f"\"{p['text'].rstrip('.')}.\"" for p in j["passages"][:2])     # top 2 rules: FIND's first pick can miss
     if j["sure"] and j["verdict"] == "yes":
-        return f"Yes: the documentation states: \"{rule}.\""
+        return f"Yes: the documentation states: {rule}"
     if j["sure"] and j["verdict"] == "no":
-        return f"No: the documentation states: \"{rule}.\""
-    return f"The documentation states: \"{rule}.\""
+        return f"No: the documentation states: {rule}"
+    return f"The documentation states: {rule}"
 
 
 def answer_row_d(row, card, ask_json=None, top_tokens=None):
