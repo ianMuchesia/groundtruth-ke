@@ -12,6 +12,7 @@ import argparse
 import csv
 import json
 import traceback
+from decimal import Decimal
 import re
 from pathlib import Path
 
@@ -112,8 +113,15 @@ def calculate(question, card, way, guard):
     if way == "count":
         out = []
         for f in files:
-            fact = count_rows(finder._records(f), by_file.get(f, []))
-            out.append(_fact(fact, f"{fmt(fact.value)} records" + (f" where {fact.where}" if by_file.get(f) else " in total")))
+            rec, conds = finder._records(f), by_file.get(f, [])
+            fact = count_rows(rec, conds)
+            if conds:
+                total = count_rows(rec, []).value
+                share = f" ({fmt(Decimal(fact.value) * 100 / total)}% of all records)" if total else ""
+                claim = f"{fmt(fact.value)} records where {fact.where}, out of {fmt(total)} records in total{share}"
+            else:
+                claim = f"{fmt(fact.value)} records in total"
+            out.append(_fact(fact, claim))
         return out
     number_way = way not in ("distinct", "top_group")
     file, col = choose_column(question, card, files, guard, "numbers" if number_way else "values",
