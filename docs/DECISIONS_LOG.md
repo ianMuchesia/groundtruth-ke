@@ -384,3 +384,34 @@ fresh set (11 vs 14): a 40-question set can mislead; decide on unseen questions.
 **Known weak spot:** group questions with similar-sounding columns (Condition vs Area, Site_name vs Location).
 **Possible later:** drop ID-like columns (nearly all values different) from group menus; a finder false find
 can narrow the menu to the wrong file (one question in columns40).
+
+## DL-009 (3 Dec 2026): Plan D: code answers every part; qwen only writes judgement; families by score per hour
+
+**Why.** Submission 2 (Dublin only, 36 answered) scored 0. The answers sat under the right IDs, but most
+Dublin questions ask 2-4 things and the path answered one (or none), and qwen attached a true number to the
+wrong words (total rows reported as "Street null"). Leaders score 0.89-0.97 with <= 3B models, which points to
+code doing nearly all the work. Two attempts to let qwen split questions failed (divide.py, 25 Nov: one piece
+for 56 of 60; split_colab.py, 3 Dec: 15/40 exact, single words as parts). Case-level weights (gtke.scoring):
+tree families ~22%, PLOS 7.0%, Victoria GTFS 6.5%, SNCF 4.1% for 5 questions.
+
+**Decision.**
+1. Every sub-ask of a question is found by CODE: column names from the card, cue phrases for the operation
+   (how many / distinct / mean / maximum / percentage / record ...), values from the finder, numbers from the
+   question as parameters. Each sub-ask becomes a typed operation on the shared table engine (records.py +
+   record_ops.py: count, nulls, blanks, one_of, starts_with, greater, distinct, mean, max with rows, lookup...).
+2. Facts are TYPED (metric, column, filter, value, unit, evidence) and the numeric sentences are RENDERED BY
+   CODE. qwen never writes a number. qwen only answers judgement parts (judge_lp), citing a document sentence.
+3. Documented family rules go on the card (height bands, named screens such as Analysis.md's screening rules,
+   optimisation scenarios), never in code.
+4. Order of work by score per engineering hour: tree families (Dublin first, it has the tools), then SNCF,
+   Victoria GTFS, PLOS, the other tables. Submit every day; the leaderboard is the real evaluation.
+5. Splitter and planner experiments stop (kept in the log as rejected).
+
+**Compliance line (thread 35998 #1; O1).** Allowed: operations that compute from the sources at run time with
+parameters taken from the question (a record ID, a field name, a filter, a budget). Not allowed: anything that
+returns a stored answer string, keys on a Test ID, or fires only on one exact Test sentence. Every judgement
+sentence comes from a documentation sentence found at run time. Cue phrases are general English phrasings.
+
+**Fallback ladder.** Tree engine checked against Liverpool trees (Train, gold answers). If a submission still
+scores ~0: stop adding families and check the computation against the Train answers. If cue parsing misses many
+sub-asks on a fresh made-up set: try qwen-written pandas over the card (plan B) for 2 hours.
