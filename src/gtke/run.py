@@ -1,0 +1,170 @@
+"""The runner: one Test row in -> one answer + evidence out. The whole path (3 Dec).
+
+  family (Source_IDs -> card) -> parts (calculate? judge?) -> finder (conditions) -> which column (1 qwen call,
+  closed menu of the card's columns) -> calculator -> judge (judge_lp: FIND + 3 one-token calls) -> compose
+  (qwen writes, code checks every number) -> evidence by code.
+Every qwen call goes through Guard: at most 12 per question (Zindi allows 15), and each call is logged.
+A row that fails for any reason gets no prediction: the writer gives it the honest fallback. Never blank.
+Run:  python -m gtke.run --family dublin-tree-inventories --out outputs/submission_2.md
+"""
+
+import argparse
+import csv
+import json
+import traceback
+from pathlib import Path
+
+from gtke import ask, family, finder, judge_lp, llm, passages
+from gtke.compose import compose, fmt
+from gtke.record_ops import RecordError, band_stat, count_rows, distinct_values, number_stat, parse_number, top_group
+from gtke.submission import read_test_ids
+from gtke.writer import write_submission
+
+MAX_CALLS = 12
+
+
+class Guard:
+    """Counts the qwen calls of ONE question and refuses the 13th (budget rule: our cap 12, Zindi's 15)."""
+
+    def __init__(self, ask_json, top_tokens, limit=MAX_CALLS):
+        self.calls, self.log, self.limit = 0, [], limit
+        self._ask, self._top = ask_json, top_tokens
+
+    def _tick(self, kind):
+        if self.calls >= self.limit:
+            raise RuntimeError(f"call cap {self.limit} reached")
+        self.calls += 1
+        self.log.append(kind)
+
+    def ask(self, prompt, schema, **kw):
+        self._tick("json")
+        return self._ask(prompt, schema, **kw)
+
+    def top(self, prompt):
+        self._tick("one-token")
+        return self._top(prompt)
+
+    def choose(self, prompt, field, options):
+        form = {"type": "object", "properties": {field: {"type": "string", "enum": list(options)}}, "required": [field]}
+        return self.ask(prompt, form)[field]
+
+
+def numeric(card, file, col):
+    """True when the column is a band on the card, or at least half of its different values read as numbers."""
+    if col in card.get("bands", {}).get(file, {}):
+        return True
+    vals = finder.values(card, file, col)[:200]
+    good = 0
+    for v in vals:
+        try:
+            parse_number(str(v))
+            good += 1
+        except RecordError:
+            pass
+    return bool(vals) and good * 2 >= len(vals)
+
+
+def choose_column(question, card, files, guard, what, keep=None):
+    """'file', 'column' picked by qwen from the card's described columns (1 call; none if only one option).
+    keep(file, column) -> bool removes options that cannot work (e.g. text columns for a mean)."""
+    options = {f"{f}:{c}": d for f in files for c, d in card["files"][f].get("columns", {}).items()
+               if keep is None or keep(f, c)}
+    if not options:
+        raise ValueError(f"no column fits: {what}")
+    if len(options) == 1:
+        return next(iter(options)).split(":", 1)
+    menu = "\n".join(f"{k}  ({v})" for k, v in options.items())
+    got = guard.choose(f"Columns of the data files:\n{menu}\n\nQuestion: {question}\n\n"
+                       f"Which ONE column holds the {what} the question asks about?\n"
+                       "Reply as JSON. column: one name from the list above.", "column", list(options))
+    return got.split(":", 1)
+
+
+def _fact(fact, claim):
+    notes = ("; " + "; ".join(fact.notes)) if fact.notes else ""
+    return {"text": f"{fact.records.file}: {claim}{notes}", "evidence": fact.evidence(claim)}
+
+
+def calculate(question, card, way, guard):
+    """The facts for the number part, as [{'text', 'evidence'}]."""
+    by_file = {}
+    for c in finder.conditions(question, card):
+        by_file.setdefault(c["file"], []).append(c)
+    data_files = [f for f, info in card["files"].items() if info.get("columns")]
+    files = list(by_file) or data_files
+    if way == "count":
+        out = []
+        for f in files:
+            fact = count_rows(finder._records(f), by_file.get(f, []))
+            out.append(_fact(fact, f"{fmt(fact.value)} records" + (f" where {fact.where}" if by_file.get(f) else " in total")))
+        return out
+    number_way = way not in ("distinct", "top_group")
+    file, col = choose_column(question, card, files, guard, "numbers" if number_way else "values",
+                              keep=(lambda f, c: numeric(card, f, c)) if number_way else None)
+    rec, conds = finder._records(file), by_file.get(file, [])
+    if way == "distinct":
+        fact = distinct_values(rec, col, conds)
+        listed = f": {', '.join(fact.value)}" if len(fact.value) <= 10 else ""
+        return [_fact(fact, f"{len(fact.value)} different {col} values{listed}")]
+    if way == "top_group":
+        which = "most" if ask.pick_direction(question, guard.choose) == "high" else "fewest"
+        fact = top_group(rec, col, which, conds)
+        return [_fact(fact, f"{which} rows by {col}: {' and '.join(fact.value['groups'])}, {fmt(fact.value['count'])} rows each")]
+    band = card.get("bands", {}).get(file, {}).get(col)
+    fact = band_stat(rec, col, way, band["lower_edge"], conds) if band else number_stat(rec, col, way, conds)
+    return [_fact(fact, f"{way} of {col} = {fmt(fact.value)}")]
+
+
+def answer_row(row, card, ask_json=None, top_tokens=None):
+    """({'answer', 'evidence'}, log) for one Test row of a family that has a card."""
+    guard = Guard(ask_json or llm.ask_json, top_tokens or llm.top_tokens)
+    q = row["Question"]
+    p = ask.parts(q)
+    facts, notes = [], []
+    if p["calculate"]:
+        try:
+            facts = calculate(q, card, p["way"], guard)
+        except (RecordError, KeyError, ValueError) as e:
+            notes.append(f"calculate failed: {e}")
+    judgement = None
+    if p["judge"]:
+        judgement = judge_lp.judge_lp(q, passages.passages(card), facts=[f["text"] for f in facts],
+                                      listed=json.loads(row["Source_IDs"]), ask=guard.ask, top=guard.top)
+    question = q + (f"\n(Context: {row['Context']})" if row.get("Context") else "")
+    out = compose(question, facts, judgement, guard.ask)
+    log = {"parts": p, "facts": [f["text"] for f in facts], "notes": notes, "by": out["by"], "calls": guard.calls,
+           "call_log": guard.log, "judge": judgement and {"verdict": judgement["verdict"], "sure": judgement["sure"]}}
+    return {"answer": out["answer"], "evidence": out["evidence"]}, log
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser()
+    a.add_argument("--test", default="data/Test.csv")
+    a.add_argument("--out", default="outputs/submission.md")
+    a.add_argument("--family", default=None, help="only this card's family (others get the fallback)")
+    a.add_argument("--limit", type=int, default=0, help="stop after this many answered rows (0 = all)")
+    args = a.parse_args(argv)
+    rows = list(csv.DictReader(open(args.test, encoding="utf-8-sig")))
+    preds, logs = {}, {}
+    for r in rows:
+        card = family.card_for(r["Source_IDs"])
+        if card is None or (args.family and card["family"] != args.family):
+            continue
+        try:
+            pred, log = answer_row(r, card)
+            preds[r["ID"]] = pred
+        except Exception:
+            log = {"error": traceback.format_exc(limit=4)}
+        logs[r["ID"]] = log
+        print(f"{len(logs):>3} {r['ID'][:8]} calls {log.get('calls', '-'):>2} by {log.get('by', 'ERROR')}", flush=True)
+        if args.limit and len(logs) >= args.limit:
+            break
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).with_suffix(".log.json").write_text(json.dumps(logs, indent=1, default=str), encoding="utf-8")
+    report, fallback = write_submission(preds, read_test_ids(args.test), args.out)
+    print(f"answered {len(preds)}, errors {sum('error' in l for l in logs.values())}, "
+          f"fallback {len(fallback)}; saved {args.out}")
+
+
+if __name__ == "__main__":
+    main()
