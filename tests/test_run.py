@@ -48,3 +48,12 @@ def test_guard_stops_at_the_cap():
     g.ask("a", {})
     with pytest.raises(RuntimeError, match="call cap"):
         g.top("b")
+        
+        
+        
+def test_file_hint_keeps_the_named_file():
+    card = {"files": {"A.json": {"owner": "Dublin City Council", "date": "2024", "columns": {"x": ""}},
+                      "B.json": {"owner": "County Council", "date": "2019", "columns": {"x": ""}}}}
+    assert run.file_hint("Trees in the 2019 county survey?", card, ["A.json", "B.json"]) == ["B.json"]
+    assert run.file_hint("Trees in the Dublin City inventory?", card, ["A.json", "B.json"]) == ["A.json"]
+    assert run.file_hint("How many trees in total?", card, ["A.json", "B.json"]) == ["A.json", "B.json"]
