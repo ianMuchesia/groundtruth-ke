@@ -16,7 +16,8 @@ from decimal import Decimal
 import re
 from pathlib import Path
 
-from gtke import ask, family, finder, judge_lp, llm, passages
+from gtke import ask, asks, family, finder, judge_lp, llm, passages
+from gtke.facts import evidence as fact_evidence, render
 from gtke.compose import compose, fmt
 from gtke.record_ops import RecordError, band_stat, count_rows, distinct_values, number_stat, parse_number, top_group
 from gtke.submission import read_test_ids
@@ -162,6 +163,42 @@ def answer_row(row, card, ask_json=None, top_tokens=None):
     return {"answer": out["answer"], "evidence": out["evidence"]}, log
 
 
+def judgement_sentence(j):
+    """The judgement part, written by code from the judge's verdict and the rule it found (DL-007, DL-009)."""
+    if not j or not j["passages"]:
+        return "The supplied documents do not establish this."
+    rule = j["passages"][0]["text"].rstrip(".")
+    if j["sure"] and j["verdict"] == "yes":
+        return f"Yes: the documentation states: \"{rule}.\""
+    if j["sure"] and j["verdict"] == "no":
+        return f"No: the documentation states: \"{rule}.\""
+    return f"The documentation states: \"{rule}.\""
+
+
+def answer_row_d(row, card, ask_json=None, top_tokens=None):
+    """Plan D (DL-009): every sub-ask computed by code (asks.py), number sentences written by code, judgement by
+    judge_lp + a code-written sentence. Falls back to answer_row when the parser finds nothing at all."""
+    q = row["Question"]
+    facts, judge_texts, plog = asks.answer_parts(q, card)
+    if not facts and not judge_texts:
+        pred, log = answer_row(row, card, ask_json, top_tokens)
+        log["plan"] = "fallback"
+        return pred, log
+    guard = Guard(ask_json or llm.ask_json, top_tokens or llm.top_tokens)
+    sentences = [render(f).split(": ", 1)[-1] for f in facts]
+    lines = [fact_evidence(f) for f in facts]
+    j = None
+    if judge_texts:
+        j = judge_lp.judge_lp(" ".join(judge_texts), passages.passages(card), facts=[render(f) for f in facts],
+                              listed=json.loads(row["Source_IDs"]), ask=guard.ask, top=guard.top)
+        sentences.append(judgement_sentence(j))
+        lines += [f"{p['source'][:16]} | {p['source'][18:]}, {p['where']} | {p['text'][:150]}" for p in j["passages"]]
+    answer = " ".join(s[0].upper() + s[1:] if s else s for s in sentences)
+    log = {"plan": "d", "asks": plog, "facts": [render(f) for f in facts], "calls": guard.calls, "call_log": guard.log,
+           "by": "code", "judge": j and {"verdict": j["verdict"], "sure": j["sure"]}}
+    return {"answer": answer, "evidence": lines}, log
+
+
 def main(argv=None):
     a = argparse.ArgumentParser()
     a.add_argument("--test", default="data/Test.csv")
@@ -176,7 +213,7 @@ def main(argv=None):
         if card is None or (args.family and card["family"] != args.family):
             continue
         try:
-            pred, log = answer_row(r, card)
+            pred, log = answer_row_d(r, card)
             preds[r["ID"]] = pred
         except Exception:
             log = {"error": traceback.format_exc(limit=4)}
