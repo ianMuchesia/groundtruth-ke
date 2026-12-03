@@ -30,8 +30,8 @@ def test_count_question_end_to_end(data, monkeypatch):
     assert pred["answer"] == "There are 2 trees on Griffith Avenue." and log["by"] == "qwen"
     assert pred["evidence"][0].startswith("SRC_000000000000 | mini_trees.json")
     assert log["calls"] == 1 and "2 records" in seen[0]
-    assert log["facts"][0].startswith("mini_trees.json: mean of Height = 7.00")
-    assert log["calls"] == 1          # only one number column -> no column call, just the answer
+    assert "out of 3 records in total (66.67% of all records)" in seen[0]
+
 
 def test_mean_question_picks_a_column(data, monkeypatch):
     monkeypatch.setattr(ask, "parts", lambda q: {"way": "mean", "calculate": True, "judge": False})
@@ -41,8 +41,8 @@ def test_mean_question_picks_a_column(data, monkeypatch):
             return {"column": "mini_trees.json:Height"}
         return {"answer": "The average height on Griffith Avenue is 7.00."}
     pred, log = run.answer_row(dict(ROW, Question="Average height on Griffith Avenue?"), CARD, fake, lambda p: [])
-    assert log["facts"][0].startswith("mini_trees.json: mean of Height = 7.00") and log["calls"] == 2
-
+    assert log["facts"][0].startswith("mini_trees.json: mean of Height = 7.00")
+    assert log["calls"] == 1          # only one number column -> no column call, just the answer
 
 def test_guard_stops_at_the_cap():
     g = run.Guard(lambda p, s, **kw: {}, lambda p: [], limit=1)
