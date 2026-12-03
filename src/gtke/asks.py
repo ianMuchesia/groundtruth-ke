@@ -57,9 +57,11 @@ def columns_in(text, card, files):
     """[(file, column)] written in the text, longest names first (Act_height before Height)."""
     hits = []
     for f in files:
+        rest = text
         for c in sorted(card["files"][f].get("columns", {}), key=len, reverse=True):
-            if _col_re(c).search(text) and not any(c.lower() in h[1].lower() and _col_re(h[1]).search(text) for h in hits if h[0] == f and h[1] != c):
+            if _col_re(c).search(rest):
                 hits.append((f, c))
+                rest = _col_re(c).sub(" ", rest)        # 'Act_height' found: a later 'Height' must stand alone
     return hits
 
 
@@ -233,6 +235,8 @@ def answer_parts(question, card):
     for text, sentence_asks in pieces(question):
         piece_conds = _finder_by_file(text, card)
         op = operation(text, card, None)
+        extra_ops = ["count"] if op in ("mean", "max", "min", "range", "share", "distinct") and \
+            re.search(r"\brecord counts?\b|\bhow many\b|\bcounts?\b", text, re.I) and op != "count" else []
         judge_first = re.match(r"(?:could|would|should|can|does|do|is|are|did|has|have|was|were)\b", text, re.I) \
             and not re.search(r"\bhow many\b|\bwhat is\b|\bgive\b", text, re.I)
         if judge_first or (op is None and JUDGE.search(text)):
@@ -272,7 +276,8 @@ def answer_parts(question, card):
                     conds = background[file] + [c for c in conds if c not in background[file]]
                 todo = [conds]
                 multi = next((c for c in conds if c["op"] == "one_of" and len(c["values"]) > 1), None)
-                if op == "count" and multi and re.search(r"\beach\b|\bseparate", text, re.I):
+                if multi and re.search(r"\beach\b|\bseparate|\bcompare\b|\bwhich has\b", question, re.I) \
+                        and len({v.lower() for v in multi["values"]}) > 1:
                     rest = [c for c in conds if c is not multi]
                     todo = [rest + [dict(multi, values=[v])] for v in multi["values"]]
                     if re.search(r"\bleft\b|\bremain", question, re.I):
@@ -290,7 +295,8 @@ def answer_parts(question, card):
             for conds in todo:
                 conds = sconds + conds
                 try:
-                    facts += compute(op, text, question, card, file, conds, prev, screen)
+                    for one_op in extra_ops + [op]:
+                        facts += compute(one_op, text, question, card, file, conds, prev, screen)
                     log.append({"piece": text, "op": op, "file": file, "conds": len(conds), "ok": True})
                 except (RecordError, KeyError, ValueError, IndexError) as e:
                     log.append({"piece": text, "op": op, "file": file, "error": str(e)[:120]})

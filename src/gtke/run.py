@@ -189,7 +189,7 @@ def answer_row_d(row, card, ask_json=None, top_tokens=None):
     lines = [fact_evidence(f) for f in facts]
     j = None
     if judge_texts:
-        j = judge_lp.judge_lp(" ".join(judge_texts), passages.passages(card), facts=[render(f) for f in facts],
+        j = judge_lp.judge_lp(q, passages.passages(card), facts=[render(f) for f in facts],
                               listed=json.loads(row["Source_IDs"]), ask=guard.ask, top=guard.top)
         sentences.append(judgement_sentence(j))
         lines += [f"{p['source'][:16]} | {p['source'][18:]}, {p['where']} | {p['text'][:150]}" for p in j["passages"]]
