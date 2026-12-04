@@ -11,4 +11,4 @@ duckdb        # SQL on CSV files: counts, filters, groups (records reader)
 pandas        # hands GeoJSON / GeoPackage rows to DuckDB
 sentence-transformers  # the way picker's MiniLM (DL-006)
 scikit-learn           # the way picker's head (DL-006)
-
+pypdf         # PDF guides and dictionaries for the judge's passages
