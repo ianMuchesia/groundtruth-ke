@@ -135,7 +135,10 @@ def answer(row, man, guides, facts=(), ask=None):
     ids = json.loads(row["Source_IDs"])
     extra = [g for g in guides.get(row.get("Case_ID", ""), []) if g not in ids]
     excerpts = top_chunks(row["Question"] + " " + row.get("Context", ""), chunks_for(ids + extra, man))
-    reply = ask(prompt(row, excerpts, facts), ANSWER, num=450)
+    try:
+        reply = ask(prompt(row, excerpts, facts), ANSWER, num=450)
+    except ValueError:                             # reply cut off mid-JSON: one retry with more room (2 calls total)
+        reply = ask(prompt(row, excerpts, facts), ANSWER, num=900)
     text = " ".join(str(reply.get("answer", "")).split())
     ev = clean_evidence(reply.get("evidence"), set(ids + extra))
     if not ev and excerpts:                       # cite at least the excerpt the question is closest to
@@ -169,7 +172,7 @@ def main(argv=None):
     out_path = Path(args.out)
     done = json.loads(out_path.read_text()) if out_path.exists() else {}       # resume after a stop
     for i, r in enumerate(rows, 1):
-        if r["ID"] in done:
+        if r["ID"] in done and "error" not in done[r["ID"]]:
             continue
         try:
             done[r["ID"]] = answer(r, man, guides)
