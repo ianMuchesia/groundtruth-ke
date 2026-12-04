@@ -63,8 +63,8 @@ S4 plan D: Dublin 36 + Montréal 24 + Zürich 32; every part by code, rule quote
 | Family | Answered | Facts by code | Judged | Max qwen calls |
 |---|---|---|---|---|
 | Dublin | 36 | 65 | 23 | 4 |
-| Montréal | 24 (some honest "not analysed") | 14 | 19 | 5 |
-| Zürich | 32 (13 honest "not analysed": geometry, ID prefixes) | 16 | 20 | 9 |
+| Montréal | 24 (1 honest "not analysed") | 14 | 19 | 5 |
+| Zürich | 32 (12 honest "not analysed": geometry, ID prefixes) | 16 | 20 | 9 |
 
 - New since submission 3: Montréal and Zürich cards; operations for column pairs, <= 0, splits, complete pairs,
   thresholds; pypdf (Montréal dictionary read by the judge).
