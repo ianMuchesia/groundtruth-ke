@@ -99,17 +99,26 @@ def phrase_conditions(text, card, file):
             continue
         if re.search(rf"{cl}\s+(?:recorded\s+as\s+|is\s+|are\s+|set\s+to\s+)?null|null\s+{cl}", low):
             out.append({"column": c, "op": "null"})
-        elif re.search(rf"(?:nonblank|non-blank|recorded|with an?)\s+(?:\w+\s+)?{cl}|{cl}\s+(?:text\s+)?(?:is\s+)?(?:nonblank|non-blank)", low):
+        elif re.search(rf"(?:nonblank|non-blank|recorded|known|with an?)\s+(?:\w+\s+)?{cl}|{cl}\s+(?:text\s+)?(?:is\s+)?(?:nonblank|non-blank|known)", low):
             out.append({"column": c, "op": "not_empty"})
         elif re.search(rf"(?:blank|empty|missing|no)\s+{cl}|{cl}\s+(?:text\s+|values?\s+)?(?:is\s+|are\s+)?(?:blank|empty|missing)|no\s+{cl}\s+value", low):
             out.append({"column": c, "op": "empty"})
 
+        t = re.search(rf"{cl}\s+(?:of\s+|in\s+)?(\d{{1,4}})\s+or\s+(?:later|more|after|above)|{cl}\s+(?:of\s+)?at least\s+(\d+)", low)
+        if t:
+            out.append({"column": c, "op": "greater", "value": str(int(t.group(1) or t.group(2)) - 1), "threshold": True})
         m = re.search(rf"{cl}\s*(=|>|<)\s*(-?\d+(?:\.\d+)?)|{cl}\s+code\s+(\d+)", low)
         if m:
             op = {"=": "equals", ">": "greater", "<": "less"}.get(m.group(1), "equals")
             out.append({"column": c, "op": op, "value": m.group(2) or m.group(3)})
         elif re.search(rf"strictly positive|positive\s+{cl}|{cl}\s+values?\s+above\s+zero", low):
             out.append({"column": c, "op": "greater", "value": "0"})
+    yr = re.search(r"\b(?:in|from)\s+(\d{4})\s+or\s+later\b", low)
+    if yr and not any(o.get("threshold") for o in out):
+        year_cols = [c for c in card["files"][file].get("columns", {})
+                     if any("year" in n.lower() or "jahr" in n.lower() for n in names_of(card, file, c))]
+        if year_cols:
+            out.append({"column": year_cols[0], "op": "greater", "value": str(int(yr.group(1)) - 1), "threshold": True})
     cue = re.search(r"at or below zero|zero or negative|zero or less|non-?positive|<=\s*0\b", low)
     if cue:                                   # "<= 0" belongs to the column named just before the phrase
         before = [(m.start(), c) for c in card["files"][file].get("columns", {}) for n in names_of(card, file, c)
@@ -151,7 +160,7 @@ def operation(text, card, file):
         return "max"
     if re.search(r"\bminimum\b|\bmin\b|\blowest\b|\bsmallest\b", low):
         return "min"
-    if re.search(r"\bthe most\b|\bmost records\b", low):
+    if re.search(r"\bthe most\b|\bmost records\b|\bmost common\b|\bmost frequent\b", low):
         return "group"
     if re.search(r"\bsplit\b|\bbreakdown\b|\bby counting\b|\bper value\b", low):
         return "split"
@@ -178,6 +187,9 @@ def compute(op, text, question, card, file, conds, prev_conds, screen):
                 rows, _ = rows_where(rec, both)
                 out.append(_fact("count", rec, "", both, len(rows), rows, screen))
             return out
+        if not conds and not re.search(r"how many (?:\w+\s+)?(?:rows|records|entries|measurements|features)\b"
+                                       r"|\bin total\b|\btotals?\b|\bare there\b|\bdo we have\b", text, re.I):
+            raise RecordError("a count with no condition was not asked for (skipped)")
         rows, notes = rows_where(rec, conds)
         return [_fact("count", rec, "", conds, len(rows), rows, screen)]
     if op in ("distinct", "duplicates") and multi:
@@ -213,6 +225,9 @@ def compute(op, text, question, card, file, conds, prev_conds, screen):
             base, words = [{"column": col, "op": "not_empty"}], f"records with a non-blank {col}"
         elif re.search(r"\bwithin\b|\bof those\b|\bamong\b|\bthat group\b", text.lower()) and prev_conds:
             base, words = prev_conds, where_words(prev_conds) or "the group above"
+        elif any(c.get("threshold") for c in conds):
+            base = [c for c in conds if not c.get("threshold")]
+            words = where_words(base) or f"all {file} records"
         else:
             base, words = [], f"all {file} records"
         whole, _ = rows_where(rec, base)
@@ -282,14 +297,24 @@ def _finder_by_file(text, card):
     return out
 
 
+SPATIAL = re.compile(r"\bwithin\s+\d+(?:\.\d+)?\s*(?:m|km|metres?|meters?)\b|\bcircle\b|\bnearest\b|\bdistance\b|"
+                     r"\bradius\b|\bplanar area\b|\bfootprints?\b|\bpolygons?\b", re.I)
+
+
 def answer_parts(question, card):
-    """(facts, judgement_texts, log). Never raises: a sub-ask that cannot be computed is logged."""
+    """(facts, judgement_texts, log). Never raises: a sub-ask that cannot be computed is logged.
+    A question that needs geometry we do not compute gets no number facts: a count over the whole file would
+    answer a different question (the error that scored submission 2 at 0)."""
+    if SPATIAL.search(question):
+        judge = [question] if JUDGE.search(question) else []
+        return [], judge, [{"piece": question, "op": "spatial: not computed"}]
     facts, judge, log, prev, background = [], [], [], [], {}
     for text, sentence_asks in pieces(question):
         piece_conds = _finder_by_file(text, card)
         op = operation(text, card, None)
-        extra_ops = ["count"] if op in ("mean", "max", "min", "range", "share", "distinct") and \
-            re.search(r"\brecord counts?\b|\bhow many\b|\bcounts?\b", text, re.I) and op != "count" else []
+        extra_ops = ["count"] if (op in ("mean", "max", "min", "range", "share") and
+                                  re.search(r"\brecord counts?\b|\bcounts?\b|\bhow many\b", text, re.I)) or \
+            (op == "distinct" and re.search(r"\brecord counts?\b|\bcounts?\b", text, re.I)) else []
         judge_first = re.match(r"(?:could|would|should|can|does|do|is|are|did|has|have|was|were)\b", text, re.I) \
             and not re.search(r"\bhow many\b|\bwhat is\b|\bgive\b", text, re.I)
         if judge_first or (op is None and JUDGE.search(text)):
@@ -325,7 +350,7 @@ def answer_parts(question, card):
                 group = background.get(file, [])
                 named = named + [c for c in group if c not in named]
                 separate = re.search(r"\bseparate|\bof each\b", question, re.I)
-                if group and len({c["column"] for c in group}) > 1 and not separate:
+                if group and len({c["column"] for c in named}) > 1 and not separate:
                     todo = [group] + [group + [c] for c in named if c not in group]
                 else:                                          # same column: alternatives, one count each
                     todo = [[c] for c in named] or [[]]
@@ -344,6 +369,10 @@ def answer_parts(question, card):
                     todo = [rest + [dict(multi, values=[v])] for v in multi["values"]]
                     if re.search(r"\bleft\b|\bremain", question, re.I):
                         todo.append(rest + [dict(multi, op="not_one_of")])
+                one = next((c for c in conds if c["op"] == "one_of"), None)
+                if op == "count" and one and re.search(r"\bremain|\bleft\b|\bexclud", question, re.I) and len(todo) == 1:
+                    rest = [c for c in conds if c is not one]
+                    todo = [conds, rest + [dict(one, op="not_one_of")]]
                 if op == "mean" and phrase and re.search(r"\braw\b|\bcompare\b|\bboth means\b|\bwith the mean\b", question, re.I):
                     base = [c for c in conds if c not in phrase]
                     todo = [base, conds]
@@ -356,12 +385,12 @@ def answer_parts(question, card):
                         log.append({"piece": text, "op": "removed", "error": str(e)[:120]})
             for conds in todo:
                 conds = sconds + conds
-                try:
-                    for one_op in extra_ops + [op]:
+                for one_op in extra_ops + [op]:                # each operation on its own: one failing never hides another
+                    try:
                         facts += compute(one_op, text, question, card, file, conds, prev, screen)
-                    log.append({"piece": text, "op": op, "file": file, "conds": len(conds), "ok": True})
-                except (RecordError, KeyError, ValueError, IndexError) as e:
-                    log.append({"piece": text, "op": op, "file": file, "error": str(e)[:120]})
+                        log.append({"piece": text, "op": one_op, "file": file, "conds": len(conds), "ok": True})
+                    except (RecordError, KeyError, ValueError, IndexError) as e:
+                        log.append({"piece": text, "op": one_op, "file": file, "error": str(e)[:120]})
                 if conds and not both:
                     prev = conds
     if not facts and background:                     # "There are no blank X ... can I write ...?": check the statement
