@@ -21,7 +21,7 @@ from gtke.facts import evidence as fact_evidence, render
 from gtke.compose import compose, fmt
 from gtke.record_ops import RecordError, band_stat, count_rows, distinct_values, number_stat, parse_number, top_group
 from gtke.submission import read_test_ids
-from gtke.writer import write_submission
+from gtke.writer import FALLBACK, write_submission
 
 MAX_CALLS = 12
 
@@ -183,13 +183,11 @@ def judgement_sentence(j):
 
 def answer_row_d(row, card, ask_json=None, top_tokens=None):
     """Plan D (DL-009): every sub-ask computed by code (asks.py), number sentences written by code, judgement by
-    judge_lp + a code-written sentence. Falls back to answer_row when the parser finds nothing at all."""
+    judge_lp + a code-written sentence. Nothing to compute or judge -> the honest fallback line (no old path)."""
     q = row["Question"]
     facts, judge_texts, plog = asks.answer_parts(q, card)
-    if not facts and not judge_texts:
-        pred, log = answer_row(row, card, ask_json, top_tokens)
-        log["plan"] = "fallback"
-        return pred, log
+    if not facts and not judge_texts:              # nothing we can compute or judge: say so, never guess a number
+        return {"answer": FALLBACK, "evidence": []}, {"plan": "nothing", "asks": plog, "facts": [], "calls": 0, "by": "none"}
     guard = Guard(ask_json or llm.ask_json, top_tokens or llm.top_tokens)
     sentences = [render(f).split(": ", 1)[-1] for f in facts]
     lines = [fact_evidence(f) for f in facts]

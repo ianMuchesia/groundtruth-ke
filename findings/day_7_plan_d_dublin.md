@@ -51,3 +51,24 @@ next step would be checking our answers against the 9 Train gold answers (DL-009
 
 DL-009 + docs/PLAN_D.md; asks.py + facts.py (+ tests); runner on plan D; judge gets the full question; columns
 standalone; each/compare per value; no headings in the rule library; top-2 rule quotes; verdict words off.
+
+## 4 Dec: submission 4 (Dublin + Montréal + Zürich) — the one to submit
+
+`outputs/submission_4.md` (validated, 79 questions answered, the rest fallback). Suggested Zindi comment:
+
+```
+S4 plan D: Dublin 36 + Montréal 24 + Zürich 32; every part by code, rule quotes, no Yes/No; no guessed numbers.
+```
+
+| Family | Answered | Facts by code | Judged | Max qwen calls |
+|---|---|---|---|---|
+| Dublin | 36 | 65 | 23 | 4 |
+| Montréal | 24 (some honest "not analysed") | 14 | 19 | 5 |
+| Zürich | 32 (13 honest "not analysed": geometry, ID prefixes) | 16 | 20 | 9 |
+
+- New since submission 3: Montréal and Zürich cards; operations for column pairs, <= 0, splits, complete pairs,
+  thresholds; pypdf (Montréal dictionary read by the judge).
+- Removed: the old fallback path. It answered 13 questions it could not compute with wrong-meaning numbers
+  ("max of objid" for a crown area). Those now get the honest fallback line. Kept for comparison:
+  `submission_4_old_path.md`.
+- Reading the score: Dublin 6.25% + Montréal 4.17% + Zürich 5.56% = 16% of the total is in play.
