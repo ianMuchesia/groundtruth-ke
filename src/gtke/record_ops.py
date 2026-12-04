@@ -174,7 +174,7 @@ def count(rec):
 
 
 OPERATORS = ("equals", "empty", "not_empty", "contains", "before", "after", "in_year",
-             "greater", "less")
+             "greater", "less", "at_most")
 
 
 def matching_rows(rec, col, op, value=""):
@@ -202,8 +202,13 @@ def matching_rows(rec, col, op, value=""):
         return [r for r, v in pairs if not is_empty(v) and str(value).lower() in v.lower()], notes
     style = value_style([v for _, v in pairs[:500]])
     limit = parse_number(str(value))
-    keep = [r for r, v in pairs if not is_empty(v)
-            and (parse_number(v, style) > limit if op == "greater" else parse_number(v, style) < limit)]
+    def ok(v):
+        try:
+            n = parse_number(v, style)
+        except RecordError:
+            return False                      # a word in a number column never matches a number test
+        return n > limit if op == "greater" else n < limit if op == "less" else n <= limit
+    keep = [r for r, v in pairs if not is_empty(v) and ok(v)]
     return keep, notes
 
 

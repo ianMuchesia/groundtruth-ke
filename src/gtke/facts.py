@@ -28,7 +28,7 @@ def _cond_words(c):
     shown = " or ".join(f"'{v}'" for v in vals)
     return {"one_of": f"{col} is {shown}", "not_one_of": f"{col} is not {shown}", "null": f"{col} is null (JSON null)",
             "empty": f"{col} is blank after trimming spaces", "not_empty": f"{col} is not blank",
-            "equals": f"{col} = {shown}", "greater": f"{col} > {c.get('value')}", "less": f"{col} < {c.get('value')}",
+            "equals": f"{col} = {shown}", "greater": f"{col} > {c.get('value')}", "less": f"{col} < {c.get('value')}", "at_most": f"{col} is at or below {c.get('value')}",
             "starts_with": f"{col} starts with '{c.get('value')}'", "contains": f"{col} contains {shown}"}.get(op, f"{col} {op} {shown}")
 
 
@@ -62,6 +62,9 @@ def render(f):
         return f"{f.file}: the record with {e['key']} {e['key_value']} has {cells}."
     if f.metric == "columns":
         return f"{f.file}: its columns are {', '.join(e['columns'])}."
+    if f.metric == "split":
+        parts = ", ".join(f"{k}: {fmt(n)}" for k, n in list(v.items())[:12])
+        return f"{f.file}: records by {f.column}{w}: {parts} (total {fmt(sum(v.values()))})."
     if f.metric == "group":
         return f"{f.file}: {e['which']} records by {f.column}{w}: {' and '.join(v)}, {fmt(e['count'])} records each."
     return f"{f.file}: {f.metric} = {v}{w}."

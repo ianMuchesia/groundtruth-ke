@@ -70,3 +70,18 @@ def test_raw_and_filtered_means_and_number_removed(card):
 def test_record_lookup(card):
     facts, _ = said("Read record Code T2 for me: what are its Act_height and Street values?", card)
     assert facts == ["trees.json: the record with Code T2 has Act_height = 10; Street = Oak Road."]
+
+
+def test_at_or_below_zero_and_blank_kept_separate(card):
+    facts, _ = said("Our importer mixes blank Street values and Act_height values at or below zero. "
+                    "How many of each are there? Keep them separate.", card)
+    assert "trees.json: 2 records where Street is blank after trimming spaces." in facts
+    assert "trees.json: 1 records where Act_height is at or below 0." in facts
+
+
+def test_pair_of_columns_and_split(card):
+    facts, _ = said("Does the pair Street and Condition identify one row? I want an actual duplicate check.", card)
+    assert facts == ["trees.json: 0 Condition/Street values occur more than once, on 0 rows; "
+                     "keeping one row per Condition/Street would discard 0 rows."]
+    facts, _ = said("Give me a split by counting Condition.", card)
+    assert facts == ["trees.json: records by Condition: Poor: 2, Good: 1, Stump: 1, (blank): 1 (total 5)."]

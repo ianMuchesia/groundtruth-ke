@@ -1,0 +1,263 @@
+{
+  "family": "montreal-trees",
+  "made_from": [
+    "dictionary.pdf",
+    "catalogue.json",
+    "the ID cards of the CSV files"
+  ],
+  "about": "Montréal public (municipal) trees: street and off-street. Not trees on private land.",
+  "documents": [
+    "SRC_1da2ffe130b7__catalogue.json",
+    "SRC_38ac8a9325e9__dictionary.pdf"
+  ],
+  "files": {
+    "current.csv": {
+      "owner": "Ville de Montréal",
+      "one_row_is": "one public tree site record in the consolidated inventory snapshot",
+      "columns": {
+        "INV_TYPE": "inventory type: H = off-street (hors rue: parks, public places), R = street tree (arbre de rue)",
+        "EMP_NO": "location number of the tree's site in the database; separate numbering for street and off-street",
+        "ARROND": "borough number in the database (e.g. 6 = Ville-Marie)",
+        "ARROND_NOM": "borough name",
+        "Rue": "street name, for street trees only",
+        "Rue_cote": "side of the street (N, S, E, O)",
+        "No_civique": "civic number of the building at or in front of the tree, when available",
+        "Emplacement": "physical site type (grass strip, sidewalk, park, ...)",
+        "Sigle": "species acronym from the Latin name",
+        "Essence_latin": "Latin name of the species (label as recorded)",
+        "Essence_fr": "French name of the species",
+        "Essence_ang": "English name of the species",
+        "DHP": "trunk diameter at breast height (1.4 m above ground), centimetres; a diameter, not a height",
+        "Date_Releve": "date of the last DHP measurement (not a planting date)",
+        "Date_Plantation": "planting date, when available",
+        "LOCALISATION": "not described in the dictionary",
+        "Localisation_code": "not described in the dictionary",
+        "CODE_PARC": "not described in the dictionary",
+        "NOM_PARC": "not described in the dictionary",
+        "Rue_de": "not described in the dictionary",
+        "Rue_a": "not described in the dictionary",
+        "Distance_pave": "not described in the dictionary",
+        "Distance_ligne_rue": "not described in the dictionary",
+        "Stationnement_jour": "not described in the dictionary",
+        "Stationnement_heure": "not described in the dictionary",
+        "District": "not described in the dictionary",
+        "Arbre_remarquable": "not described in the dictionary",
+        "Code_secteur": "not described in the dictionary",
+        "Nom_secteur": "not described in the dictionary",
+        "Coord_X": "x of the site centre, Québec MTM zone 8 (NAD83) projection, metres; not longitude",
+        "Coord_Y": "y of the site centre, Québec MTM zone 8 (NAD83) projection, metres; not latitude",
+        "Longitude": "longitude (decimal degrees)",
+        "Latitude": "latitude (decimal degrees)"
+      },
+      "filter_columns": [
+        "INV_TYPE",
+        "ARROND_NOM",
+        "Essence_latin",
+        "Emplacement"
+      ],
+      "aliases": [
+        "consolidated"
+      ],
+      "column_aliases": {
+        "DHP": [
+          "diameter",
+          "diameters"
+        ]
+      }
+    },
+    "north.csv": {
+      "owner": "Ville de Montréal (Montréal-Nord borough file)",
+      "one_row_is": "one tree record in the Montréal-Nord borough file",
+      "columns": {
+        "Invent": "inventory type: H = off-street (hors rue), R = street tree (rue)",
+        "Arrond": "borough number in the database",
+        "Nom_arrond": "borough name",
+        "Rue": "street name, for street trees only",
+        "Côté": "side of the street (N, S, E, O)",
+        "No_Civiq": "civic number, when available",
+        "No_empl": "location number of the tree's site in the database",
+        "Type_empl": "physical site type",
+        "X": "x coordinate, MTM zone 8",
+        "Y": "y coordinate, MTM zone 8",
+        "Sigle": "species acronym from the Latin name",
+        "Essence_Latin": "Latin name of the species (label as recorded)",
+        "Essence_Français": "French name of the species",
+        "Essence_Anglais": "English name of the species",
+        "DHP": "trunk diameter at breast height (1.4 m above ground), centimetres; a diameter, not a height",
+        "Date_prise": "date of the last DHP measurement",
+        "Date_plant": "planting date, when available",
+        "Propriété": "not described in the dictionary",
+        "Remarquable": "not described in the dictionary",
+        "Dist_pavé": "not described in the dictionary",
+        "Localisation": "not described in the dictionary",
+        "Code_parc": "not described in the dictionary",
+        "Nom_parc": "not described in the dictionary",
+        "Code_secteur": "not described in the dictionary"
+      },
+      "filter_columns": [
+        "Invent",
+        "Nom_arrond",
+        "Essence_Latin",
+        "Type_empl"
+      ],
+      "aliases": [
+        "Montréal-Nord",
+        "Montreal-Nord"
+      ],
+      "column_aliases": {
+        "DHP": [
+          "diameter",
+          "diameters"
+        ]
+      }
+    },
+    "outremont.csv": {
+      "owner": "Ville de Montréal (Outremont borough file)",
+      "one_row_is": "one tree record in the Outremont borough file (Windows-1252 text, decimal commas)",
+      "columns": {
+        "INV_TYPE": "inventory type: H = off-street (hors rue: parks, public places), R = street tree (arbre de rue)",
+        "EMP_NO": "location number of the tree's site in the database; separate numbering for street and off-street",
+        "ARROND": "borough number in the database (e.g. 6 = Ville-Marie)",
+        "ARROND_NOM": "borough name",
+        "Rue": "street name, for street trees only",
+        "Rue_cote": "side of the street (N, S, E, O)",
+        "No_civique": "civic number of the building at or in front of the tree, when available",
+        "Emplacement": "physical site type (grass strip, sidewalk, park, ...)",
+        "Coord X": "x coordinate (second copy of the field name; projection as Coord_X per the dictionary)",
+        "Coord Y": "y coordinate (second copy of the field name)",
+        "SIGLE": "species acronym from the Latin name",
+        "Essence_latin": "Latin name of the species (label as recorded)",
+        "Essence_fr": "French name of the species",
+        "Essence_ang": "English name of the species",
+        "DHP": "trunk diameter at breast height (1.4 m above ground), centimetres; a diameter, not a height",
+        "DATE_INV": "not described in the dictionary",
+        "DATE_MOD": "not described in the dictionary",
+        "LOCALISATION": "not described in the dictionary",
+        "Localisation_code": "not described in the dictionary",
+        "SECTEUR": "not described in the dictionary",
+        "CODE_PARC": "not described in the dictionary",
+        "NOM_PARC": "not described in the dictionary",
+        "Rue_de": "not described in the dictionary",
+        "Rue_a": "not described in the dictionary",
+        "Distance_pave": "not described in the dictionary",
+        "Distance_ligne_rue": "not described in the dictionary",
+        "Stationnement_jour": "not described in the dictionary",
+        "Stationnement_heure": "not described in the dictionary",
+        "District": "not described in the dictionary",
+        "Remarquable": "not described in the dictionary",
+        "Nom_secteur": "not described in the dictionary",
+        "Coord_X": "x of the site centre, Québec MTM zone 8 (NAD83) projection, metres; not longitude",
+        "Coord_Y": "y of the site centre, Québec MTM zone 8 (NAD83) projection, metres; not latitude",
+        "Latitude": "latitude (decimal degrees)",
+        "Longitude": "longitude (decimal degrees)"
+      },
+      "filter_columns": [
+        "INV_TYPE",
+        "ARROND_NOM",
+        "Essence_latin",
+        "Emplacement"
+      ],
+      "aliases": [
+        "Outremont"
+      ],
+      "column_aliases": {
+        "DHP": [
+          "diameter",
+          "diameters"
+        ]
+      }
+    },
+    "history.csv": {
+      "owner": "Ville de Montréal",
+      "one_row_is": "one historical DHP measurement of a tree site",
+      "columns": {
+        "RAD_TYPE": "inventory type of the measured tree (H or R)",
+        "RAD_EMP_NO": "location number of the measured tree's site",
+        "RAD_DHP": "trunk diameter at breast height in this historical measurement",
+        "RAD_DATE_PRISE": "date of this historical DHP measurement",
+        "ESSENCE_LATIN": "Latin name of the species (label as recorded)"
+      },
+      "filter_columns": [
+        "RAD_TYPE",
+        "ESSENCE_LATIN"
+      ],
+      "aliases": [
+        "history",
+        "historical",
+        "diameter history"
+      ],
+      "column_aliases": {
+        "RAD_DHP": [
+          "DHP",
+          "diameter",
+          "diameters"
+        ],
+        "RAD_TYPE": [
+          "INV_TYPE"
+        ],
+        "RAD_EMP_NO": [
+          "EMP_NO"
+        ]
+      }
+    },
+    "coverage.csv": {
+      "owner": "Ville de Montréal",
+      "one_row_is": "one borough and whether its data are included in the unified file",
+      "columns": {
+        "Numéro": "not described in the dictionary",
+        "Arrondissement": "not described in the dictionary",
+        "En rue; arbres géoréférencés": "not described in the dictionary",
+        "Hors rue; arbres géoréférencés": "not described in the dictionary",
+        "Provenance des données": "not described in the dictionary",
+        "Inclusion des données dans le fichier unifié": "not described in the dictionary",
+        "Date du dernier versement des données": "not described in the dictionary"
+      },
+      "filter_columns": [],
+      "aliases": [
+        "coverage table",
+        "coverage CSV"
+      ]
+    }
+  },
+  "keys": {
+    "current.csv": [
+      "EMP_NO"
+    ],
+    "north.csv": [
+      "No_empl"
+    ],
+    "outremont.csv": [
+      "EMP_NO"
+    ],
+    "history.csv": [
+      "RAD_EMP_NO"
+    ]
+  },
+  "same_idea_different_column": {
+    "diameter": {
+      "current.csv": [
+        "DHP"
+      ],
+      "north.csv": [
+        "DHP"
+      ],
+      "outremont.csv": [
+        "DHP"
+      ],
+      "history.csv": [
+        "RAD_DHP"
+      ]
+    },
+    "species": {
+      "current.csv": [
+        "Essence_latin"
+      ],
+      "north.csv": [
+        "Essence_Latin"
+      ],
+      "history.csv": [
+        "ESSENCE_LATIN"
+      ]
+    }
+  }
+}

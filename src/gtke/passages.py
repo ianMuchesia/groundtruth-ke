@@ -32,12 +32,26 @@ def _meta(path):
             if isinstance(v, str) and v.strip() and not MACHINE.search(k) and not UUID.match(v.strip())]
 
 
+def _pdf(path):
+    """Sentences of a PDF guide, page by page. Needs pypdf; without it the PDF is skipped (no crash)."""
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return []
+    out = []
+    for n, page in enumerate(PdfReader(str(path)).pages, 1):
+        text = " ".join((page.extract_text() or "").split())
+        out += [(f"page {n}", s.strip()) for s in SENTENCE_END.split(text) if len(s.split()) >= 4]
+    return out
+
+
 def passages(card, sources=cards.SOURCES):
     """[{'n': 1, 'source': 'SRC_..__Analysis.md', 'where': 'line 3', 'text': '...'}, ...]"""
     out = []
     for name in card.get("documents", []):
         path = Path(sources) / name
-        out += [(name, w, t) for w, t in (_meta if name.endswith(".json") else _text)(path)
+        read = _meta if name.endswith(".json") else _pdf if name.lower().endswith(".pdf") else _text
+        out += [(name, w, t) for w, t in read(path)
                 if name.endswith(".json") or len(t.split()) >= 4 or t.rstrip().endswith((".", ";"))]   # no headings
     return [{"n": i, "source": s, "where": w, "text": t} for i, (s, w, t) in enumerate(out, 1)]
 

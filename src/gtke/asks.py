@@ -53,15 +53,22 @@ def _col_re(col):
     return re.compile(rf"(?<![A-Za-z0-9_]){re.escape(col)}(?![A-Za-z0-9_])", re.I)
 
 
+def names_of(card, file, col):
+    return [col] + card["files"][file].get("column_aliases", {}).get(col, [])
+
+
 def columns_in(text, card, files):
-    """[(file, column)] written in the text, longest names first (Act_height before Height)."""
+    """[(file, column)] written in the text (by name or card alias), longest names first."""
     hits = []
     for f in files:
         rest = text
-        for c in sorted(card["files"][f].get("columns", {}), key=len, reverse=True):
-            if _col_re(c).search(rest):
-                hits.append((f, c))
-                rest = _col_re(c).sub(" ", rest)        # 'Act_height' found: a later 'Height' must stand alone
+        named = sorted(((n, c) for c in card["files"][f].get("columns", {}) for n in names_of(card, f, c)),
+                       key=lambda nc: len(nc[0]), reverse=True)
+        for n, c in named:
+            if _col_re(n).search(rest):
+                if (f, c) not in hits:
+                    hits.append((f, c))
+                rest = _col_re(n).sub(" ", rest)        # 'Act_height' found: a later 'Height' must stand alone
     return hits
 
 
@@ -71,7 +78,8 @@ def files_for(text, question, card, conds_files):
         if re.search(re.escape(name).replace(r"\-", r"[- ]"), question, re.I):
             return [sc["file"]]
     for t in (text, question):
-        named = [f for f in files if re.search(rf"\b{re.escape(Path(f).stem)}\b", t)]
+        named = [f for f in files if any(re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", t, re.I)
+                                         for n in [Path(f).stem] + card["files"][f].get("aliases", []))]
         if named:
             return named
     for t in (text, question):
@@ -84,22 +92,30 @@ def files_for(text, question, card, conds_files):
 def phrase_conditions(text, card, file):
     """null / blank / nonblank / compare / starts-with conditions written next to a column name."""
     out, low = [], text.lower()
-    for c in sorted(card["files"][file].get("columns", {}), key=len, reverse=True):
-        cl = re.escape(c.lower())
-        if not re.search(rf"(?<![a-z0-9_]){cl}(?![a-z0-9_])", low):
+    for c, n in sorted(((c, n) for c in card["files"][file].get("columns", {}) for n in names_of(card, file, c)),
+                       key=lambda cn: len(cn[1]), reverse=True):
+        cl = re.escape(n.lower())
+        if not re.search(rf"(?<![a-z0-9_]){cl}(?![a-z0-9_])", low) or any(o["column"] == c for o in out):
             continue
         if re.search(rf"{cl}\s+(?:recorded\s+as\s+|is\s+|are\s+|set\s+to\s+)?null|null\s+{cl}", low):
             out.append({"column": c, "op": "null"})
         elif re.search(rf"(?:nonblank|non-blank|recorded|with an?)\s+(?:\w+\s+)?{cl}|{cl}\s+(?:text\s+)?(?:is\s+)?(?:nonblank|non-blank)", low):
             out.append({"column": c, "op": "not_empty"})
-        elif re.search(rf"(?:blank|empty|missing|no)\s+{cl}|{cl}\s+(?:text\s+)?(?:is\s+|are\s+)?(?:blank|empty|missing)|no\s+{cl}\s+value", low):
+        elif re.search(rf"(?:blank|empty|missing|no)\s+{cl}|{cl}\s+(?:text\s+|values?\s+)?(?:is\s+|are\s+)?(?:blank|empty|missing)|no\s+{cl}\s+value", low):
             out.append({"column": c, "op": "empty"})
+
         m = re.search(rf"{cl}\s*(=|>|<)\s*(-?\d+(?:\.\d+)?)|{cl}\s+code\s+(\d+)", low)
         if m:
             op = {"=": "equals", ">": "greater", "<": "less"}.get(m.group(1), "equals")
             out.append({"column": c, "op": op, "value": m.group(2) or m.group(3)})
         elif re.search(rf"strictly positive|positive\s+{cl}|{cl}\s+values?\s+above\s+zero", low):
             out.append({"column": c, "op": "greater", "value": "0"})
+    cue = re.search(r"at or below zero|zero or negative|zero or less|non-?positive|<=\s*0\b", low)
+    if cue:                                   # "<= 0" belongs to the column named just before the phrase
+        before = [(m.start(), c) for c in card["files"][file].get("columns", {}) for n in names_of(card, file, c)
+                  for m in re.finditer(rf"(?<![a-z0-9_]){re.escape(n.lower())}(?![a-z0-9_])", low[:cue.start()])]
+        if before:
+            out.append({"column": max(before)[1], "op": "at_most", "value": "0"})
     m = re.search(r"starts? with ([A-Za-z][\w-]*)( followed by a space)?", text)
     if m:
         cols = [c for f, c in columns_in(text, card, [file])]
@@ -137,6 +153,8 @@ def operation(text, card, file):
         return "min"
     if re.search(r"\bthe most\b|\bmost records\b", low):
         return "group"
+    if re.search(r"\bsplit\b|\bbreakdown\b|\bby counting\b|\bper value\b", low):
+        return "split"
     if re.search(r"\bhow many\b|\bcounts?\b|\bnumber\b|\btotal\b", low):
         return "count"
     return None
@@ -149,9 +167,44 @@ def _fact(metric, rec, col, conds, value, rows=(), screen="", **extra):
 def compute(op, text, question, card, file, conds, prev_conds, screen):
     rec = finder._records(file)
     cols = [c for f, c in columns_in(text, card, [file])] or [c for f, c in columns_in(question, card, [file])]
+    multi = len(cols) >= 2 and (re.search(r"/|\bpairs?\b|\bcombinations?\b|\btogether\b", text, re.I)
+                                or re.search(r"\bthe pair\b|\bcombinations?\b", question, re.I))
     if op == "count":
+        pairs = re.findall(r"complete\s+([A-Za-z_ ]+?)/([A-Za-z_ ]+?)\s+pairs?", question)
+        if pairs:                                     # "rows with complete X/Y pairs": both filled, one count per pair
+            out = []
+            for a, b in pairs:
+                both = conds + [{"column": a.strip(), "op": "not_empty"}, {"column": b.strip(), "op": "not_empty"}]
+                rows, _ = rows_where(rec, both)
+                out.append(_fact("count", rec, "", both, len(rows), rows, screen))
+            return out
         rows, notes = rows_where(rec, conds)
         return [_fact("count", rec, "", conds, len(rows), rows, screen)]
+    if op in ("distinct", "duplicates") and multi:
+        keep = set(rows_where(rec, conds)[0])
+        quoted = ", ".join(f'"{c}"' for c in cols)
+        seen = {}
+        for row in rec.sql(f"SELECT _row, {quoted} FROM rows"):
+            if row[0] in keep and all(v is not None and str(v).strip() for v in row[1:]):
+                seen.setdefault(tuple(str(v).strip() for v in row[1:]), []).append(row[0])
+        name = "/".join(cols)
+        if op == "distinct":
+            return [_fact("distinct", rec, name, conds, len(seen), tuple(keep), screen)]
+        dups = {k: v for k, v in seen.items() if len(v) > 1}
+        n_rows = sum(len(v) for v in dups.values())
+        return [_fact("duplicates", rec, name, [], len(dups), tuple(r for v in dups.values() for r in v),
+                      dup_rows=n_rows, discard=n_rows - len(dups))]
+    if op == "split":
+        col = cols[0] if cols else None
+        if col is None:
+            raise RecordError("no column named for a split")
+        keep = set(rows_where(rec, conds)[0])
+        counts = {}
+        for r, v in rec.sql(f'SELECT _row, "{col}" FROM rows'):
+            if r in keep:
+                k = "(blank)" if v is None or not str(v).strip() else str(v).strip()
+                counts[k] = counts.get(k, 0) + 1
+        return [_fact("split", rec, col, conds, dict(sorted(counts.items(), key=lambda kv: -kv[1])), tuple(keep), screen)]
     if op == "share":
         rows, _ = rows_where(rec, conds)
         m = re.search(r"(?:only|using)\s+(?:the\s+)?rows\s+with\s+an?\s+(?:recorded\s+)?([a-z_]+)", text.lower())
@@ -246,17 +299,21 @@ def answer_parts(question, card):
                 op = None
         if op is None:
             if not judge_first:                    # background text still says which rows we talk about
-                for f in _data_files(card):
+                for f in files_for(text, question, card, list(piece_conds)):
                     cs = _merge(piece_conds.get(f, []), phrase_conditions(text, card, f))
                     if cs:
                         background.setdefault(f, []).extend(cs)
                 log.append({"piece": text, "op": "background"})
             continue
         files = files_for(text, question, card, list(piece_conds) or list(background))
-        both = re.search(r"\b(?:both|two|each)\s+counts?\b", text, re.I) and op == "count"
+        both = op == "count" and (re.search(r"\b(?:both|two|each)\s+counts?\b|\bof each\b", text, re.I)
+                                  or re.search(r"\bkeep (?:them|those|the two)?\s*separate", question, re.I))
         for file in files[:2]:
             screen, sconds = screen_conditions(question, card, file)
             phrase = phrase_conditions(text, card, file)
+            if not phrase and re.search(r"at or below zero|zero or negative|zero or less|non-?positive", text, re.I):
+                qcols = [c for f, c in columns_in(question, card, [file])]
+                phrase = [{"column": qcols[0], "op": "at_most", "value": "0"}] if qcols else []
             if op == "share":
                 m = re.search(r"rows\s+with\s+an?\s+(?:recorded\s+)?([a-z_]+)", text.lower())
                 if m:
@@ -266,7 +323,12 @@ def answer_parts(question, card):
                 if re.search(r"\bnulls?\b", question, re.I):
                     named += [{"column": c["column"], "op": "null"} for c in named if c["op"] == "empty"]
                 group = background.get(file, [])
-                todo = ([group] + [group + [c] for c in named if c not in group]) if group else ([[c] for c in named] or [[]])
+                named = named + [c for c in group if c not in named]
+                separate = re.search(r"\bseparate|\bof each\b", question, re.I)
+                if group and len({c["column"] for c in group}) > 1 and not separate:
+                    todo = [group] + [group + [c] for c in named if c not in group]
+                else:                                          # same column: alternatives, one count each
+                    todo = [[c] for c in named] or [[]]
             else:
                 conds = _merge(piece_conds.get(file, []), phrase)
                 whole_file = op != "share" and re.search(r"\ball\b|\bin total\b|\bthe full\b", text.lower())
@@ -302,6 +364,16 @@ def answer_parts(question, card):
                     log.append({"piece": text, "op": op, "file": file, "error": str(e)[:120]})
                 if conds and not both:
                     prev = conds
+    if not facts and background:                     # "There are no blank X ... can I write ...?": check the statement
+        for file, cs in background.items():
+            for c in cs:
+                if c["op"] not in ("empty", "null", "not_empty", "at_most", "greater", "less", "equals"):
+                    continue                           # only the column checks the statement makes
+                try:
+                    facts += compute("count", "", question, card, file, [c], [], "")
+                    log.append({"piece": "(statement)", "op": "count", "file": file, "ok": True})
+                except (RecordError, KeyError, ValueError) as e:
+                    log.append({"piece": "(statement)", "op": "count", "file": file, "error": str(e)[:120]})
     seen, unique = set(), []
     for f in facts:                                    # the same fact asked twice is said once
         key = (f.metric, f.file, f.column, f.where, str(f.value))
