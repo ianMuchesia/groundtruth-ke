@@ -29,6 +29,16 @@ def _blocks(md):
     return out
 
 
+def _shorter(text, limit=600):
+    """Whole sentences up to about `limit` characters (never cut mid-sentence; at least one sentence)."""
+    out = []
+    for sent in SENT.split(text):
+        if out and len(" ".join(out + [sent])) > limit:
+            break
+        out.append(sent)
+    return " ".join(out)
+
+
 def merge_one(base, ours, fact_texts):
     facts = [f.split(": ", 1)[-1] for f in fact_texts]
     allowed = set().union(*(numbers(f) for f in facts)) if facts else set()
@@ -57,8 +67,9 @@ def main(argv=None):
         if l.get("plan") == "d" and l.get("facts"):
             preds[qid] = merge_one(b, ours[qid], l["facts"])
             merged += 1
-        else:
-            preds[qid] = b
+        else:                                      # baseline only: 2 evidence lines keep the file under the size limit
+            preds[qid] = {"answer": _shorter(b["answer"]),
+                          "evidence": [e if len(e) <= 150 else e[:147] + "..." for e in b["evidence"]][:2]}
     report, fallback = write_submission(preds, read_test_ids(args.test), args.out)
     print(f"{args.out}: valid {report.ok}; merged with code facts {merged}; fallback lines {len(fallback)}")
 
