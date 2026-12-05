@@ -35,7 +35,7 @@ def merge_one(base, ours, fact_texts):
     keep = [s for s in SENT.split(base["answer"]) if s.strip() and numbers(s) <= allowed]
     fact_part = " ".join(f[0].upper() + f[1:] for f in facts)
     answer = " ".join([fact_part] + keep).strip()
-    evidence = list(dict.fromkeys(ours["evidence"] + base["evidence"]))[:5]
+    evidence = [e if len(e) <= 200 else e[:197] + "..." for e in dict.fromkeys(ours["evidence"] + base["evidence"])][:3]
     return {"answer": answer, "evidence": evidence}
 
 
@@ -51,7 +51,8 @@ def main(argv=None):
     log = json.load(open(args.plan_d + ".log.json", encoding="utf-8"))
     preds, merged = {}, 0
     for qid in read_test_ids(args.test):
-        b = {"answer": base[qid]["answer"], "evidence": base[qid]["evidence"]}
+        b = {"answer": base[qid]["answer"],
+             "evidence": [e if len(e) <= 200 else e[:197] + "..." for e in base[qid]["evidence"]][:3]}
         l = log.get(qid, {})
         if l.get("plan") == "d" and l.get("facts"):
             preds[qid] = merge_one(b, ours[qid], l["facts"])

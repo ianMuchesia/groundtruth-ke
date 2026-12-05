@@ -24,9 +24,10 @@ from gtke.llm import ask_json
 
 MAX_CHARS = 14000            # excerpts given to qwen (about 3,500 tokens)
 TOP = 14
-ANSWER = {"type": "object", "properties": {"answer": {"type": "string"},
-                                            "evidence": {"type": "array", "items": {"type": "string"}}},
-          "required": ["answer", "evidence"]}
+ANSWER = {"type": "object", "properties": {"answer": {"type": "string", "maxLength": 900},
+                                            "evidence": {"type": "array", "maxItems": 3,
+                                                         "items": {"type": "string", "maxLength": 250}}},
+          "required": ["answer", "evidence"]}        # limits keep the JSON short enough to finish (4 Dec)
 NOT_READ = {".tif", ".tiff", ".laz", ".las", ".jpg", ".jpeg", ".png", ".ifc", ".zip", ".sqlite", ".gpkg", ".gml", ".xsd"}
 
 
