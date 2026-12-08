@@ -285,9 +285,22 @@ def compute(op, text, question, card, file, conds, prev_conds, screen):
 
 
 def _merge(finder_conds, phrase):
-    """Phrase conditions (null / blank / >0 / starts with ...) replace finder values on the same column."""
+    """Phrase conditions (null / blank / >0 / starts with ...) replace finder values on the same column.
+    Two value lists on one column mean EITHER value (one_of the union), never an impossible 'and'."""
     cols = {c["column"] for c in phrase}
-    return [c for c in finder_conds if c["column"] not in cols] + phrase
+    out, by_col = [], {}
+    for c in finder_conds:
+        if c["column"] in cols:
+            continue
+        if c["op"] == "one_of" and c["column"] in by_col:
+            prev = by_col[c["column"]]
+            prev["values"] = list(dict.fromkeys(prev["values"] + c["values"]))
+            continue
+        c = dict(c)
+        out.append(c)
+        if c["op"] == "one_of":
+            by_col[c["column"]] = c
+    return out + phrase
 
 
 def _finder_by_file(text, card):

@@ -131,6 +131,36 @@ def clean_evidence(lines, source_ids):
     return ok[:3]
 
 
+def safe_facts(facts, question, auto):
+    """[(sentence, evidence line)] we trust enough to call exact. Hand cards: all. Automatic cards: only facts with a
+    real condition (a share must be below 100%), nulls / blanks, distinct values, stats on a column the question names."""
+    from gtke.facts import evidence, render
+    keep = []
+    for f in facts:
+        if auto:
+            if f.metric in ("count", "share") and not f.where:
+                continue
+            if f.metric == "share" and f.extra.get("part") == f.extra.get("whole"):
+                continue
+            if f.metric in ("mean", "max", "min", "range") and f.column.lower() not in question.lower():
+                continue
+            if f.metric in ("columns", "split", "group", "lookup"):
+                continue
+        keep.append((render(f), evidence(f)))
+    return keep
+
+
+def code_facts(row):
+    """([(sentence, evidence)], which card) for one question: hand card if any, else an automatic card."""
+    from gtke import asks, family
+    card, auto = family.card_for(row["Source_IDs"]), False
+    if card is None:
+        card, auto = family.auto_card(row["Source_IDs"]), True
+    if card is None:
+        return [], None
+    return safe_facts(asks.answer_parts(row["Question"], card)[0], row["Question"], auto), ("auto" if auto else card["family"])
+
+
 def answer(row, man, guides, facts=(), ask=None):
     ask = ask or ask_json
     ids = json.loads(row["Source_IDs"])
@@ -161,8 +191,37 @@ def guides_by_case(rows, man):
     return out
 
 
+def refresh_with_facts(rows, man, guides, done, out_path):
+    """8 Dec: re-ask only the questions where code computes facts (hand or automatic card); everyone else keeps their
+    answer. Code fact sentences lead; qwen sentences with numbers outside the facts are dropped (merge rule)."""
+    from gtke import merge
+    changed = 0
+    for i, r in enumerate(rows, 1):
+        if done.get(r["ID"], {}).get("facts_version") == 2:
+            continue
+        try:
+            pairs, which = code_facts(r)
+        except Exception as e:
+            pairs, which = [], f"error {type(e).__name__}"
+        if pairs:
+            texts, lines = [p[0] for p in pairs], [p[1] for p in pairs]
+            try:
+                base = answer(r, man, guides, facts=texts)
+                done[r["ID"]] = dict(merge.merge_one(base, {"evidence": lines}, texts), facts=len(texts), card=which)
+                changed += 1
+            except Exception as e:
+                done[r["ID"]]["refresh_error"] = str(e)[:200]
+        done.setdefault(r["ID"], {"answer": "The supplied excerpts do not establish this.", "evidence": []})["facts_version"] = 2
+        if i % 10 == 0:
+            out_path.write_text(json.dumps(done, indent=1, ensure_ascii=False))
+            print(f"refresh {i}/{len(rows)} (re-asked {changed})", flush=True)
+    out_path.write_text(json.dumps(done, indent=1, ensure_ascii=False))
+    return changed
+
+
 def main(argv=None):
     a = argparse.ArgumentParser()
+    a.add_argument("--refresh-facts", action="store_true", help="re-ask only questions where code computes facts")
     a.add_argument("--test", default="data/Test.csv")
     a.add_argument("--out", default="outputs/baseline.json")
     a.add_argument("--limit", type=int, default=0)
@@ -172,6 +231,8 @@ def main(argv=None):
     guides = guides_by_case(rows, man)
     out_path = Path(args.out)
     done = json.loads(out_path.read_text()) if out_path.exists() else {}       # resume after a stop
+    if args.refresh_facts:
+        print("re-asked with facts:", refresh_with_facts(rows, man, guides, done, out_path), flush=True)
     for i, r in enumerate(rows, 1):
         if r["ID"] in done and "error" not in done[r["ID"]]:
             continue

@@ -20,6 +20,8 @@ def load(family):
 
 def path_of(file, sources=SOURCES):
     """'DCC.json' -> data/sources/SRC_a9426f7d7b10__DCC.json (the only file with that original name)."""
+    if file.startswith("SRC_") and (Path(sources) / file).exists():      # full name: file names repeat across packs
+        return Path(sources) / file
     found = sorted(Path(sources).glob(f"SRC_*__{file}"))
     if len(found) != 1:
         raise FileNotFoundError(f"{len(found)} files called {file} in {sources}")
