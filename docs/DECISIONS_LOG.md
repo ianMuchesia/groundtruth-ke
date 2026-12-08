@@ -415,3 +415,17 @@ sentence comes from a documentation sentence found at run time. Cue phrases are 
 **Fallback ladder.** Tree engine checked against Liverpool trees (Train, gold answers). If a submission still
 scores ~0: stop adding families and check the computation against the Train answers. If cue parsing misses many
 sub-asks on a fresh made-up set: try qwen-written pandas over the card (plan B) for 2 hours.
+
+## Score record (8 Dec 2026): first non-zero score
+
+| Submission | Public score | What it was |
+|---|---|---|
+| 6G3dKwrn (17 Nov) | 0 | format probe, all fallback |
+| cSdFbzY4 (3 Dec) | 0 | Dublin only (36), rest fallback |
+| u9FrBtg9 (4 Dec) | 0 | plan D: Dublin + Montréal + Zürich (79), rest fallback |
+| **zovJMnkN (8 Dec)** | **0.1004** | **baseline: all 600 answered** (MiniLM excerpts + 1 qwen call, verdict first, cited evidence) |
+
+**Lesson.** Coverage was the problem: the public score uses a hidden sample, there is no negative marking, and a
+fallback line is a guaranteed zero. Same model and readers, answering all 600 instead of 79: 0 -> 0.10.
+**Next.** Add code facts to every table question (automatic cards, `python -m gtke.baseline --refresh-facts`, GPU)
+and submit that; compare with 0.1004 to measure what code facts add.
