@@ -23,7 +23,7 @@ from gtke import cards
 from gtke.llm import ask_json
 
 MAX_CHARS = 14000            # excerpts given to qwen (about 3,500 tokens)
-TOP = 14
+TOP = 20
 ANSWER = {"type": "object", "properties": {"answer": {"type": "string", "maxLength": 900},
                                             "evidence": {"type": "array", "maxItems": 3,
                                                          "items": {"type": "string", "maxLength": 250}}},
@@ -40,7 +40,16 @@ def _path(sid, sources=cards.SOURCES):
     return found[0] if found else None
 
 
+_TABLES = {}
+
+
 def _table_chunks(sid, path):
+    if sid not in _TABLES:                         # read and profile each table once, not once per question
+        _TABLES[sid] = _read_table_chunks(sid, path)
+    return _TABLES[sid]
+
+
+def _read_table_chunks(sid, path):
     from gtke.records import read_records
     out = []
     for layer, rec in read_records(path).items():
@@ -52,6 +61,30 @@ def _table_chunks(sid, path):
         name = path.name[18:] + (f", layer {layer}" if layer else "")
         out.append((f"{sid} | {name}, columns", f"Table {name}: {n:,} rows. Columns: {', '.join(cols[:40])}."))
         out.append((f"{sid} | {name}, first rows", f"First rows of {name}: {rows}"))
+        out += _profile(sid, name, rec, cols, n)
+    return out
+
+
+def _profile(sid, name, rec, cols, n):
+    """Data card per column (8 Dec): blanks, distinct values, numeric min / max / mean, top values. Code only."""
+    out = []
+    for c in cols[:40]:
+        q = f'"{c}"'
+        try:
+            blank, distinct = rec.sql(f"SELECT count(*) FILTER (WHERE {q} IS NULL OR trim(CAST({q} AS VARCHAR)) = ''), "
+                                      f"count(DISTINCT {q}) FROM rows")[0]
+            num = rec.sql(f"SELECT count(TRY_CAST({q} AS DOUBLE)), min(TRY_CAST({q} AS DOUBLE)), "
+                          f"max(TRY_CAST({q} AS DOUBLE)), avg(TRY_CAST({q} AS DOUBLE)) FROM rows")[0]
+            top = rec.sql(f"SELECT CAST({q} AS VARCHAR) v, count(*) k FROM rows WHERE {q} IS NOT NULL "
+                          f"GROUP BY 1 ORDER BY k DESC, v LIMIT 5")
+        except Exception:
+            continue
+        text = f"Column {c} of {name}: {n:,} rows, {blank:,} blank or null, {distinct:,} distinct values"
+        if num[0] and num[0] >= 0.9 * max(1, n - blank):
+            text += f"; numeric min {num[1]:g}, max {num[2]:g}, mean {num[3]:.4g}"
+        if top and distinct <= 5000:
+            text += "; most common: " + ", ".join(f"{str(v)[:40]} ({k:,})" for v, k in top)
+        out.append((f"{sid} | {name}, column {c}", text + "."))
     return out
 
 
@@ -237,7 +270,17 @@ def main(argv=None):
         if r["ID"] in done and "error" not in done[r["ID"]]:
             continue
         try:
-            done[r["ID"]] = answer(r, man, guides)
+            try:
+                pairs, which = code_facts(r)
+            except Exception:
+                pairs, which = [], None
+            if pairs:
+                from gtke import merge
+                texts, lines = [p[0] for p in pairs], [p[1] for p in pairs]
+                base = answer(r, man, guides, facts=texts)
+                done[r["ID"]] = dict(merge.merge_one(base, {"evidence": lines}, texts), facts=len(texts), card=which)
+            else:
+                done[r["ID"]] = answer(r, man, guides)
         except Exception as e:
             done[r["ID"]] = {"answer": "The supplied excerpts do not establish this.", "evidence": [], "error": str(e)[:200]}
         if i % 10 == 0 or i == len(rows):
