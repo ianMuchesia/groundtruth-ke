@@ -8,5 +8,6 @@ only those questions are re-asked to qwen with the numbers; all others keep thei
 | Milestone | Time | Note |
 |---|---|---|
 | started | 08:12 | from 60/600 (Colab did the first 60 overnight) |
+| restarted with a fix | 08:13 | it sat 30 min on one question (a 139 MB table); now each question's code step has a 2-minute limit and every answer is saved at once |
 
 The submission file stays on the laptop (`outputs/baseline_refresh.md`), never on GitHub.
