@@ -12,5 +12,6 @@ only those questions are re-asked to qwen with the numbers; all others keep thei
 | 100/600 | 08:18 | 104 checked, 17 re-asked with facts so far (Colab + laptop); no errors |
 | 200/600 | 08:38 | 36 re-asked with facts so far; no errors |
 | 300/600 | 08:58 | 53 re-asked with facts so far; no errors; halfway |
+| 400/600 | 09:24 | 71 re-asked with facts so far; no errors |
 
 The submission file stays on the laptop (`outputs/baseline_refresh.md`), never on GitHub.
