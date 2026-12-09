@@ -1,38 +1,44 @@
 # Status (updated by Claude while Ian is away)
 
-**Wed 09 Dec 08:12**: refresh run started on the laptop (continuing from question 61 of 600).
+**Wed 09 Dec**: code-facts upload scored **0.0807** (baseline was **0.1004**). Back to the plain baseline; one change per upload.
 
-What it does: for each question, code computes exact numbers where it can (tree cards + automatic cards);
-only those questions are re-asked to qwen with the numbers; all others keep their 0.1004 baseline answer.
+## Scores
 
-| Milestone | Time | Note |
+| Upload | Score | What it was |
 |---|---|---|
-| started | 08:12 | from 60/600 (Colab did the first 60 overnight) |
-| restarted with a fix | 08:13 | it sat 30 min on one question (a 139 MB table); now each question's code step has a 2-minute limit and every answer is saved at once |
-| 100/600 | 08:18 | 104 checked, 17 re-asked with facts so far (Colab + laptop); no errors |
-| 200/600 | 08:38 | 36 re-asked with facts so far; no errors |
-| 300/600 | 08:58 | 53 re-asked with facts so far; no errors; halfway |
-| 400/600 | 09:24 | 71 re-asked with facts so far; no errors |
-| 500/600 | 09:34 | 80 re-asked with facts so far; no errors |
-| **DONE** | 09:51 | 600/600; 94 questions re-asked with code facts (41 automatic cards, 53 tree cards); valid, 243 KB, no fallback lines |
+| zovJMnkN | **0.1004** | plain baseline, 600 answered. **Pick as one of the 2 finals.** |
+| Lk8ykocF | 0.0807 | baseline + code facts on 94 questions |
 
-The submission file stays on the laptop (`outputs/baseline_refresh.md`), never on GitHub.
+## Why the code-facts upload dropped (10 of the 94 checked against the source data)
 
-## Ready to submit (when you are at the laptop)
+| Kind of code fact | Questions | Verdict |
+|---|---|---|
+| Hand cards (Dublin, Montréal, Zürich trees) | 53 | Dublin checked in the data: **right and better** than the baseline (e.g. 15,962 rows, 15,824 distinct IDs, 22 repeated, 138 rows dropped; baseline said "no duplicates") |
+| Automatic table cards | 41 (27 buildings_energy, 8 transport, 6 greenery) | **Nonsense** (e.g. "1 of 13 records where column0 is April" replaced a baseline answer that had real numbers from the table) |
 
-File: `outputs/baseline_refresh.md` (validated, every Test ID once, 243 KB, no fallback lines).
+Two more things that make the A/B less clean:
+- To fit 250 KB, that file also **cut the evidence of 407 of the 506 unchanged answers** to 120 characters ending in "...".
+- buildings_energy lost 27 answers to bad facts, and each domain counts equally in the score.
 
-Zindi comment:
+## Bug found in the 0.1004 setup (fixed, commit f21f583)
+
+Some prompts were far longer than qwen's 8,192-token limit; one was 104,000 characters. Ollama cuts the **front** of a
+too-long prompt, so qwen never saw the question and answered something else.
+Fix: each excerpt is really capped, and excerpts are dropped until the prompt fits. Tests: 222 pass.
+How many of the 600 were hit: scan running on the laptop, result will be added here.
+
+## Next upload: plain baseline with a bigger context (nothing else changed)
+
+The laptop cannot do it: its Ollama stops at 8,192 tokens, and one 8k prompt took 6.5 minutes. It runs on **Kaggle**.
+
+1. Kaggle > Datasets > New, **private**, name `gtke-data`: upload `SourceMaterials.zip`, `Test.csv`, `SourceManifest.csv`.
+2. Import `notebooks/kaggle_big_context.ipynb` (File > Import notebook).
+3. Settings: GPU T4 x2, Internet On, Add-ons > Secrets `GTKE_TOKEN` on, Add Input `gtke-data`.
+4. **Save Version > Save & Run All**. It keeps running when the browser closes; about 2 hours (estimate).
+5. Output tab: download `baseline_big.md`, submit with:
 ```
-Baseline + code facts: 94 questions re-asked with exact numbers (tree cards + automatic table cards). All 600 answered.
+Plain baseline, bigger context: 40 excerpts, 16k tokens, prompts fitted so the question is never cut off. No code facts.
 ```
 
-Compare with the baseline's 0.1004: higher = code facts add marks, push them to more families.
-
-What changed vs the 0.1004 file, checked by reading answers:
-- Montréal-Nord rows: old "158 rows" (wrong) -> new 11,158 rows, 11,009 distinct key combinations.
-- blank vs <= 0 diameters: old "no records" -> new 140 blank, 383 at or below zero.
-- DCC Species: new 518 distinct labels, 152 rows with no label.
-Known weak spot: qwen sometimes contradicts the fact in its own sentence or flips a verdict; the fact sentence
-always comes first and is right.
-Bug found and fixed during the check: a distinct count was filtered by its own "no label" condition (1 question redone).
+Then: a second "did I answer every part?" call (one change per upload).
+Maybe later: the baseline plus **hand-card facts only** (they looked right), with no evidence trimming.
