@@ -1,0 +1,12 @@
+# Status (updated by Claude while Ian is away)
+
+**Wed 09 Dec 08:12**: refresh run started on the laptop (continuing from question 61 of 600).
+
+What it does: for each question, code computes exact numbers where it can (tree cards + automatic cards);
+only those questions are re-asked to qwen with the numbers; all others keep their 0.1004 baseline answer.
+
+| Milestone | Time | Note |
+|---|---|---|
+| started | 08:12 | from 60/600 (Colab did the first 60 overnight) |
+
+The submission file stays on the laptop (`outputs/baseline_refresh.md`), never on GitHub.
