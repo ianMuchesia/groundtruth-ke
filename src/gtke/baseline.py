@@ -24,6 +24,8 @@ from gtke.llm import ask_json
 
 MAX_CHARS = 14000            # excerpts given to qwen (about 3,500 tokens)
 TOP = 20
+CHUNK = 1200                 # characters kept from each excerpt
+PROFILE = [True]             # data card per column in table excerpts; off in --plain (the 0.1004 setup)
 ANSWER = {"type": "object", "properties": {"answer": {"type": "string", "maxLength": 900},
                                             "evidence": {"type": "array", "maxItems": 3,
                                                          "items": {"type": "string", "maxLength": 250}}},
@@ -61,7 +63,8 @@ def _read_table_chunks(sid, path):
         name = path.name[18:] + (f", layer {layer}" if layer else "")
         out.append((f"{sid} | {name}, columns", f"Table {name}: {n:,} rows. Columns: {', '.join(cols[:40])}."))
         out.append((f"{sid} | {name}, first rows", f"First rows of {name}: {rows}"))
-        out += _profile(sid, name, rec, cols, n)
+        if PROFILE[0]:
+            out += _profile(sid, name, rec, cols, n)
     return out
 
 
@@ -120,7 +123,8 @@ def chunks_for(source_ids, man):
 _EMB = []
 
 
-def top_chunks(question, chunks, top=TOP, max_chars=MAX_CHARS):
+def top_chunks(question, chunks, top=None, max_chars=None, chunk=None):
+    top, max_chars, chunk = top or TOP, max_chars or MAX_CHARS, chunk or CHUNK
     if not chunks:
         return []
     if not _EMB:
@@ -133,12 +137,13 @@ def top_chunks(question, chunks, top=TOP, max_chars=MAX_CHARS):
     keep, size = [], 0
     tables = [i for i, (w, _) in enumerate(chunks) if w.endswith(", columns")]   # always show every table's columns
     for i in tables + [int(i) for i in order if int(i) not in tables]:
-        t = chunks[i][1][:1200]
+        t = chunks[i][1][:chunk]
         if size + len(t) > max_chars or len(keep) >= top + len(tables):
             continue
         keep.append(i)
         size += len(t)
-    return [chunks[i] for i in sorted(keep)]
+    return [(chunks[i][0], chunks[i][1][:chunk]) for i in sorted(keep)]   # really cap each excerpt (9 Dec: a 100k-char
+                                                                          # table excerpt pushed the question out of qwen's view)
 
 
 def prompt(row, excerpts, facts=()):
@@ -199,6 +204,7 @@ def answer(row, man, guides, facts=(), ask=None):
     ids = json.loads(row["Source_IDs"])
     extra = [g for g in guides.get(row.get("Case_ID", ""), []) if g not in ids]
     excerpts = top_chunks(row["Question"] + " " + row.get("Context", ""), chunks_for(ids + extra, man))
+    excerpts = fit(row, excerpts, facts)
     try:
         reply = ask(prompt(row, excerpts, facts), ANSWER, num=450)
     except ValueError:                             # reply cut off mid-JSON: one retry with more room (2 calls total)
@@ -209,6 +215,17 @@ def answer(row, man, guides, facts=(), ask=None):
         w, t = excerpts[0]
         ev = [f"{w} | {t[:120]}"]
     return {"answer": text or "The supplied excerpts do not establish this.", "evidence": ev}
+
+
+def fit(row, excerpts, facts=(), chars_per_token=2.5, room=1200):
+    """Drop the last excerpts until the prompt fits qwen's context (Ollama cuts from the FRONT, losing the question).
+    2.5 characters per token is the cautious end for tables full of numbers; room = the reply's tokens."""
+    from gtke import llm
+    limit = (llm.CTX["num_ctx"] - room) * chars_per_token
+    excerpts = list(excerpts)
+    while excerpts and len(prompt(row, excerpts, facts)) > limit:
+        excerpts.pop(max(range(len(excerpts)), key=lambda i: len(excerpts[i][1])))   # the longest goes first
+    return excerpts
 
 
 def guides_by_case(rows, man):
@@ -266,7 +283,20 @@ def main(argv=None):
     a.add_argument("--test", default="data/Test.csv")
     a.add_argument("--out", default="outputs/baseline.json")
     a.add_argument("--limit", type=int, default=0)
+    a.add_argument("--plain", action="store_true", help="the 0.1004 setup: no data card, no code facts, no trimming")
+    a.add_argument("--top", type=int, default=0, help="excerpts per question (plain default 14)")
+    a.add_argument("--max-chars", type=int, default=0, help="characters of excerpts in the prompt")
+    a.add_argument("--chunk", type=int, default=0, help="characters kept from each excerpt")
+    a.add_argument("--ctx", type=int, default=0, help="qwen prompt room in tokens (num_ctx)")
     args = a.parse_args(argv)
+    global TOP, MAX_CHARS, CHUNK
+    if args.plain:
+        PROFILE[0], TOP = False, 14
+    TOP, MAX_CHARS, CHUNK = args.top or TOP, args.max_chars or MAX_CHARS, args.chunk or CHUNK
+    if args.ctx:
+        from gtke import llm
+        llm.CTX["num_ctx"] = args.ctx
+    print(f"settings: plain {args.plain}, top {TOP}, max_chars {MAX_CHARS}, chunk {CHUNK}, ctx {args.ctx or 8192}", flush=True)
     rows = list(csv.DictReader(open(args.test, encoding="utf-8-sig")))
     man = manifest()
     guides = guides_by_case(rows, man)
@@ -279,7 +309,7 @@ def main(argv=None):
             continue
         try:
             try:
-                pairs, which = code_facts(r)
+                pairs, which = ([], None) if args.plain else code_facts(r)
             except Exception:
                 pairs, which = [], None
             if pairs:
@@ -298,7 +328,17 @@ def main(argv=None):
             break
     out_path.write_text(json.dumps(done, indent=1, ensure_ascii=False))
     if len(done) == len(rows):                     # every question answered: write the submission file too
-        report, fallback, level = write_fitting(done, args.test, out_path.with_suffix(".md"))
+        if args.plain:                             # written as the 0.1004 file was: no trimming unless over the limit
+            try:
+                from gtke.submission import read_test_ids
+                from gtke.writer import write_submission
+                preds = {k: {"answer": v["answer"], "evidence": v["evidence"]} for k, v in done.items()}
+                report, fallback = write_submission(preds, read_test_ids(args.test), out_path.with_suffix(".md"))
+                level = "none"
+            except ValueError:
+                report, fallback, level = write_fitting(done, args.test, out_path.with_suffix(".md"))
+        else:
+            report, fallback, level = write_fitting(done, args.test, out_path.with_suffix(".md"))
         print(f"submission {out_path.with_suffix('.md')}: valid {report.ok}, fallback lines {len(fallback)}, trim level {level}")
 
 
