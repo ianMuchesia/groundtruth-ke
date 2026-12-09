@@ -232,10 +232,18 @@ def refresh_with_facts(rows, man, guides, done, out_path):
     for i, r in enumerate(rows, 1):
         if done.get(r["ID"], {}).get("facts_version") == 2:
             continue
+        import signal
+
+        def _too_slow(*_):
+            raise TimeoutError("code facts took over 120 s")
+        signal.signal(signal.SIGALRM, _too_slow)
+        signal.alarm(120)                          # one giant table must not stall the whole run (9 Dec)
         try:
             pairs, which = code_facts(r)
         except Exception as e:
             pairs, which = [], f"error {type(e).__name__}"
+        finally:
+            signal.alarm(0)
         if pairs:
             texts, lines = [p[0] for p in pairs], [p[1] for p in pairs]
             try:
@@ -245,8 +253,8 @@ def refresh_with_facts(rows, man, guides, done, out_path):
             except Exception as e:
                 done[r["ID"]]["refresh_error"] = str(e)[:200]
         done.setdefault(r["ID"], {"answer": "The supplied excerpts do not establish this.", "evidence": []})["facts_version"] = 2
+        out_path.write_text(json.dumps(done, indent=1, ensure_ascii=False))     # save after every question
         if i % 10 == 0:
-            out_path.write_text(json.dumps(done, indent=1, ensure_ascii=False))
             print(f"refresh {i}/{len(rows)} (re-asked {changed})", flush=True)
     out_path.write_text(json.dumps(done, indent=1, ensure_ascii=False))
     return changed
