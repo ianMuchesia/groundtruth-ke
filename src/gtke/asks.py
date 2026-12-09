@@ -254,6 +254,7 @@ def compute(op, text, question, card, file, conds, prev_conds, screen):
         col = cols[0] if cols else None
         if col is None:
             raise RecordError("no column named for distinct values")
+        conds = [c for c in conds if c["column"] != col]   # "rows with no label" is a separate count, not a filter here
         f = distinct_values(rec, col, conds)
         return [_fact("distinct", rec, col, conds, len(f.value), f.rows, screen)]
     if op == "duplicates":

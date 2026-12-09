@@ -298,11 +298,35 @@ def main(argv=None):
             break
     out_path.write_text(json.dumps(done, indent=1, ensure_ascii=False))
     if len(done) == len(rows):                     # every question answered: write the submission file too
-        from gtke.submission import read_test_ids
-        from gtke.writer import write_submission
-        preds = {k: {"answer": v["answer"], "evidence": v["evidence"]} for k, v in done.items()}
-        report, fallback = write_submission(preds, read_test_ids(args.test), out_path.with_suffix(".md"))
-        print(f"submission {out_path.with_suffix('.md')}: valid {report.ok}, fallback lines {len(fallback)}")
+        report, fallback, level = write_fitting(done, args.test, out_path.with_suffix(".md"))
+        print(f"submission {out_path.with_suffix('.md')}: valid {report.ok}, fallback lines {len(fallback)}, trim level {level}")
+
+
+def _trim(ev, n, width):
+    return [e if len(e) <= width else e[:width - 3] + "..." for e in ev][:n]
+
+
+def write_fitting(done, test_csv, out):
+    """Write the submission, trimming evidence step by step until the file fits under the size limit.
+    Questions with code facts keep more evidence than the others."""
+    from gtke.merge import _shorter
+    from gtke.submission import read_test_ids
+    from gtke.writer import write_submission
+    levels = [(3, 250, 3, 250, 10_000), (3, 200, 2, 180, 10_000), (3, 200, 2, 150, 700), (3, 200, 2, 120, 600), (3, 180, 2, 100, 600), (2, 160, 1, 150, 600),
+              (2, 140, 1, 120, 500)]
+    last = None
+    for level, (nf, wf, no, wo, chars) in enumerate(levels):
+        preds = {}
+        for k, v in done.items():
+            facts = "facts" in v
+            preds[k] = {"answer": v["answer"] if facts else _shorter(v["answer"], chars),
+                        "evidence": _trim(v["evidence"], nf, wf) if facts else _trim(v["evidence"], no, wo)}
+        try:
+            report, fallback = write_submission(preds, read_test_ids(test_csv), out)
+            return report, fallback, level
+        except ValueError as e:
+            last = e
+    raise last
 
 
 if __name__ == "__main__":
