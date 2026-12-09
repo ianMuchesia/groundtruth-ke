@@ -11,5 +11,6 @@ only those questions are re-asked to qwen with the numbers; all others keep thei
 | restarted with a fix | 08:13 | it sat 30 min on one question (a 139 MB table); now each question's code step has a 2-minute limit and every answer is saved at once |
 | 100/600 | 08:18 | 104 checked, 17 re-asked with facts so far (Colab + laptop); no errors |
 | 200/600 | 08:38 | 36 re-asked with facts so far; no errors |
+| 300/600 | 08:58 | 53 re-asked with facts so far; no errors; halfway |
 
 The submission file stays on the laptop (`outputs/baseline_refresh.md`), never on GitHub.
