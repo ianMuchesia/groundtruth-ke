@@ -4,7 +4,7 @@
 The other 370 are running on the laptop (smaller prompt: 24 excerpts, 12,000 characters, about 2 min each,
 roughly 13 hours). Progress rows are added below.
 
-**Can submit now:** `outputs/big230_plus_base.md` (valid, 244 KB, no fallback lines) = 230 bigger-context answers
+**Superseded, see DONE row:** `outputs/big230_plus_base.md` (valid, 244 KB, no fallback lines) = 230 bigger-context answers
 plus the 0.1004 answers for the other 370. Zindi comment:
 ```
 Bigger context (40 excerpts, 16k tokens, question never cut off) on 230 questions; the other 370 as in the 0.1004 baseline.
@@ -15,6 +15,7 @@ Higher than 0.1004 = more source text helps; the full file follows when the lapt
 |---|---|---|
 | started | 15:35 | 370 left |
 | 320/600 | 20:39 | laptop was switched off; resumed from 320 (nothing lost). Ready now: `outputs/big320_plus_base.md` (320 new + 280 from 0.1004, valid, 243 KB). Full 600 about 02:00 |
+| **DONE** | 02:48 (11 Dec) | 600/600, 0 errors. **`outputs/baseline_big.md`** valid, 246 KB, no fallback lines, no trimming |
 
 
 **Wed 09 Dec (earlier)**: code-facts upload scored **0.0807** (baseline was **0.1004**). Back to the plain baseline; one change per upload.
