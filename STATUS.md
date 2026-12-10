@@ -14,6 +14,7 @@ Higher than 0.1004 = more source text helps; the full file follows when the lapt
 | Laptop run | Time | Note |
 |---|---|---|
 | started | 15:35 | 370 left |
+| 320/600 | 20:39 | laptop was switched off; resumed from 320 (nothing lost). Ready now: `outputs/big320_plus_base.md` (320 new + 280 from 0.1004, valid, 243 KB). Full 600 about 02:00 |
 
 
 **Wed 09 Dec (earlier)**: code-facts upload scored **0.0807** (baseline was **0.1004**). Back to the plain baseline; one change per upload.
