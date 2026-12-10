@@ -25,7 +25,8 @@ Two more things that make the A/B less clean:
 Some prompts were far longer than qwen's 8,192-token limit; one was 104,000 characters. Ollama cuts the **front** of a
 too-long prompt, so qwen never saw the question and answered something else.
 Fix: each excerpt is really capped, and excerpts are dropped until the prompt fits. Tests: 222 pass.
-How many of the 600 were hit: scan running on the laptop, result will be added here.
+How many of the 600 were hit (scan done 10 Dec): **14 questions** had prompts over 32,000 characters (the largest
+99,544), so qwen never saw their question. The other 586 fit. The fix gives those 14 a real attempt.
 
 ## Next upload: plain baseline with a bigger context (nothing else changed)
 
