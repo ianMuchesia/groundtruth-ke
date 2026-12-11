@@ -24,9 +24,10 @@ Higher than 0.1004 = more source text helps; the full file follows when the lapt
 
 | Upload | Score | What it was |
 |---|---|---|
-| zovJMnkN | **0.1004** | plain baseline, 600 answered. **Pick as one of the 2 finals.** |
+| zovJMnkN | 0.1004 | plain baseline, 600 answered |
 | Lk8ykocF | 0.0807 | baseline + code facts on 94 questions |
-| gsFnNejt | **0.1101** | bigger context (question never cut off) on 420 questions + 0.1004 answers for 180. **Best so far; more source text helps** |
+| gsFnNejt | **0.1101** | bigger context (question never cut off) on 420 questions + 0.1004 answers for 180. more source text helps |
+| NYVwW8rU | **0.1223** | bigger context on all 600. **Best. Selected final 1** (final 2 for now: gsFnNejt) |
 
 ## Why the code-facts upload dropped (10 of the 94 checked against the source data)
 
