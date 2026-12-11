@@ -1,5 +1,12 @@
 # Status (updated by Claude while Ian is away)
 
+**Fri 11 Dec 03:15**: coverage check running on the laptop (all 600, about 40 s each, ~7 hours).
+One more qwen call per question: "which parts did the answer miss?" A 1-2 sentence addition is appended to the 0.1223
+answer only when code accepts it (no new numbers, no Yes/No, not "sources do not show", not a repeat).
+In an 8-question try, 6 of 8 found nothing missing or were blocked by the guards. Expect a small change, either way.
+The 0.1223 answers are never rewritten. Result file: `outputs/coverage_submission.md` (made when done).
+
+
 **Thu 10 Dec 15:35**: Colab ran out of credits after **230/600** of the bigger-context run (0 errors).
 The other 370 are running on the laptop (smaller prompt: 24 excerpts, 12,000 characters, about 2 min each,
 roughly 13 hours). Progress rows are added below.
