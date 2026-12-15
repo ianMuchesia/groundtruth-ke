@@ -71,6 +71,33 @@ There is no calculating step. Compare that with our first design decision, D1.
 | Small classifiers | SetFit | Picks the kind of calculation | **No** |
 | Judge | qwen word probabilities (NLI tried, rejected) | Decides yes or no from a rule | **No** |
 
+### The small models, one by one
+
+These are not chat models. They give numbers or labels, so they are fast and did not count against the 15 calls.
+
+| Model or method | What it does | Where we tried it | Result | Kept? |
+|---|---|---|---|---|
+| **MiniLM-L6** (bi-encoder) | Turns a text into numbers; similar meanings land close together | Finding excerpts | Never measured alone | **Yes, the only one in the best submission** |
+| **EmbeddingGemma** | Same idea, newer | Naming the calculation | 10/16; qwen 7/16 | No |
+| **SetFit** (MiniLM trained on a few examples) | Sorts a question into a label | Is it a claim to check? | Claims found on the fresh set: 9 of 10 with it, 5 of 10 without | Not in the best submission |
+| **SetFit** | Same | Which calculation: count, mean, max... | 93/112; qwen 79/112; word list 34/112 | Not in the best submission |
+| **SetFit** | Same | Most or fewest? | 78/87; qwen 83/87 | No, qwen won |
+| **DeBERTa zero-shot** | Sorts with no training | Finding claims | 4 of 10, no false alarms | No |
+| **DeBERTa NLI** (cross-encoder) | Does sentence A support or contradict B? | Yes/no judge | 13/30 | No |
+| **ms-marco MiniLM** (cross-encoder reranker) | Scores how well a text fits a question | Choosing a column | 24/40; qwen 34/40 | No |
+| **bge-reranker-base** (cross-encoder) | Same | Choosing a column | 20/40 | No |
+| **Calibrated log-probability** (a method) | Reads how sure qwen is, and removes its natural lean | Yes/no judge | 22/30; best earlier version 19/30 | Not in the best submission |
+| **spaCy** (grammar tool) | Splits sentences, finds verbs | Splitting questions, tagging rules | Splitting stayed weak | No |
+
+**What they taught us**
+
+1. **A small trained model can beat a bigger general one on a narrow job.** SetFit is about 100 times smaller than qwen and picked the calculation better on questions from a writer it had not seen.
+2. **The training task must match your task.** NLI learned "does this sentence follow from that one?". Our rules were instructions, such as "average only rows with a band". So it failed, and more tuning would not have fixed that.
+3. **We used cross-encoders for the wrong job.** Rerankers are made to reorder text passages. We tested them on short column names and dropped them. We never tried them on the search step in the final system, where Fahari and DareAdekunle used them.
+4. **Fresh tests matter.** On group questions the reranker beat qwen 15 to 12 on questions we had seen, then lost 11 to 14 on fresh ones.
+5. **Our training and test questions were written by AI.** They may sound alike, so our scores may be too kind.
+6. **The models were fine; they were solving a step that better teams did not need.** Once there is a toolkit per dataset, plain code can match most questions to the right calculation.
+
 ### How the score works
 
 - Each part of a question earns `0.8 × correct + 0.2 × correct × evidence`.
@@ -208,7 +235,7 @@ Their reason for the second step: the right figures were already in the prompt, 
 ### What we missed
 
 1. **One toolkit per dataset family.** The 600 questions come from about 30 families. Zindi staff allowed reusable tools shaped by the Test sources on **13 Nov**. We wrote that down the same day (O1). Later I read "review may use different datasets" as "no per-dataset code" and steered us to one general system. That was too strict, and it cost us most.
-2. **Let code write the sentence.** We spent weeks teaching a 2B model to choose, judge and write. The high scorers gave it less to do.
+2. **Let code write the sentence.** We did reach this idea: DL-009 on 3 Dec says code writes every number. But we reached it ten days before the end, after weeks of teaching a 2B model to choose, judge and write. It never covered enough questions.
 3. **The 250 KB limit was not real.** It came from one participant's report. We marked it "unconfirmed" and never tested it. Keystats scored with files of 415 to 593 KB, and another team with 795 KB. We cut evidence and kept answers short for nothing.
 4. **Evidence decides places near the top.** Better evidence alone gave Keystats about +0.011.
 5. **Missing pieces score zero.** They wrote a checklist for each question: every number, name, verdict and reason it must contain.
