@@ -244,3 +244,188 @@ to three, so 2 to 9. Our cap stays 12 calls and 9,000 tokens.
 ### What would change this decision
 - Dublin is not answering anything from start to finish by 4 Dec: stop and review.
 - A family turns out to need much more than its card and our general functions.
+
+
+## DL-006 (30 Nov 2026): The way to calculate is picked by a trained SetFit, with qwen as second opinion
+
+**Problem.** After the job is known, code must know HOW to calculate: count, distinct, mean, max, min,
+range, top_group or other. A word list cannot know every way people say "average" or "tallest".
+
+**Measured** (evals/ways.py, evals/ways_colab.py; 120 Gemini + 112 ChatGPT made-up questions, no Test):
+
+| Picker | Gemini 120 | ChatGPT 112 (other writer) |
+|---|---|---|
+| word list | 64 | 34 |
+| MiniLM, not trained + small classifier | 59 | 89 (trained on Gemini) |
+| qwen W3 (3 shuffled menus, 2 of 3) | 107 | 79 |
+| SetFit (MiniLM trained) | 90 (5-fold) | 93 (trained on Gemini) |
+| qwen and SetFit agree | | agree on 77, right on 71 (92%) |
+
+**Decision.**
+- SetFit trained on all 232 questions picks the way (evals/train_ways.py, model in outputs/models, not in git).
+- qwen W3 gives a second opinion when the path is joined. Agree: confident. Disagree: use SetFit, log "unsure".
+- The word list stays only as a cross-check. We stop measuring the way picker here and move on.
+
+**Review if** submission 2 shows many wrong ways, or a family's questions use ways outside these 8.
+
+**Follow-up (30 Nov): direction.** top_group needs "most or fewest". Measured on 87 made-up questions
+(evals/direction.py): qwen W3 83/87 (top_group 29/29), SetFit cross-writer 78/87. qwen W3 picks the
+direction (`ask.pick_direction`). Its 4 misses were all "oldest / longest" on dates: high for an age column,
+low for a date column. Fix when the path is joined: ask with the column named ("sorted by InstallDate, which end?").
+
+**Follow-up (30 Nov): the 12-call cap.** Each qwen W3 choice costs 3 calls, so they must be few.
+Changes to the decision above:
+- The qwen second opinion on the way is **dropped**. SetFit alone picks the way (0 qwen calls).
+- Direction and ignore_case are asked **in the same 3 calls**, and only when they are needed
+  (top_group, or max / min on a date column).
+
+| Step | qwen calls |
+|---|---|
+| jobs (W3) | 3 |
+| way (SetFit, a classifier) | 0 |
+| direction + ignore_case, only when needed | 0 or 3 |
+| judgement part (claim check) | at most 3 |
+| sentence + one retry | 1 or 2 |
+| **worst case** | **11 (cap 12)** |
+
+**Still open:** ignore_case test questions (1 Dec); which column (steps 3/4, by 3 Dec).
+
+**Follow-up to DL-005 (2 Dec): the "card hidden" check.** O4's answer (17 Nov) says fresh review cases may use
+different records or datasets, so every Dublin result must also be tried WITHOUT its hand-made card.
+On the 4 Dec review, run Dublin with the card hidden and list what breaks. Fallbacks today: filter_columns -> all
+columns (built). Still card-only: column descriptions, bands, same-idea columns, documents list, row_key.
+Cheap ones first (documents from Source_IDs + pack guides, row_key = the all-unique column), then the ones that
+need qwen reading the guide (bands, which column).
+
+## DL-007 (2 Dec 2026): Judge = FIND, then DECIDE with written reasoning (v3.2, style "reason")
+
+**Problem.** 20 of 36 Dublin questions have a judgement part. qwen must say yes / no / cannot_tell and
+point to the rule (numbered passages from Analysis.md, SourceGuide.md and the two metadata records).
+
+**Measured** (evals/judge_colab.py; 3 sets of 40 made-up questions, each by a fresh helper that opened only
+the passages; file logs checked; sets live in outputs/, not in git):
+
+| Version | Set | Verdicts | Passages |
+|---|---|---|---|
+| v1 one call, 4 verdicts + passages | judge40 | 22/40 | 26/30 |
+| v2 one call, verdict + caveat + passages | judge40b (fresh) | 24/40 | 11/30 |
+| v3 FIND call, then 2 DECIDE calls, plain | judge40c (fresh) | strict 16-17/30, SURE 13/30 | **25/30** |
+| v3.2 yesno (DECIDE: yes / no only) | judge40c | strict 6/30 (32 of 40 disagree: picks the first option) | 25/30 |
+| **v3.2 reason** (writes the rule and the deed before the verdict) | judge40c | **strict 19/30**, only 5 disagree | 25/30 |
+| v3.2 think (thinking mode) | judge40c | not finished (30-45 min on a T4); run later in the background | |
+
+**Decision.**
+- FIND as its own call works (83% on a fresh set): kept.
+- DECIDE uses style **reason** for now: steady, almost free. Not yet at the 21/30 pass mark.
+- Known weakness: qwen agrees with confident claims ("...that's allowed, correct?"): "no" is 2/10.
+- Time box reached: we move on to joining the path. Next judge ideas, only if time allows:
+  think (background run), and DECIDE as a comparison ("rule says" vs "they did": same or different?).
+- judge40c has now been looked at; a later final check needs a fresh set (judge40d).
+
+**Follow-up to DL-007 (2 Dec, late): claim rewrite + NLI tested, rejected.** evals/judge_nli.py, threshold 0.5
+fixed before the run, cross-encoder/nli-deberta-v3-base. STRICT on judge40c: gold A/B 12/30, found A/B 13/30;
+judge40b: gold 16, found 10-11; judge40: gold 15, found 12. All below v3.2 reason (19/30 on judge40c).
+Why it fails: (1) most rules are procedures ("average only records with a supplied band") and the claims are
+about deeds ("the script skips rows with no band"): applying a rule is not entailment, so NLI says neutral
+(E and C near 0) for most; (2) it gives confident contradictions (C 1.00) between unrelated sentences;
+(3) qwen's rewrite sometimes flips or garbles the meaning ("You do not have to credit..."). This answers the
+open question: a 3-way NLI model cannot tell a reporting restriction from a contradiction on our rules.
+**Decision:** keep FIND + DECIDE "reason". Because FIND is right 83% of the time and DECIDE is not reliable,
+the answer sentence (step 7) must always state what the found rule says, and give a firm yes / no only when
+the two DECIDE calls agree; when they do not, it reports the rule without a firm verdict.
+Not tried (later, if time): log-probability scoring of the verdicts; thinking mode in a background run.
+
+**Follow-up to DL-007 (2 Dec, night): DECIDE by calibrated log-probability.** evals/judge_logprob.py (rules
+fixed before the run). qwen writes one token after "Answer:"; the odds of yes / no / unclear are averaged over
+3 option orders and divided by qwen's lean on an empty question. STRICT calibrated: judge40c 22/30 (raw 18,
+reason 19), judge40b 18/30 (raw 16), judge40 23/30 (raw 21). Calibration helped on all three sets; "no" rose.
+Cost: FIND 1 call + 3 calls of 1 generated token (cheaper than "reason").
+**Decision:** DECIDE = calibrated logprob. Firm verdict only when its probability >= 0.5; otherwise the answer
+states the found rule with both halves. Honest limit: 22 vs 19 is inside the noise of 30 items; it is chosen
+because it is at least as good, cheaper, and shows its own uncertainty. The leaderboard decides the rest.
+Full story of the night: findings/night_2dec_judge_findings.md. Idea saved there: classify each rule sentence
+once per family as statement or instruction, and use NLI only for statements.
+
+**Note (2 Dec, night): the judge must not depend on Analysis.md.** SourceManifest: Analysis.md exists for only
+5 Test families; SourceGuide for 16 Test + 3 Train; other families have metadata (.json / .xml), ReadingGuide,
+Readme, ProductNotes, a data dictionary (.pdf) and a data guide (.xlsx). Train families have no Analysis.md.
+Fresh review cases may have none (O4). gtke.passages already takes any listed documents, but reads only
+.md / .txt / .json today: .xml, .xlsx and .pdf guides are needed when we reach those families. LEAN (qwen's
+lean on an empty question) is re-measured on a second family before trusting it beyond Dublin.
+A trained classifier for DECIDE may NOT be trained on our judge sets (written from Test sources; rule of
+24 Nov, thread 36229); a legal version would train on questions written from Train families' guides.
+
+**Follow-up (2 Dec, night): hybrid (NLI on statement rules, else logprob) rejected.** evals/judge_hybrid.py:
+judge40c 20 vs 22, judge40b 18 vs 18, judge40 20 vs 23 (logprob alone). Final: DECIDE = gtke.judge_lp.
+Details: findings/night_2dec_judge_findings.md.
+
+## DL-008 (3 Dec 2026): The column to calculate on is picked by qwen from a filtered menu
+
+**Problem.** The runner must pick ONE file:column for mean / max / min / range / distinct / top group. The first
+real dry run picked DCC Street for a "max" (no numbers), so nothing was computed.
+
+**Fix 1 (code).** For number ways the menu shows only columns that hold numbers or are bands on the card
+(gtke.run.numeric). **Fix 2 (code).** compose makes no qwen call when there are no facts and no rules.
+
+**Measured** (evals/column_colab.py; questions by fresh helpers that opened only the card; rules fixed before
+the run on the fresh set):
+
+| Method | columns40 (seen) | **columns40b (fresh, decides)** |
+|---|---|---|
+| qwen, closed menu (1 call) | 31 (numbers 19, groups 12) | **34 (20, 14)** |
+| qwen + file hint (card words) | 33 | 34 |
+| ms-marco-MiniLM reranker (0 calls) | 27 | 24 |
+| split: qwen for numbers, reranker for groups | 34 | 31 |
+| bge-reranker-base | 20 | (dropped) |
+
+**Decision.** qwen alone, no file hint (tie with the hint; simpler; the hint is a word list). This is what
+gtke.run already does. Lesson: the reranker's lead on group questions in the seen set (15 vs 12) vanished on the
+fresh set (11 vs 14): a 40-question set can mislead; decide on unseen questions.
+**Known weak spot:** group questions with similar-sounding columns (Condition vs Area, Site_name vs Location).
+**Possible later:** drop ID-like columns (nearly all values different) from group menus; a finder false find
+can narrow the menu to the wrong file (one question in columns40).
+
+## DL-009 (3 Dec 2026): Plan D: code answers every part; qwen only writes judgement; families by score per hour
+
+**Why.** Submission 2 (Dublin only, 36 answered) scored 0. The answers sat under the right IDs, but most
+Dublin questions ask 2-4 things and the path answered one (or none), and qwen attached a true number to the
+wrong words (total rows reported as "Street null"). Leaders score 0.89-0.97 with <= 3B models, which points to
+code doing nearly all the work. Two attempts to let qwen split questions failed (divide.py, 25 Nov: one piece
+for 56 of 60; split_colab.py, 3 Dec: 15/40 exact, single words as parts). Case-level weights (gtke.scoring):
+tree families ~22%, PLOS 7.0%, Victoria GTFS 6.5%, SNCF 4.1% for 5 questions.
+
+**Decision.**
+1. Every sub-ask of a question is found by CODE: column names from the card, cue phrases for the operation
+   (how many / distinct / mean / maximum / percentage / record ...), values from the finder, numbers from the
+   question as parameters. Each sub-ask becomes a typed operation on the shared table engine (records.py +
+   record_ops.py: count, nulls, blanks, one_of, starts_with, greater, distinct, mean, max with rows, lookup...).
+2. Facts are TYPED (metric, column, filter, value, unit, evidence) and the numeric sentences are RENDERED BY
+   CODE. qwen never writes a number. qwen only answers judgement parts (judge_lp), citing a document sentence.
+3. Documented family rules go on the card (height bands, named screens such as Analysis.md's screening rules,
+   optimisation scenarios), never in code.
+4. Order of work by score per engineering hour: tree families (Dublin first, it has the tools), then SNCF,
+   Victoria GTFS, PLOS, the other tables. Submit every day; the leaderboard is the real evaluation.
+5. Splitter and planner experiments stop (kept in the log as rejected).
+
+**Compliance line (thread 35998 #1; O1).** Allowed: operations that compute from the sources at run time with
+parameters taken from the question (a record ID, a field name, a filter, a budget). Not allowed: anything that
+returns a stored answer string, keys on a Test ID, or fires only on one exact Test sentence. Every judgement
+sentence comes from a documentation sentence found at run time. Cue phrases are general English phrasings.
+
+**Fallback ladder.** Tree engine checked against Liverpool trees (Train, gold answers). If a submission still
+scores ~0: stop adding families and check the computation against the Train answers. If cue parsing misses many
+sub-asks on a fresh made-up set: try qwen-written pandas over the card (plan B) for 2 hours.
+
+## Score record (8 Dec 2026): first non-zero score
+
+| Submission | Public score | What it was |
+|---|---|---|
+| 6G3dKwrn (17 Nov) | 0 | format probe, all fallback |
+| cSdFbzY4 (3 Dec) | 0 | Dublin only (36), rest fallback |
+| u9FrBtg9 (4 Dec) | 0 | plan D: Dublin + Montréal + Zürich (79), rest fallback |
+| **zovJMnkN (8 Dec)** | **0.1004** | **baseline: all 600 answered** (MiniLM excerpts + 1 qwen call, verdict first, cited evidence) |
+
+**Lesson.** Coverage was the problem: the public score uses a hidden sample, there is no negative marking, and a
+fallback line is a guaranteed zero. Same model and readers, answering all 600 instead of 79: 0 -> 0.10.
+**Next.** Add code facts to every table question (automatic cards, `python -m gtke.baseline --refresh-facts`, GPU)
+and submit that; compare with 0.1004 to measure what code facts add.

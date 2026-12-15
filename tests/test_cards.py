@@ -19,3 +19,11 @@ def test_a_wrong_column_name_is_caught():
     problems = cards.check(card, sources="/nowhere")
     assert any("0 files called x.csv" in p for p in problems)
     assert any("Species is not described" in p for p in problems)
+    
+    
+    
+def test_a_filter_column_must_be_described():
+    card = {"files": {"x.csv": {"columns": {"Street": "street"}, "filter_columns": ["Street", "Stret"]}}}
+    problems = cards.check(card, sources="/nowhere")
+    assert any("filter column 'Stret'" in p for p in problems)
+    assert not any("filter column 'Street'" in p for p in problems)

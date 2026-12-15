@@ -91,6 +91,35 @@ from google.colab import drive; drive.mount('/content/drive')
   change, commit, `git push`. The home laptop pushes only to `home-progress`, so the two never collide.
 - Another model: `LAB_MODEL=name LAB_TAG=mine python evals/lab_smol.py mineA4 practice blind`.
 
+## Continue on a GPU (Kaggle), used from 2 Dec
+
+Settings: Accelerator **GPU T4 x2**, Internet **On**. Add-ons > Secrets: `GTKE_TOKEN` (same read-only token),
+switched on for the notebook. Private files (made from competition files, never in git) go in a **private
+Kaggle Dataset** (Add Input > Upload), e.g. `gtke-private` with `dublin_passages.json` and `judge40.json`.
+
+```python
+# 1. Get the code. The token is never printed.
+import base64, subprocess
+from kaggle_secrets import UserSecretsClient
+key = base64.b64encode(f"x-access-token:{UserSecretsClient().get_secret('GTKE_TOKEN')}".encode()).decode()
+done = subprocess.run(["git", "-c", f"http.extraHeader=Authorization: Basic {key}", "clone", "-q", "-b", "evals",
+                       "https://github.com/ianMuchesia/groundtruth-ke.git", "/kaggle/working/groundtruth-ke"], capture_output=True)
+print("got the code" if done.returncode == 0 else "clone failed: check GTKE_TOKEN in Add-ons > Secrets")
+```
+```python
+# 2. Ollama and qwen
+!apt-get -qq install -y zstd >/dev/null; curl -fsSL https://ollama.com/install.sh | sh
+import subprocess, time
+subprocess.Popen(["ollama", "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(5)
+!ollama pull qwen3.5:2b
+```
+```python
+# 3. Private files, then the test
+%cd /kaggle/working/groundtruth-ke
+!mkdir -p outputs && cp /kaggle/input/gtke-private/*.json outputs/ && ls outputs
+!python evals/judge_colab.py
+```
+
 ## Look at the home results on the work laptop
 
 ```bash

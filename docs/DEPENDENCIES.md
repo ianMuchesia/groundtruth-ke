@@ -24,6 +24,7 @@ Last updated: 2026-11-14
 | lazrs | 0.8.2 | MIT | LAZ decompression for laspy |
 | rasterio | 1.4.4 | BSD (bundles GDAL: MIT/X) | Raster .tif files (from S8) |
 | affine, attrs, certifi, click, click-plugins, cligj, pyparsing | see lock file | BSD / MIT / MPL-2.0 (certifi) | (needed by rasterio) |
+| pypdf | 7.2.0 | BSD-3-Clause | Reading PDF guides and dictionaries into numbered passages for the judge (added 4 Dec) |
 
 ## Development-only libraries (not needed at review)
 | Library | Version | Licence | Used for |

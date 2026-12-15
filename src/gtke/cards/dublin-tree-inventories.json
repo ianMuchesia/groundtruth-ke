@@ -1,16 +1,37 @@
 {
   "family": "dublin-tree-inventories",
-  "made_from": ["SourceGuide.md", "Analysis.md", "DCC_metadata.json", "DLR_metadata.json", "the ID cards of DCC.json and DLR.json"],
+  "made_from": [
+    "SourceGuide.md",
+    "Analysis.md",
+    "DCC_metadata.json",
+    "DLR_metadata.json",
+    "the ID cards of DCC.json and DLR.json"
+  ],
   "about": "Two council tree inventories in the Dublin area. Historic records, not a count of all living trees today.",
-
+  "documents": [
+    "SRC_36c9e32d5795__Analysis.md",
+    "SRC_446335db0716__SourceGuide.md",
+    "SRC_9478c20ac637__DCC_metadata.json",
+    "SRC_2c9766a7c172__DLR_metadata.json"
+  ],
   "files": {
     "DCC.json": {
       "owner": "Dublin City Council",
       "one_row_is": "one record in the Dublin City tree inventory: a tree, or an empty spot where one could be planted",
       "date": "2024 inventory (from its metadata)",
       "row_key": "_id",
+      "filter_columns": [
+        "Age",
+        "Condition",
+        "Proximity",
+        "Street",
+        "Area",
+        "StemDiameter",
+        "Spread",
+        "Height",
+        "Species"
+      ],
       "columns": {
-        
         "ID": "the council's own tree ID; keep exactly as written, some look like numbers (for example 0.00E+00)",
         "Age": "age class in words, from 'Newly Planted (Within 5 years)' to 'Ancient (Ruin)'",
         "Condition": "condition class in words, for example 'Poor (Low Vitality/Extensive Defects)'; also Dead, Stump, Felled, Fallen",
@@ -29,6 +50,11 @@
       "one_row_is": "one tree record in the DLR 2019 inventory; only part of the area's trees",
       "date": "2019 inventory (from its metadata)",
       "row_key": "Tree_code",
+      "filter_columns": [
+        "Common_nam",
+        "Site_name",
+        "Location"
+      ],
       "columns": {
         "FID": "another row number from the export; not a tree ID",
         "Tree_locn": "where the tree is, free text",
@@ -48,12 +74,104 @@
       "one_row_is": "one street and its made-up inspection cost in credits; organiser assumptions, not real prices"
     }
   },
-
-   "same_idea_different_column": {
-    "species": {"DCC.json": ["Species"], "DLR.json": ["Common_nam"]},
-    "height": {"DCC.json": ["Height"], "DLR.json": ["Act_height"]},
-    "place": {"DCC.json": ["Street"], "DLR.json": ["Site_name", "Location"]}
+  "same_idea_different_column": {
+    "species": {
+      "DCC.json": [
+        "Species"
+      ],
+      "DLR.json": [
+        "Common_nam"
+      ]
+    },
+    "height": {
+      "DCC.json": [
+        "Height"
+      ],
+      "DLR.json": [
+        "Act_height"
+      ]
+    },
+    "place": {
+      "DCC.json": [
+        "Street"
+      ],
+      "DLR.json": [
+        "Site_name",
+        "Location"
+      ]
+    }
   },
-
-  "rules_from_analysis_md": "read Analysis.md itself, word for word, when a question uses its terms"
+  "bands": {
+    "DCC.json": {
+      "Height": {
+        "from": "Analysis.md (Dublin): lower-edge height calculation; average only records with a supplied band",
+        "lower_edge": {
+          "00 to 05m": 0,
+          "05 to 10m": 5,
+          "10 to 15m": 10,
+          "15 to 20m": 15,
+          "20 to 25m": 20,
+          "Over 25m": 25
+        }
+      }
+    }
+  },
+  "rules_from_analysis_md": "read Analysis.md itself, word for word, when a question uses its terms",
+  "keys": {
+    "DCC.json": [
+      "_id",
+      "ID"
+    ],
+    "DLR.json": [
+      "Tree_code",
+      "FID",
+      "_id"
+    ]
+  },
+  "screens": {
+    "poor-and-tall": {
+      "file": "DCC.json",
+      "from": "Analysis.md (Dublin): the Poor-and-tall screening rule",
+      "conditions": [
+        {
+          "column": "Condition",
+          "op": "one_of",
+          "values": [
+            "Poor (Low Vitality/Extensive Defects)"
+          ]
+        },
+        {
+          "column": "Height",
+          "op": "one_of",
+          "values": [
+            "15 to 20m",
+            "20 to 25m",
+            "Over 25m"
+          ]
+        },
+        {
+          "column": "Species",
+          "op": "not_one_of",
+          "values": [
+            "Suitable Planting Location"
+          ]
+        }
+      ]
+    },
+    "exclusion screen": {
+      "file": "DLR.json",
+      "from": "Analysis.md (Dublin): the explicit DLR exclusion screen",
+      "conditions": [
+        {
+          "column": "Common_nam",
+          "op": "not_one_of",
+          "values": [
+            "Stump",
+            "Vacant tree pit",
+            "Unknown - Dead"
+          ]
+        }
+      ]
+    }
+  }
 }

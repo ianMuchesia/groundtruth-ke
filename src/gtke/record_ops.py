@@ -174,7 +174,7 @@ def count(rec):
 
 
 OPERATORS = ("equals", "empty", "not_empty", "contains", "before", "after", "in_year",
-             "greater", "less")
+             "greater", "less", "at_most")
 
 
 def matching_rows(rec, col, op, value=""):
@@ -202,8 +202,13 @@ def matching_rows(rec, col, op, value=""):
         return [r for r, v in pairs if not is_empty(v) and str(value).lower() in v.lower()], notes
     style = value_style([v for _, v in pairs[:500]])
     limit = parse_number(str(value))
-    keep = [r for r, v in pairs if not is_empty(v)
-            and (parse_number(v, style) > limit if op == "greater" else parse_number(v, style) < limit)]
+    def ok(v):
+        try:
+            n = parse_number(v, style)
+        except RecordError:
+            return False                      # a word in a number column never matches a number test
+        return n > limit if op == "greater" else n < limit if op == "less" else n <= limit
+    keep = [r for r, v in pairs if not is_empty(v) and ok(v)]
     return keep, notes
 
 
@@ -277,3 +282,153 @@ def date_difference(rec, key_col, key, col_from, col_to):
     days = (out[col_to] - out[col_from]).days
     return Fact({"from": out[col_from], "to": out[col_to], "days": days}, rec,
                 (key_col, col_from, col_to), f"{key_col} = {key}", tuple(rows), notes)
+    
+    
+    
+    
+    
+    
+    
+    
+# ---- Numbers and distinct values over the rows that pass conditions (S3, 30 Nov) ----------------
+# Empty cells and words that are not numbers are left out, and the notes say how many. Never guessed.
+
+NUMBER_WAYS = ("mean", "max", "min", "range")
+
+
+def _where(conditions):
+    return " and ".join(f"{c['column']} {c['op']} {c.get('values', c.get('value', ''))}".rstrip() for c in conditions)
+
+
+def _cells(rec, col, conditions):
+    """[(row, value)] of one column, only on the rows that pass every condition."""
+    rows, notes = rows_where(rec, list(conditions))
+    keep = set(rows)
+    return [(r, v) for r, v in _column(rec, col) if r in keep], list(notes)
+
+
+def number_stat(rec, col, how, conditions=()):
+    """mean, max, min or range of a number column, on the rows that pass the conditions.
+    max / min give every row with that value; range gives the rows of both ends."""
+    if how not in NUMBER_WAYS:
+        raise RecordError(f"unknown way {how!r}. Allowed: {', '.join(NUMBER_WAYS)}")
+    cells, notes = _cells(rec, col, conditions)
+    filled = [(r, v) for r, v in cells if not is_empty(v)]
+    style = value_style([v for _, v in filled])
+    nums, bad = [], 0
+    for r, v in filled:
+        try:
+            nums.append((r, parse_number(v, style)))
+        except RecordError:
+            bad += 1
+    if len(cells) > len(filled):
+        notes.append(f"{len(cells) - len(filled)} rows with empty {col} were left out")
+    if bad:
+        notes.append(f"{bad} rows with {col} that is not a number were left out")
+    return _finish(rec, col, how, conditions, nums, notes)
+
+
+def band_stat(rec, col, how, edges, conditions=()):
+    """Like number_stat, for a column of bands ('05 to 10m'). Each band becomes the number in edges
+    (for Dublin, Analysis.md gives the lower edge of each height band). Empty cells and bands
+    that are not in edges are left out, and the notes say how many."""
+    if how not in NUMBER_WAYS:
+        raise RecordError(f"unknown way {how!r}. Allowed: {', '.join(NUMBER_WAYS)}")
+    cells, notes = _cells(rec, col, conditions)
+    filled = [(r, v.strip()) for r, v in cells if not is_empty(v)]
+    nums = [(r, Decimal(str(edges[v]))) for r, v in filled if v in edges]
+    if len(cells) > len(filled):
+        notes.append(f"{len(cells) - len(filled)} rows with empty {col} were left out")
+    if len(filled) > len(nums):
+        notes.append(f"{len(filled) - len(nums)} rows with a {col} that is not one of the bands were left out")
+    return _finish(rec, col, how, conditions, nums, notes)
+
+
+def _finish(rec, col, how, conditions, nums, notes):
+    if not nums:
+        raise RecordError(f"no number in {col} on these rows of {rec.file}")
+    vals = [n for _, n in nums]
+    hi, lo = max(vals), min(vals)
+    if how == "mean":
+        value, rows = sum(vals) / len(vals), tuple(r for r, _ in nums)
+    elif how == "max":
+        value, rows = hi, tuple(r for r, n in nums if n == hi)
+    elif how == "min":
+        value, rows = lo, tuple(r for r, n in nums if n == lo)
+    else:
+        value, rows = hi - lo, tuple(r for r, n in nums if n in (hi, lo))
+    cols = tuple(dict.fromkeys([col] + [c["column"] for c in conditions]))
+    where = f"{how} of {col}" + (f" where {_where(conditions)}" if conditions else "")
+    return Fact(value, rec, cols, where, rows, notes)
+
+
+def distinct_values(rec, col, conditions=()):
+    """The different filled values of a column on the rows that pass the conditions, as written.
+    'Tilia' and 'tilia' stay two values; a note says so. 'How many different' is len(fact.value)."""
+    cells, notes = _cells(rec, col, conditions)
+    filled = [(r, v) for r, v in cells if not is_empty(v)]
+    vals = sorted({v.strip() for _, v in filled})
+    if len(cells) > len(filled):
+        notes.append(f"{len(cells) - len(filled)} rows with empty {col} are not counted as a value")
+    by_lower = {}
+    for v in vals:
+        by_lower.setdefault(v.lower(), []).append(v)
+    same = [g for g in by_lower.values() if len(g) > 1]
+    if same:
+        notes.append(f"{len(same)} values differ only in capital letters, for example {same[0]}; they are counted separately")
+    cols = tuple(dict.fromkeys([col] + [c["column"] for c in conditions]))
+    where = f"distinct {col}" + (f" where {_where(conditions)}" if conditions else "")
+    return Fact(vals, rec, cols, where, tuple(r for r, _ in filled), notes)
+
+
+
+
+
+
+
+
+
+# ---- Top group: which value of a column has the most (or fewest) rows, with conditions (S3, 30 Nov) ----
+# Analysis.md (Dublin): ignore letter case only when the question asks for normalisation; never merge spellings.
+# So the caller picks ignore_case; the other choice is tried too, and a note says when it would change the answer.
+
+def _groups(cells, ignore_case):
+    groups = {}
+    for r, v in cells:
+        if is_empty(v):
+            continue
+        v = v.strip()
+        g = groups.setdefault(v.lower() if ignore_case else v, {"names": set(), "rows": []})
+        g["names"].add(v)
+        g["rows"].append(r)
+    return groups
+
+
+def _winners(groups, which):
+    best = (max if which == "most" else min)(len(g["rows"]) for g in groups.values())
+    win = [g for g in groups.values() if len(g["rows"]) == best]
+    return sorted(" / ".join(sorted(g["names"])) for g in win), best, win
+
+
+def top_group(rec, col, which="most", conditions=(), ignore_case=False):
+    """value = {'groups': [winner names], 'count': rows in each}. Ties: every winner. 'A / a' = merged capitals."""
+    if which not in ("most", "fewest"):
+        raise RecordError(f"unknown way {which!r}. Allowed: most, fewest")
+    cells, notes = _cells(rec, col, conditions)
+    groups = _groups(cells, ignore_case)
+    if not groups:
+        raise RecordError(f"no filled {col} on these rows of {rec.file}")
+    names, n, win = _winners(groups, which)
+    empty = sum(is_empty(v) for _, v in cells)
+    if empty:
+        notes.append(f"{empty} rows with empty {col} are not a group")
+    if which == "fewest":
+        notes.append(f"only {col} values that appear at least once can be the fewest")
+    other_names, other_n, _ = _winners(_groups(cells, not ignore_case), which)
+    if ({x.lower() for x in names}, n) != ({x.lower() for x in other_names}, other_n):
+        how = "keeping" if ignore_case else "ignoring"
+        notes.append(f"letter case changes the answer: {how} letter case gives {other_names} with {other_n}")
+    cols = tuple(dict.fromkeys([col] + [c["column"] for c in conditions]))
+    where = f"{which} rows by {col}" + (" (letter case ignored)" if ignore_case else "") + \
+            (f" where {_where(conditions)}" if conditions else "")
+    return Fact({"groups": names, "count": n}, rec, cols, where, tuple(sorted(r for g in win for r in g["rows"])), notes)

@@ -1,0 +1,23 @@
+{"columns": {"Street": "street name", "Condition": "condition in words, like Poor or Good", "Species": "species name", "Height_m": "height in metres (a number)"},
+ "questions": [
+ ["C1", "How many trees on Griffith Avenue are in poor condition?", [["Street", "Griffith Avenue", "is"], ["Condition", "Poor", "is"]], []],
+ ["C2", "How many trees are in poor condition, not counting Griffith Avenue?", [["Street", "Griffith Avenue", "is not"], ["Condition", "Poor", "is"]], []],
+ ["C3", "Leaving Malahide Road aside, how many oaks are there?", [["Street", "Malahide Road", "is not"], ["Species", "Oak", "is"]], []],
+ ["C4", "How many trees north of the river are taller than 15 metres?", [["BuildingNumber", "River", "unused"]], [["Height_m", "more than", 15]]],
+ ["C5", "Count the lime trees on Griffith Avenue that are not dead.", [["Species", "Lime", "is"], ["Street", "Griffith Avenue", "is"], ["Condition", "Dead", "is not"]], []],
+ ["C6", "How many trees have no condition recorded?", [], [["Condition", "empty", null]]],
+ ["C7", "Apart from stumps, how many records are there on Malahide Road?", [["Condition", "Stump", "is not"], ["Street", "Malahide Road", "is"]], []],
+ ["C8", "Is it fair to say most trees on Griffith Avenue are in good shape?", [["Condition", "Fair", "unused"], ["Street", "Griffith Avenue", "is"], ["Condition", "Good", "is"]], []],
+ ["C9", "How many trees under 5 metres are on Griffith Avenue?", [["Street", "Griffith Avenue", "is"]], [["Height_m", "less than", 5]]],
+ ["C10", "Which trees are not oaks and stand on Malahide Road?", [["Species", "Oak", "is not"], ["Street", "Malahide Road", "is"]], []],
+ ["C11", "How many dead trees are there, excluding Griffith Avenue and Malahide Road?", [["Condition", "Dead", "is"], ["Street", "Griffith Avenue", "is not"], ["Street", "Malahide Road", "is not"]], []],
+ ["C12", "How many trees with a recorded height are in poor condition?", [["Condition", "Poor", "is"]], [["Height_m", "not empty", null]]],
+ ["C13", "How many oaks are exactly 10 metres tall?", [["Species", "Oak", "is"]], [["Height_m", "equal to", 10]]],
+ ["C14", "Ignoring the stumps, how many trees are over 20 m?", [["Condition", "Stump", "is not"]], [["Height_m", "more than", 20]]],
+ ["C15", "How many trees stand on Griffith Avenue? I parked by the Oak Cafe there.", [["Street", "Griffith Avenue", "is"], ["Species", "Oak", "unused"]], []],
+ ["C16", "Other than the limes, what number of trees are in good condition?", [["Species", "Lime", "is not"], ["Condition", "Good", "is"]], []],
+ ["C17", "How many poor trees are taller than 12 metres but not on Malahide Road?", [["Condition", "Poor", "is"], ["Street", "Malahide Road", "is not"]], [["Height_m", "more than", 12]]],
+ ["C18", "how many trees on griffith avenue", [["Street", "Griffith Avenue", "is"]], []],
+ ["C19", "How many trees that are not in poor condition have no height recorded?", [["Condition", "Poor", "is not"]], [["Height_m", "empty", null]]],
+ ["C20", "Show me trees on Malahide Road, but not the dead ones and not the stumps.", [["Street", "Malahide Road", "is"], ["Condition", "Dead", "is not"], ["Condition", "Stump", "is not"]], []]
+]}

@@ -1,0 +1,182 @@
+{
+  "family": "zurich-trees",
+  "made_from": [
+    "ReadingGuide.txt",
+    "register-metadata.json",
+    "inventory-metadata.json",
+    "the ID cards of the files"
+  ],
+  "about": "Zürich city trees: the street-tree register, a city-wide inventory, and three bounded drawing / 3D views.",
+  "documents": [
+    "SRC_d4e2d2d292c6__ReadingGuide.txt",
+    "SRC_a906ac21f742__register-metadata.json",
+    "SRC_9695810b87c3__inventory-metadata.json",
+    "SRC_48dbc4d94819__tree-parts-count.xml"
+  ],
+  "files": {
+    "register.geojson": {
+      "owner": "Stadt Zürich, Grün Stadt Zürich",
+      "one_row_is": "one tree record in the city tree register (Baumkataster)",
+      "aliases": [
+        "register",
+        "Baumkataster"
+      ],
+      "columns": {
+        "baumartlat": "Latin species (meaning read from the German field name, not documented)",
+        "baumgattunglat": "Latin genus (meaning read from the German field name, not documented)",
+        "baumnamedeu": "German tree name (meaning read from the German field name, not documented)",
+        "baumnamelat": "Latin tree name (meaning read from the German field name, not documented)",
+        "baumnummer": "tree number (identifier) (meaning read from the German field name, not documented)",
+        "baumtyp": "tree type code (meaning read from the German field name, not documented)",
+        "baumtyptext": "tree type text (meaning read from the German field name, not documented)",
+        "genauigkeit": "positional accuracy label (meaning read from the German field name, not documented)",
+        "geometrie_gdo": "geometry field of the source service (meaning read from the German field name, not documented)",
+        "kategorie": "category (meaning read from the German field name, not documented)",
+        "kronendurchmesser": "crown diameter (meaning read from the German field name, not documented)",
+        "objectid": "object id of the feature in its own service (meaning read from the German field name, not documented)",
+        "pflanzjahr": "planting year (meaning read from the German field name, not documented)",
+        "poi_id": "point id (meaning read from the German field name, not documented)",
+        "quartier": "city district (meaning read from the German field name, not documented)",
+        "status": "status (meaning read from the German field name, not documented)",
+        "strasse": "street / location text (meaning read from the German field name, not documented)"
+      },
+      "filter_columns": [
+        "strasse",
+        "kategorie",
+        "status",
+        "genauigkeit",
+        "quartier",
+        "baumgattunglat",
+        "baumtyptext"
+      ],
+      "column_aliases": {
+        "pflanzjahr": [
+          "planting year",
+          "planting years"
+        ],
+        "strasse": [
+          "street"
+        ],
+        "baumgattunglat": [
+          "genus"
+        ]
+      }
+    },
+    "inventory.geojson": {
+      "owner": "Stadt Zürich / swisstopo TLM3D",
+      "one_row_is": "one point in the city-wide tree inventory (from the register and TLM3D)",
+      "aliases": [
+        "inventory"
+      ],
+      "columns": {
+        "baumart_deu": "German species name (meaning read from the German field name, not documented)",
+        "baumart_lat": "Latin species (meaning read from the German field name, not documented)",
+        "baumnummer": "tree number (identifier) (meaning read from the German field name, not documented)",
+        "datenstand": "data state / date of the input (meaning read from the German field name, not documented)",
+        "genauigkeit": "positional accuracy label (meaning read from the German field name, not documented)",
+        "geometrie_gdo": "geometry field of the source service (meaning read from the German field name, not documented)",
+        "hoehe": "height (meaning read from the German field name, not documented)",
+        "objectid": "object id of the feature in its own service (meaning read from the German field name, not documented)",
+        "pflanzjahr": "planting year (meaning read from the German field name, not documented)",
+        "status": "status (meaning read from the German field name, not documented)",
+        "uuid_tlm3d": "swisstopo TLM3D identifier (meaning read from the German field name, not documented)",
+        "x": "x coordinate (projected, values in the millions) (meaning read from the German field name, not documented)",
+        "y": "y coordinate (projected) (meaning read from the German field name, not documented)"
+      },
+      "filter_columns": [
+        "status",
+        "genauigkeit",
+        "baumart_lat"
+      ],
+      "column_aliases": {
+        "pflanzjahr": [
+          "planting year",
+          "planting years"
+        ]
+      }
+    },
+    "crown-drawing-view.geojson": {
+      "owner": "Stadt Zürich",
+      "one_row_is": "one crown polygon in a bounded drawing view (not complete)",
+      "aliases": [
+        "crown drawing",
+        "crown footprint",
+        "crown footprints"
+      ],
+      "columns": {
+        "baumnummer": "tree number (identifier) (meaning read from the German field name, not documented)",
+        "geometrie_gdo": "geometry field of the source service (meaning read from the German field name, not documented)",
+        "objectid": "object id of the feature in its own service (meaning read from the German field name, not documented)",
+        "objid": "object id in the drawing service (meaning read from the German field name, not documented)"
+      },
+      "filter_columns": []
+    },
+    "position-symbol-view.geojson": {
+      "owner": "Stadt Zürich",
+      "one_row_is": "one position symbol in a bounded drawing view (not complete)",
+      "aliases": [
+        "position drawing",
+        "position symbol"
+      ],
+      "columns": {
+        "baumnamedeu": "German tree name (meaning read from the German field name, not documented)",
+        "geometrie_gdo": "geometry field of the source service (meaning read from the German field name, not documented)",
+        "objectid": "object id of the feature in its own service (meaning read from the German field name, not documented)",
+        "objid": "object id in the drawing service (meaning read from the German field name, not documented)"
+      },
+      "filter_columns": []
+    },
+    "tree-parts-view.geojson": {
+      "owner": "Stadt Zürich",
+      "one_row_is": "one 3D tree part in a bounded view (not complete)",
+      "aliases": [
+        "3D file",
+        "3D parts",
+        "3D part"
+      ],
+      "columns": {
+        "baumart_deu": "German species name (meaning read from the German field name, not documented)",
+        "baumart_lat": "Latin species (meaning read from the German field name, not documented)",
+        "baumnummer": "tree number (identifier) (meaning read from the German field name, not documented)",
+        "baumteil": "tree part (e.g. Stamm = trunk) (meaning read from the German field name, not documented)",
+        "datenstand": "data state / date of the input (meaning read from the German field name, not documented)",
+        "genauigkeit": "positional accuracy label (meaning read from the German field name, not documented)",
+        "hoehe_baum_total": "whole-tree height attribute (meaning read from the German field name, not documented)",
+        "objectid": "object id of the feature in its own service (meaning read from the German field name, not documented)",
+        "pflanzjahr": "planting year (meaning read from the German field name, not documented)",
+        "status": "status (meaning read from the German field name, not documented)",
+        "uuid_tlm3d": "swisstopo TLM3D identifier (meaning read from the German field name, not documented)",
+        "x": "x coordinate (projected, values in the millions) (meaning read from the German field name, not documented)",
+        "y": "y coordinate (projected) (meaning read from the German field name, not documented)"
+      },
+      "filter_columns": [
+        "baumteil"
+      ],
+      "column_aliases": {
+        "pflanzjahr": [
+          "planting year",
+          "planting years"
+        ]
+      }
+    }
+  },
+  "keys": {
+    "register.geojson": [
+      "baumnummer",
+      "poi_id",
+      "objectid"
+    ],
+    "inventory.geojson": [
+      "baumnummer",
+      "objectid"
+    ],
+    "crown-drawing-view.geojson": [
+      "baumnummer",
+      "objectid"
+    ],
+    "tree-parts-view.geojson": [
+      "baumnummer",
+      "objectid"
+    ]
+  }
+}
