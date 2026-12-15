@@ -1,4 +1,12 @@
-# Status (updated by Claude while Ian is away)
+# Status
+
+**15 Dec 2026: competition closed.** Best score **0.1223** (NYVwW8rU). Official results: 31 Jan 2027.
+The coverage check was stopped at 428/600 on 11 Dec and never submitted.
+**Read the lessons: [docs/POSTMORTEM.md](docs/POSTMORTEM.md)**
+
+Everything below is the old log, kept as it was.
+
+---
 
 **Fri 11 Dec 03:15**: coverage check running on the laptop (all 600, about 40 s each, ~7 hours).
 One more qwen call per question: "which parts did the answer miss?" A 1-2 sentence addition is appended to the 0.1223
