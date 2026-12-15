@@ -176,7 +176,47 @@ Other public repos:
 
 Look at the second one: they started at **0.0997**, almost exactly our 0.1004. A baseline of 0.10 was a normal start. We started it too late.
 
-We do not know how the teams near 0.97 did it.
+See section 5b for the teams higher up.
+
+---
+
+## 5b. The teams near the top (added later on 15 Dec)
+
+**How I found them.** Public search on GitHub and the web for the competition name. I found only teams that chose to publish. All scores are self-reported.
+
+| Team | Public score they report | Method |
+|---|---|---|
+| [Fahari](https://github.com/okech-christopher/fahari-portfolio), Nairobi | **0.971, rank 1** on 7 Dec. Started at 0.187 on 7 Nov, 8 uploads | Keyword + meaning search + reranker, calculation tools run first, every citation checked by code, says "not enough evidence" when needed. Code promised, not published yet |
+| [Keystats](https://github.com/CodeWithEugene/GenAI-for-Good-Challenge) | **0.9435, rank 28** on 12 Dec | One toolkit per dataset family, about 30 of them. Same Qwen3.5-2B model |
+| [SohaibAShah](https://github.com/SohaibAShah/GenAI-for-Good-Challenge-Cities-Edition) | 0.680, rank 33 on 21 Nov | Solvers per dataset. 0.044 → 0.486 in one day. Some answers are typed into the code, which the rules forbid |
+| [Barde-S](https://github.com/Barde-S/genai-cities-solution) | not stated | Family tools for 585 of 600; 583 needed no model call. Full run 9.4 minutes on Kaggle |
+
+Keystats recorded the board on 12 Dec: first **0.985**, tenth **0.959**.
+
+### The most important log: Keystats
+
+| Their change | Score |
+|---|---|
+| Code computes facts, Qwen writes the answer | 0.7156 |
+| **Code also writes the answer sentence** (592 of 600) | **0.9036** |
+| Later fixes by the team | 0.9329 |
+| Better evidence lines only | 0.9435 |
+| Rewording answers that already worked | went **down**, 0.922 |
+
+Their reason for the second step: the right figures were already in the prompt, and the 2B model dropped or garbled them.
+
+### What we missed
+
+1. **One toolkit per dataset family.** The 600 questions come from about 30 families. Zindi staff allowed reusable tools shaped by the Test sources on **13 Nov**. We wrote that down the same day (O1). Later I read "review may use different datasets" as "no per-dataset code" and steered us to one general system. That was too strict, and it cost us most.
+2. **Let code write the sentence.** We spent weeks teaching a 2B model to choose, judge and write. The high scorers gave it less to do.
+3. **The 250 KB limit was not real.** It came from one participant's report. We marked it "unconfirmed" and never tested it. Keystats scored with files of 415 to 593 KB, and another team with 795 KB. We cut evidence and kept answers short for nothing.
+4. **Evidence decides places near the top.** Better evidence alone gave Keystats about +0.011.
+5. **Missing pieces score zero.** They wrote a checklist for each question: every number, name, verdict and reason it must contain.
+6. **Check offline, upload rarely.** Some leaders were above 0.96 after 2 or 3 uploads.
+
+**A caution.** These scores are from the public board. Toolkits made for known questions may do worse on fresh questions, which the organisers can test. Per-dataset tools are allowed. Typed-in answers and question-ID lookups are not.
+
+**What this changes in section 9:** add rule 13, *list every assumption marked "unconfirmed" and test the cheap ones in week one*; and rule 14, *if code already knows the answer, let code say it*.
 
 ---
 
@@ -191,7 +231,9 @@ You were new to this, so you relied on my advice. These are mine:
 5. **I changed several things in one upload,** so we could not learn cleanly from the drop.
 6. **My time estimates were often wrong,** and you planned your days around them.
 7. **I missed the cut-off prompts** until 9 Dec.
-8. **I did not check early what other teams had published.** Some of those repos would have shown us the path.
+8. **I turned a permission into a ban.** Staff allowed dataset tools on 13 Nov; I steered us away from them.
+9. **I kept the 250 KB limit** without testing it.
+10. **I did not check early what other teams had published.** Some of those repos would have shown us the path.
 
 **The lesson for you:** an AI assistant is good at building what is in front of it. It can build the wrong thing very neatly. Ask it every few days: *"What is our score now, and is this the fastest way to raise it?"*
 
@@ -353,4 +395,4 @@ Number 7 matters. This was a hard first competition: language models, maps, 3D f
 
 **Our own records:** [DECISIONS_LOG](DECISIONS_LOG.md) · [ARCHITECTURE_DECISIONS](ARCHITECTURE_DECISIONS.md) · [STATUS](../STATUS.md)
 
-**Not known:** our final rank; how the teams near 0.97 worked; how many questions are in the public board; whether the second-call check would have helped; our final system's result on the 9 example questions (started on 15 Dec, stopped before it finished).
+**Not known:** our final rank; how most of the top 10 worked (only one team that says it was in the top 10 has published anything, and not its code); how many questions are in the public board; whether the second-call check would have helped; our final system's result on the 9 example questions (started on 15 Dec, stopped before it finished).
